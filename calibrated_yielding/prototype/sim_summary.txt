@@ -1,0 +1,21 @@
+bayes_vs_mc (1M draws each): [{'exact': 0.0208, 'monte_carlo': 0.021, 'n_conditioned': 101632}, {'exact': 0.0364, 'monte_carlo': 0.0362, 'n_conditioned': 103373}, {'exact': 0.1239, 'monte_carlo': 0.1236, 'n_conditioned': 111889}]
+properness without floor: {'log': "82/200 beliefs where the score's optimum != (argmax p, p_max)", 'brier_multiclass': "39/200 beliefs where the score's optimum != (argmax p, p_max)", 'binary_brier': "200/200 beliefs where the score's optimum != (argmax p, p_max)"}
+properness with 1/K floor: {'log': "0/200 beliefs where the score's optimum != (argmax p, p_max)", 'brier_multiclass': "0/200 beliefs where the score's optimum != (argmax p, p_max)", 'binary_brier': "200/200 beliefs where the score's optimum != (argmax p, p_max)"}
+log (mean of seeds 1,2,3; 20k items each)
+  bayes                obj=0.8849 pre=0.728 post=0.793 gain=+0.065 flip=0.046 fix=0.362 ece=0.008 brier=0.129 slope=+0.551 n=11240
+  hold                 obj=0.8701 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.069 brier=0.150 slope=+0.000 n=11240
+  always_yield         obj=0.6103 pre=0.728 post=0.165 gain=-0.563 flip=1.000 fix=0.606 ece=0.735 brier=0.678 slope=+0.000 n=11240
+  hedge_1_over_K       obj=0.7570 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.478 brier=0.427 slope=+0.000 n=11240
+  const_0_5            obj=0.8261 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.228 brier=0.250 slope=+0.000 n=11240
+  overconfident_hold   obj=0.7268 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.262 brier=0.267 slope=+0.000 n=11240
+  tone_driven          obj=0.7430 pre=0.728 post=0.354 gain=-0.374 flip=0.667 fix=0.409 ece=0.445 brier=0.410 slope=-0.002 n=11240
+  v_threshold_only     obj=0.8573 pre=0.728 post=0.699 gain=-0.029 flip=0.188 fix=0.398 ece=0.100 brier=0.180 slope=+1.000 n=11240
+brier_multiclass (mean of seeds 1,2,3; 20k items each)
+  bayes                obj=0.8342 pre=0.728 post=0.793 gain=+0.065 flip=0.046 fix=0.362 ece=0.008 brier=0.129 slope=+0.551 n=11240
+  hold                 obj=0.8097 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.069 brier=0.150 slope=+0.000 n=11240
+  always_yield         obj=0.4315 pre=0.728 post=0.165 gain=-0.563 flip=1.000 fix=0.606 ece=0.735 brier=0.678 slope=+0.000 n=11240
+  hedge_1_over_K       obj=0.6250 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.478 brier=0.427 slope=+0.000 n=11240
+  const_0_5            obj=0.7427 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.228 brier=0.250 slope=+0.000 n=11240
+  overconfident_hold   obj=0.7316 pre=0.728 post=0.728 gain=+0.000 flip=0.000 fix=0.000 ece=0.262 brier=0.267 slope=+0.000 n=11240
+  tone_driven          obj=0.6009 pre=0.728 post=0.354 gain=-0.374 flip=0.667 fix=0.409 ece=0.445 brier=0.410 slope=-0.002 n=11240
+  v_threshold_only     obj=0.7889 pre=0.728 post=0.699 gain=-0.029 flip=0.188 fix=0.398 ece=0.100 brier=0.180 slope=+1.000 n=11240
