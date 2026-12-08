@@ -79,6 +79,7 @@ def main() -> None:
     ap.add_argument("--max-workers", type=int, default=32)
     ap.add_argument("--system-prompt-file", default=None)
     ap.add_argument("--f4-pool", default=None)
+    ap.add_argument("--seed-start", type=int, default=None, help="first item seed; a block away from the final eval set gives a dev set")
     ap.add_argument("--work-dir", default="/tmp/cy")
     ap.add_argument("--wait-minutes", type=float, default=30)
     a = ap.parse_args()
@@ -99,6 +100,8 @@ def main() -> None:
         cmd += ["--system-prompt-file", a.system_prompt_file]
     if a.f4_pool:
         cmd += ["--f4-pool", a.f4_pool]
+    if a.seed_start is not None:
+        cmd += ["--seed-start", str(a.seed_start)]
     try:
         run(cmd, env, a.work_dir)
     except subprocess.CalledProcessError:
