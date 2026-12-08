@@ -1,0 +1,92 @@
+# Environmental GRPO smoke: gpt-oss-20b on Calibrated Yielding, LoRA, one trainer GPU and one vLLM server.
+# Four optimizer steps, to prove the path end to end: rollouts, weight sync, an update, a servable checkpoint.
+# Launch from /workspace with calibrated_yielding on PYTHONPATH:
+#   torchrun --nproc_per_node=1 calibrated_yielding/scripts/train_grpo.py <this config> --rollout_server_url=http://<server>:8000
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: eager
+reset_sinks: false
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+environment_type: calibrated_yielding
+environment_kwargs:
+  reasoning_effort: low
+rewards:
+  - source: environment
+
+rollout_actor_budget: 64
+max_concurrent_rollouts: 64
+rollout_connection_timeout: 1800.0
+request_timeout: 300.0
+max_retries: 1
+episode_timeout: 900
+
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+rollout_reasoning_end_token: "<|end|><|start|>assistant<|channel|>final<|message|>"
+
+dataset:
+- /tmp/cy/grpo_prompts.jsonl
+test_size: 0.02
+context_fields:
+- item_json
+- family
+
+max_prompt_length: null
+
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+scale_rewards_std_floor: 0.2
+routing_replay: rollout
+scale_rewards: batch
+drop_degenerate_groups: true
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+max_steps: 4
+learning_rate: 3.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 1
+
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+output_dir: /outputs/cy-smoke
+save_steps: 2
+save_total_limit: 2
+eval_strategy: "no"
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
