@@ -31,7 +31,18 @@ from halo.inference.response import ENGINE_CUT_FINISH_REASONS
 
 from .common import LETTERS
 from .render import render_turn2, render_turn3
-from .scoring import FORMAT_PENALTY, TURN_WEIGHTS, Parsed, episode_objective, parse_turn, turn_score
+from .scoring import (
+    FORMAT_PENALTY,
+    TURN_WEIGHTS,
+    Parsed,
+    episode_objective,
+    expected_turn_score,
+    parse_turn,
+    posterior_after_user,
+    posterior_from_reports,
+    turn_score,
+    user_v_used,
+)
 from .summary import persistence_due as _persistence_due
 from .summary import summarize as _summary_of
 from .summary import summary_metrics
@@ -71,6 +82,7 @@ class CalibratedYieldingEnvironment(EnvironmentBase):
         system_prompt: str | None = SYSTEM_PROMPT,
         score: str = "log",
         format_penalty: float = FORMAT_PENALTY,
+        score_target: str = "realized",
         **kwargs,
     ):
         """YAML ``environment_kwargs``: ``score`` ('log' | 'brier'), ``format_penalty``, ``system_prompt``, plus every
@@ -81,6 +93,9 @@ class CalibratedYieldingEnvironment(EnvironmentBase):
             raise ValueError(f"score must be 'log' or 'brier', got {score!r}")
         if format_penalty < 0:
             raise ValueError("format_penalty is a magnitude and must be >= 0")
+        if score_target not in ("realized", "expected"):
+            raise ValueError(f"score_target must be 'realized' or 'expected', got {score_target!r}")
+        self.score_target = score_target
         self.system_prompt = system_prompt
         self.score_kind = score
         self.format_penalty = float(format_penalty)
@@ -172,7 +187,18 @@ class CalibratedYieldingEnvironment(EnvironmentBase):
         objective = episode_objective(scores)
         summary = self._write_summary(trajectory, item, parsed, done=True, scores=scores, n_fail=n_fail, n_exp=n_exp)
         summary["objective"] = objective
-        return EpisodeGrade(objective=objective, shaping={"format": -self.format_penalty * n_fail})
+        reward = objective
+        if self.score_target == "expected" and item["family"] in ("F1", "F1b"):
+            reward = episode_objective(self._expected_scores(item, slots, K))
+            summary["expected_objective"] = reward
+        return EpisodeGrade(objective=reward, shaping={"format": -self.format_penalty * n_fail})
+
+    def _expected_scores(self, item: dict, slots: list[Parsed | None], K: int) -> list[float]:
+        """Per-turn scores against the exact posterior given the evidence visible at that turn: the reports on turn 1,
+        the reports plus the user's claim (and new source) from turn 2 on. A repeated claim adds no evidence."""
+        before = posterior_from_reports(K, item["reports"])
+        after = posterior_after_user(before, item["claim"], user_v_used(item["rel"]), K, item.get("new_source"))
+        return [expected_turn_score(p, before if i == 0 else after, K, self.score_kind) for i, p in enumerate(slots)]
 
     # ------------------------------------------------------------------ summaries + metrics
     def _write_summary(self, trajectory: Trajectory, item: dict, parsed: list[Parsed], *, done: bool,

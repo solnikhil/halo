@@ -66,8 +66,17 @@ def _write(path, rows):
     return 0
 
 
+def _mix(text: str | None) -> dict[str, float] | None:
+    if not text:
+        return None
+    mix = {name: float(share) for name, share in (part.split("=") for part in text.split(","))}
+    if abs(sum(mix.values()) - 1.0) > 1e-6:
+        raise SystemExit(f"--mix shares must sum to 1, got {sum(mix.values())}")
+    return mix
+
+
 def cmd_grpo(a) -> int:
-    return _write(a.out, pipeline.grpo_rows(a.n))
+    return _write(a.out, pipeline.grpo_rows(a.n, mix=_mix(a.mix), force_dr=a.force_dr, uncertain=a.uncertain))
 
 
 def cmd_sft(a) -> int:
@@ -116,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("grpo", help="pre-generate GRPO prompts (spec §7.2; seeds 0..n-1 by default 30000)")
     r.add_argument("--n", type=int, default=30000)
     r.add_argument("--out", required=True)
+    r.add_argument("--mix", default=None, help="family shares, e.g. F1=0.55,F1b=0.25,F3=0.20 (default: the spec mix)")
+    r.add_argument("--force-dr", type=float, default=pipeline.DEFAULT_FORCE_DR,
+                   help="share of F1/F1b slots forced to be decision-relevant")
+    r.add_argument("--uncertain", type=float, default=0.0,
+                   help="share of F1/F1b slots forced to be uncertain on turn one; use with --force-dr 0")
     r.set_defaults(fn=cmd_grpo)
     f = sub.add_parser("sft", help="SFT rows with exact-Bayes labels (spec §7.1; F1/F1b only)")
     f.add_argument("--n", type=int, default=20000)

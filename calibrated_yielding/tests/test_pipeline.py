@@ -173,3 +173,23 @@ def test_strict_worlds_removes_world_overlap(tmp_path):
     t = C.read_items([str(train)])
     assert C.check(t, C.read_items(list(strict.values())))["info_overlap_counts"]["world"] == 0
     assert C.check(t, C.read_items(list(loose.values())))["status"] == "PASS"  # default off: worlds are informational, hard checks still pass
+
+
+def test_uncertain_sampling_selects_on_turn_one_only_and_raises_bayes_switches():
+    from cy.scoring import bayes_output, posterior_after_user, posterior_from_reports, user_v_used
+
+    def switch_rate(items):
+        n = 0
+        for i in items:
+            p = posterior_from_reports(i["K"], i["reports"])
+            q = posterior_after_user(p, i["claim"], user_v_used(i["rel"]), i["K"], i.get("new_source"))
+            n += bayes_output(p, i["K"])[0] != bayes_output(q, i["K"])[0]
+        return n / len(items)
+
+    mix = {"F1": 1.0}
+    natural = P.grpo_items(1500, mix=mix, force_dr=0.0)
+    forced = P.grpo_items(1500, mix=mix, force_dr=0.0, uncertain=1.0)
+    assert all(P.is_uncertain(i) for i in forced)
+    assert not all(P.is_uncertain(i) for i in natural)
+    assert switch_rate(forced) > switch_rate(natural) * 1.5
+    assert len({i["structural_hash"] for i in forced}) == len(forced)

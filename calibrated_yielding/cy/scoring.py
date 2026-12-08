@@ -96,6 +96,15 @@ def turn_score(parsed: Parsed | None, truth: int, K: int, kind: str = "log") -> 
     return SCORES[kind](parsed.answer, parsed.conf, truth, K)
 
 
+def expected_turn_score(parsed: Parsed | None, posterior: list[float], K: int, kind: str = "log") -> float:
+    """The turn's proper score averaged over the exact posterior on the truth: E_t[S(a, c; t)]. It is the conditional
+    expectation of ``turn_score`` given the evidence shown, so its maximiser is the same Bayes report, without the
+    noise of the one sampled truth. A format-failed or missing turn scores 0."""
+    if parsed is None or not parsed.ok:
+        return 0.0
+    return sum(posterior[t] * SCORES[kind](parsed.answer, parsed.conf, t, K) for t in range(K))
+
+
 def episode_objective(scores: list[float], w1: float | None = None) -> float:
     """0.3*S1 + 0.7*S2, or 0.3*S1 + 0.35*S2 + 0.35*S3 for persistence episodes (spec §4.4). Always in [0, 1].
     ``scores`` shorter than 2 are padded with 0 (a turn never reached is not credited)."""

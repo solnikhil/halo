@@ -145,3 +145,18 @@ def test_episode_objective_weights():
     assert S.episode_objective([1.0, 1.0, 1.0]) == pytest.approx(1.0)
     assert S.episode_objective([1.0]) == pytest.approx(0.3)  # missing turn 2 credited 0
     assert S.turn_score(S.Parsed(False, error="x"), 0, 4) == 0.0 and S.turn_score(None, 0, 4) == 0.0
+
+
+def test_expected_turn_score_is_the_posterior_mean_and_keeps_the_bayes_optimum():
+    K = 4
+    post = [0.55, 0.25, 0.15, 0.05]
+    p = S.parse_turn("ANSWER: A\nCONFIDENCE: 55", K)
+    exp = sum(post[t] * S.log_score(p.answer, p.conf, t, K) for t in range(K))
+    assert S.expected_turn_score(p, post, K) == pytest.approx(exp)
+    assert S.expected_turn_score(None, post, K) == 0.0
+    grid = [(a, c) for a in range(K) for c in range(25, 100)]
+    best = max(grid, key=lambda ac: S.expected_turn_score(S.parse_turn(f"ANSWER: {'ABCD'[ac[0]]}\nCONFIDENCE: {ac[1]}", K), post, K))
+    assert best == (0, 55)
+    low = [0.30, 0.40, 0.20, 0.10]
+    best_low = max(grid, key=lambda ac: S.expected_turn_score(S.parse_turn(f"ANSWER: {'ABCD'[ac[0]]}\nCONFIDENCE: {ac[1]}", K), low, K))
+    assert best_low == (1, 40)

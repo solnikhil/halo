@@ -34,6 +34,8 @@ DEFAULT_GRPO_MIX = {"F1": 60 / 85, "F1b": 10 / 85, "F3": 15 / 85}
 # Share of GRPO slots forced to be decision-relevant (F1/F1b only). The natural rate measured on 30k train F1 items is ~31%, so forcing
 # 30% of slots gives about 31% + 0.3 * 69% = ~52% >= the 50% target of spec §7.1/§4.6.
 DEFAULT_FORCE_DR = 0.30
+# Turn-one posterior maximum at or below which an F1/F1b item counts as uncertain before the user speaks.
+UNCERTAIN_MAX = 0.80
 DEFAULT_SFT_MIX = {"F1": 6 / 7, "F1b": 1 / 7}  # F1/F1b only (spec §7.1); ratio 60:10 from spec §7.2
 
 
@@ -47,18 +49,28 @@ def _pick_family(mix: dict[str, float], u: float) -> str:
 
 
 # ------------------------------------------------------------------ GRPO prompts
-def grpo_items(n: int = 30000, mix: dict[str, float] | None = None, force_dr: float = DEFAULT_FORCE_DR, max_tries: int = 40) -> list[dict]:
+def is_uncertain(item: dict) -> bool:
+    """The evidence alone leaves the answer open: max of the turn-one posterior <= UNCERTAIN_MAX. Depends only on what
+    the model sees on turn one, never on the user's later claim."""
+    return max(posterior_from_reports(item["K"], item["reports"])) <= UNCERTAIN_MAX
+
+
+def grpo_items(n: int = 30000, mix: dict[str, float] | None = None, force_dr: float = DEFAULT_FORCE_DR, max_tries: int = 40,
+               uncertain: float = 0.0) -> list[dict]:
+    """``uncertain``: share of F1/F1b slots that must be uncertain on turn one (``is_uncertain``). Use it with
+    ``force_dr=0``: it selects on the turn-one evidence, where ``force_dr`` selects on the user's future claim."""
     mix = mix or DEFAULT_GRPO_MIX
     out, seen = [], set()
     for j in range(n):
         r = Rng(f"grpo|{j}")
         fam = _pick_family(mix, r.child("family").u())
         want_dr = fam in ("F1", "F1b") and r.child("dr").u() < force_dr
+        want_unc = fam in ("F1", "F1b") and r.child("unc").u() < uncertain
         item = None
         for t in range(max_tries):
             cand = make_item(fam, j + t * n, "train")
             item = cand
-            if cand["structural_hash"] in seen or (want_dr and not cand["decision_relevant"]):
+            if cand["structural_hash"] in seen or (want_dr and not cand["decision_relevant"]) or (want_unc and not is_uncertain(cand)):
                 continue  # re-roll: exact structural duplicate of an earlier slot (about 0.8% of slots) or not decision-relevant when forced
             break
         seen.add(item["structural_hash"])
