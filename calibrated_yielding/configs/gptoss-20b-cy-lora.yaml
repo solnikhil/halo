@@ -30,8 +30,8 @@ environment_kwargs:
 rewards:
   - source: environment
 
-rollout_actor_budget: 96
-max_concurrent_rollouts: 96
+rollout_actor_budget: 64
+max_concurrent_rollouts: 64
 rollout_connection_timeout: 1800.0
 request_timeout: 300.0
 max_retries: 1
@@ -74,7 +74,7 @@ mask_truncated_completions: false
 
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 1
-eval_rollout_batch_size: 96
+eval_rollout_batch_size: 64
 gradient_accumulation_steps: 96
 max_steps: 160
 learning_rate: 1.0e-05
