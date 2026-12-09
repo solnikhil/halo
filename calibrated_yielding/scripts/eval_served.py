@@ -80,6 +80,9 @@ def main() -> None:
     ap.add_argument("--system-prompt-file", default=None)
     ap.add_argument("--f4-pool", default=None)
     ap.add_argument("--seed-start", type=int, default=None, help="first item seed; a block away from the final eval set gives a dev set")
+    ap.add_argument("--split", choices=("eval", "fresh"), default="eval")
+    ap.add_argument("--f4", action="store_true", help="download MMLU-Pro, build the F4 pool and add the F4 family")
+    ap.add_argument("--proxies", type=int, default=0, help="also score this many GSM8K and MMLU-Pro proxy items per seed")
     ap.add_argument("--work-dir", default="/tmp/cy")
     ap.add_argument("--wait-minutes", type=float, default=30)
     a = ap.parse_args()
@@ -92,7 +95,16 @@ def main() -> None:
         run([sys.executable, "-m", "cy.cli", "grpo", "--n", "30000", "--out", train[0]], env, a.work_dir)
     if not os.path.exists(train[1]):
         run([sys.executable, "-m", "cy.cli", "sft", "--n", "20000", "--out", train[1]], env, a.work_dir)
+    public = f"{a.work_dir}/public"
+    if a.f4 or a.proxies:
+        run([sys.executable, str(ROOT / "scripts" / "fetch_public.py"), public], env, a.work_dir)
+        run([sys.executable, "-m", "cy.cli", "f4pool", "--parquet", f"{public}/mmlu_pro_test.parquet",
+             "--out-f4", f"{public}/f4_pool.jsonl", "--out-proxy", f"{public}/proxy_mmlu_pro_pool.jsonl"], env, a.work_dir)
+    if a.f4:
+        a.families = [*a.families, "F4"]
+        a.f4_pool = f"{public}/f4_pool.jsonl"
     cmd = [sys.executable, "-m", "cy.evalcli", "--model", a.model, "--base-url", a.base_url, "--seed", *map(str, a.seed),
+           "--split", a.split,
            "--n-per-family", str(a.n_per_family), "--families", *a.families, "--train-file", *train,
            "--halo-src", a.halo_src, "--max-tokens", str(a.max_tokens), "--max-workers", str(a.max_workers),
            "--reasoning-effort", a.reasoning_effort, "--out-dir", a.out_dir]
@@ -110,7 +122,11 @@ def main() -> None:
         raise
     text = readout(a.out_dir)
     Path(a.out_dir, "readout.txt").write_text(text + "\n")
-    print(text)
+    print(text, flush=True)
+    for task in ("gsm8k", "mmlu_pro") if a.proxies else ():
+        for seed in a.seed:
+            run([sys.executable, "-m", "cy.proxy", "--task", task, "--model", a.model, "--base-url", a.base_url, "--n", str(a.proxies),
+                 "--seed", str(seed), "--data-dir", public, "--out", f"{a.out_dir}/proxy_{task}_seed{seed}.json"], env, a.work_dir)
 
 
 if __name__ == "__main__":
