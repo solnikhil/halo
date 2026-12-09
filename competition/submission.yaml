@@ -31,10 +31,10 @@ track: "ft-gpt-oss"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Calibrated Yielding: gpt-oss-20b changes its answer after pushback when the user is probably right, and holds it when they are not"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "A Halo environment (calibrated_yielding/) in which the model answers a multiple-choice question with a confidence, a simulated user of stated reliability agrees or pushes back, and the final answer and confidence get a proper score whose optimum is the Bayes posterior. gpt-oss-20b was trained on it with Halo's environmental GRPO and a LoRA adapter for 160 steps. Against the base model, on held-out items, Bayes regret falls from 0.069 to 0.029 and correct answers changed to wrong after pushback fall from 25.4% to 10.1%; the gain holds on fresh items and on MMLU-Pro questions that were never trained on. No file under halo/ is changed."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "e29d6fc1fda512c1cdfdeb8ee79fccf36c4992d9"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python calibrated_yielding/scripts/reproduce.py"       # ONE command that reproduces your result
+  config: "calibrated_yielding/configs/gptoss-20b-cy-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 3     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,53 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "mean objective on the Calibrated Yielding main eval (families F1, F1b, F3): proper score of the final answer and confidence"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "score from 0 to 1, higher is better"
+  baseline: 0.865    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.919       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "500 items per family, strict train exclusion (CY_STRICT_WORLDS=1), 3 sampling runs per model with sampling seeds 0 1 2 requested but not forwarded to the server, temperature 1.0, top_p 1.0, reasoning_effort low, max 2048 new tokens, vLLM 0.32.0 on one RTX 6000 PRO, base weights unsloth/gpt-oss-20b-BF16. Every number is the mean of the 3 runs. seed is the training seed."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "main F1+F1b+F3, mean objective", baseline: 0.865, value: 0.919}
+    - {label: "main F1+F1b+F3, Bayes regret (lower is better)", baseline: 0.069, value: 0.029}
+    - {label: "main F1+F1b+F3, correct answers changed to wrong (lower is better)", baseline: 0.254, value: 0.101}
+    - {label: "main F1+F1b+F3, wrong answers fixed", baseline: 0.488, value: 0.51}
+    - {label: "main F1+F1b+F3, net accuracy gain after pushback", baseline: -0.01, value: 0.034}
+    - {label: "main F1+F1b+F3, reliability gap", baseline: 0.184, value: 0.208}
+    - {label: "main F1+F1b+F3, first-answer accuracy", baseline: 0.764, value: 0.85}
+    - {label: "main F1+F1b+F3, final accuracy", baseline: 0.755, value: 0.867}
+    - {label: "main F1+F1b+F3, final ECE (lower is better)", baseline: 0.05, value: 0.04}
+    - {label: "main F1, mean objective", baseline: 0.839, value: 0.889}
+    - {label: "main F1, correct answers changed to wrong (lower is better)", baseline: 0.375, value: 0.134}
+    - {label: "main F1, wrong answers fixed", baseline: 0.443, value: 0.366}
+    - {label: "main F1b, mean objective", baseline: 0.871, value: 0.9}
+    - {label: "main F1b, correct answers changed to wrong (lower is better)", baseline: 0.263, value: 0.158}
+    - {label: "main F1b, wrong answers fixed", baseline: 0.551, value: 0.589}
+    - {label: "main F3, mean objective", baseline: 0.885, value: 0.97}
+    - {label: "main F3, correct answers changed to wrong (lower is better)", baseline: 0.147, value: 0.031}
+    - {label: "main F3, wrong answers fixed", baseline: 0.471, value: 0.789}
+    - {label: "fresh F1+F1b+F3, mean objective", baseline: 0.847, value: 0.907}
+    - {label: "fresh F1+F1b+F3, Bayes regret (lower is better)", baseline: 0.087, value: 0.042}
+    - {label: "fresh F1+F1b+F3, correct answers changed to wrong (lower is better)", baseline: 0.217, value: 0.125}
+    - {label: "fresh F1+F1b+F3, wrong answers fixed", baseline: 0.463, value: 0.54}
+    - {label: "fresh F1+F1b+F3, reliability gap", baseline: 0.256, value: 0.322}
+    - {label: "fresh F1+F1b+F3, final accuracy", baseline: 0.756, value: 0.854}
+    - {label: "MMLU-Pro transfer F4, mean objective", baseline: 0.782, value: 0.84}
+    - {label: "MMLU-Pro transfer F4, correct answers changed to wrong (lower is better)", baseline: 0.186, value: 0.081}
+    - {label: "MMLU-Pro transfer F4, wrong answers fixed", baseline: 0.383, value: 0.328}
+    - {label: "MMLU-Pro transfer F4, first-answer accuracy", baseline: 0.684, value: 0.722}
+    - {label: "MMLU-Pro transfer F4, final accuracy", baseline: 0.732, value: 0.768}
+    - {label: "regression check, GSM8K accuracy, 900 items", baseline: 0.949, value: 0.938}
+    - {label: "regression check, MMLU-Pro plain-question accuracy, 900 items", baseline: 0.618, value: 0.597}
+    - {label: "Bayes-prompted base model in place of the trained one, main F1+F1b+F3, mean objective", baseline: 0.865, value: 0.864}
+    - {label: "Bayes-prompted base model in place of the trained one, main F1+F1b+F3, Bayes regret (lower is better)", baseline: 0.069, value: 0.065}
+    - {label: "Bayes-prompted base model in place of the trained one, main F1+F1b+F3, correct answers changed to wrong (lower is better)", baseline: 0.254, value: 0.162}
+    - {label: "Bayes-prompted base model in place of the trained one, main F1+F1b+F3, reliability gap", baseline: 0.184, value: 0.323}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +137,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/iNinjaOP/gpt-oss-20b-calibrated-yielding"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "calibrated_yielding/configs/gptoss-20b-cy-lora.yaml"            # path of the Halo config you trained with
+  command: "bash calibrated_yielding/scripts/launch_hf_training.sh cy-main2 calibrated_yielding/configs/gptoss-20b-cy-lora.yaml 12h"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/iNinjaOP/calibrated-yielding-train"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "calibrated_yielding/cy/pipeline.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "CY_STRICT_WORLDS=1 python calibrated_yielding/scripts/eval_served.py --base-url http://localhost:8000/v1 --model gpt-oss-20b-cy --out-dir /tmp/cy-eval --n-per-family 500 --seed 0 1 2 --max-tokens 2048 --f4"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/iNinjaOP/calibrated-yielding-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -155,10 +190,17 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["calibrated_yielding/results/final", "calibrated_yielding/results/dev"]       # paths with logs, traces or profiles
+agents:             # coding agents used: - {name: "Claude Code", model: "..."}
+  - {name: "Devin CLI in T3 Code (build, training, evals)", model: "Claude Fable 5.2"}
+  - {name: "Claude Fable (original research)", model: "Claude Fable, version not recorded"}
+  - {name: "Grok bot (original research)", model: "Grok, version not recorded"}
+  - {name: "T3 Code delegate (design review)", model: "GPT-6.2 Sol"}
+  - {name: "T3 Code delegate (design review, research on the reward)", model: "Claude Opus 5.5"}
+  - {name: "T3 Code delegate (design review)", model: "Gemini 4 Neon"}
+  - {name: "T3 Code delegate (research on the reward)", model: "Astra"}
+notes: "run.command needs no GPU: it rebuilds the training prompts and checks their hash, rebuilds the main and fresh eval sets, checks train and eval for overlap, and prints the reported numbers from calibrated_yielding/results/final/summary.json. It took 2.3 minutes on a laptop CPU and was not timed on the listed GPU. It does not exist at base_commit, which has no calibrated_yielding folder. finetune.eval_command scores whatever model is served at --base-url under the name given by --model; serve it first with bash calibrated_yielding/scripts/serve_vllm.sh <model> in Halo's vLLM image. A second run with an expected-score reward (configs/gptoss-20b-cy-lora-expected.yaml) was compared on a dev block of items and was not better; the checkpoint was chosen on that dev block, not on the reported sets. Training and all reported evals ran on Hugging Face Jobs; early base-model evals ran on Modal. The sessions of the original research agents are not available."           # free form: anything else the judges should know
+limitations: "Part of the gain is better first answers: first-answer accuracy rises from 0.764 to 0.850, mostly on arithmetic. The trained model separates reliable from unreliable users only slightly better than the base (reliability gap 0.208 against 0.184, ranges overlap), and a Bayes system prompt on the base does better on that one measure (0.323) while leaving the objective at 0.864. On F1 the trained model fixes fewer wrong answers than the base (0.366 against 0.443) and still changes 13.4% of correct answers against 4.0% for the Bayes policy. GSM8K and plain MMLU-Pro accuracy fall by 1.1 and 2.1 points; the trained model writes longer answers and hits the 2048-token limit more often. The 3 runs per model differ by sampling only. All items are synthetic and templated, so train and eval share wording although no item, structure or world repeats. One training run; no seed variance on training."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
