@@ -1,0 +1,69 @@
+{
+ "builder": "fdsft1",
+ "format": "halo-sft-messages",
+ "conversation_field": "messages",
+ "params": {
+  "k_dist": 16,
+  "k_single": 0,
+  "k_open": 16,
+  "seed": 0,
+  "system": null,
+  "allow_splits": [
+   "train"
+  ]
+ },
+ "n_items": 5980,
+ "n_skipped_open_without_pool": 0,
+ "n_rows": 50762,
+ "items_by_family_kind": {
+  "finite_universe/dist": 40,
+  "finite_universe/single": 40,
+  "int_range/dist": 937,
+  "int_range/single": 937,
+  "list_pick/dist": 936,
+  "list_pick/single": 936,
+  "mcq_key/dist": 937,
+  "mcq_key/single": 937,
+  "open_universe/open": 20,
+  "weighted_coin/dist": 130,
+  "weighted_coin/single": 130
+ },
+ "rows_by_family_kind": {
+  "finite_universe/dist": 640,
+  "finite_universe/single": 0,
+  "int_range/dist": 14992,
+  "int_range/single": 0,
+  "list_pick/dist": 14976,
+  "list_pick/single": 0,
+  "mcq_key/dist": 14992,
+  "mcq_key/single": 0,
+  "open_universe/open": 320,
+  "weighted_coin/dist": 2080,
+  "weighted_coin/single": 0
+ },
+ "rows_by_kind": {
+  "dist": 47680,
+  "open": 320,
+  "single": 0,
+  "replay": 2762
+ },
+ "replay": {
+  "rows": 2762,
+  "status": "included",
+  "note": "base-model correct answers from a GPU run; never generated here"
+ },
+ "out": "stage/train_ablate.jsonl",
+ "sha256": "2144662f0babeb1598dd9d512758f8293b19d36aba610562203e71fddca48eb3",
+ "inputs": [
+  {
+   "path": "stage/train_items.jsonl",
+   "sha256": "f2f8fa6e97b99292f40360b86a546ed81a1e8f32bd67f97387f146ab9e578d01"
+  }
+ ],
+ "replay_inputs": [
+  {
+   "path": "results/base-s0/base_replay_3000.json",
+   "sha256": "4a4c5f1207f66337a6f008febd2630b35c441837cf05061d1f9f7776092fc3eb"
+  }
+ ]
+}
