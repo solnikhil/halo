@@ -56,8 +56,11 @@ def main() -> int:
     print(run(["-m", "fd.checks", "--train", w / "train_items.jsonl", "--held", *held, "--out",
                w / "contamination.json"], FD)[:1500])
     r = FD / "results"
+    print("round 1 (HF Jobs, earlier parser; includes the no-twin comparison run):")
     print(run(["-m", "fd.eval.compare", f"base={r / 'final-base'}", f"main={r / 'final-main'}",
                f"ablate={r / 'final-ablate'}"], FD))
+    print("round 2, the reported numbers (Modal, fixed parser, reasoning on, tool use, baselines, paired checks):")
+    print(run([FD / "scripts" / "round2_summary.py"], FD)[:8000])
     return 0
 
 

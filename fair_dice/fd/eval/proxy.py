@@ -52,7 +52,8 @@ def _norm_num(s: str) -> str | None:
 
 
 def grade(task: str, gold: str, text: str) -> tuple[bool, bool]:
-    lines = _ANS.findall(text or "")
+    text = (text or "").rsplit("</think>", 1)[-1]  # grade the answer, not the reasoning trace
+    lines = _ANS.findall(text)
     if task == "gsm8k":
         got = _norm_num(lines[-1]) if lines else None
         ok = got is not None and math.isclose(float(got), float(gold), abs_tol=1e-6)
@@ -81,7 +82,8 @@ def run(task: str, rows: list[dict], client, *, n: int, seed: int, max_tokens: i
         except Exception as e:  # noqa: BLE001
             return {"id": it["id"], "error": repr(e)[:200]}
         ok, fmt = grade(task, it["gold"], text)
-        return {"id": it["id"], "correct": ok, "format_ok": fmt}
+        return {"id": it["id"], "correct": ok, "format_ok": fmt, "chars": len(text),
+                "closed_think": ("</think>" in text) if "<think>" in text else None}
 
     with ThreadPoolExecutor(workers) as ex:
         res = list(ex.map(one, items))
@@ -90,4 +92,5 @@ def run(task: str, rows: list[dict], client, *, n: int, seed: int, max_tokens: i
     return {"task": task, "n_scored": len(scored), "n_errors": len(res) - len(scored),
             "accuracy": k / len(scored) if scored else None, "wilson95": wilson(k, len(scored)),
             "format_miss": sum(not r["format_ok"] for r in scored), "sample_seed": seed,
-            "item_ids_sha256": hashlib.sha256("\n".join(i["id"] for i in items).encode()).hexdigest()}
+            "item_ids_sha256": hashlib.sha256("\n".join(i["id"] for i in items).encode()).hexdigest(),
+            "per_item": res}

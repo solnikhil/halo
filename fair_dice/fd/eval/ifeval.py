@@ -14,7 +14,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .client import Client
+from .client import Client, strip_think
 
 SRC = ("google/IFEval", "ifeval_input_data.jsonl", "966cd89545d6b6acfd7638bc708b98261ca58e84")
 
@@ -41,7 +41,7 @@ def main(argv=None) -> int:
     client = Client(a.base_url, a.model, chat_template_kwargs=json.loads(a.chat_template_kwargs))
 
     def one(doc):
-        text = client.complete(doc["prompt"], n=1, seed=None, max_tokens=a.max_tokens, greedy=True)[0]
+        text = strip_think(client.complete(doc["prompt"], n=1, seed=None, max_tokens=a.max_tokens, greedy=True)[0])
         r = utils.process_results(doc, [text])
         return {"key": doc["key"], **r, "chars": len(text)}
 

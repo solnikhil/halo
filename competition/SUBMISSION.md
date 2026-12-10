@@ -25,19 +25,21 @@ GSM8K and MMLU-Pro do not drop. So the twins fix look-alike confusion; they are 
 ## Result
 
 Median excess total variation to the requested distribution over all random items (lower is better; 0 is a perfect
-sampler): base 0.287, trained 0.147, mean of eval seeds 0, 1, 2, one RTX 6000 PRO, temperature 1, top_p 1, top_k off,
-reasoning off, training seed 42 (transformers default, not set in the config).
+sampler): base 0.286, trained 0.126, mean of eval seeds 0, 1, 2, temperature 1, top_p 1, top_k off, reasoning off,
+training seed 42, served on an H100.
 
-- Held-out everyday prompts (1-10, 1-100, d6, d20, coin, letter): 0.494 → 0.074
-- Eval split (new templates and ranges, dice sums and shuffles never trained): 0.258 → 0.172
-- Fresh items, seed 0: 0.259 → 0.161
-- Valid answers on random items: 0.875 → 0.921
-- Single-answer accuracy at T=1: 0.785 → 0.847; greedy: 0.855 → 0.893; fresh items at T=1: 0.731 → 0.810
-- Single-answer items answered more than one way: 0.510 → 0.308 (the comparison run without twins: 0.665)
-- GSM8K (300 per seed, greedy): 0.926 → 0.927
-- MMLU-Pro (300 per seed, greedy): 0.493 → 0.477
-- IFEval (541, greedy, one run): prompt-level strict 0.826 → 0.821; instruction-level strict 0.879 → 0.876
-- Hackathon ideas (100 per seed for one brief, 3 seeds): largest theme share 0.39 → 0.29
+- Held-out everyday prompts (1-10, 1-100, d6, d20, coin, letter): 0.488 → 0.070
+- Eval split (new templates and ranges, two families never trained): 0.255 → 0.150; fresh items (3 seeds): 0.261 → 0.150
+- By family: integer ranges 0.356 → 0.082, answer letters 0.277 → 0.048, lists 0.291 → 0.178, fixed sets 0.329 → 0.192,
+  dice sums 0.193 → 0.159, shuffles 0.261 → 0.240, weighted coins 0.072 → 0.097 (worse, on heads-weighted coins)
+- Single-answer accuracy at T=1: 0.785 → 0.855; answered more than one way 0.524 → 0.308 (everyday twins: worse)
+- Baselines on the base model, seed 0: a "be random" system prompt 0.254, temperature 1.3 0.327, shipped top_p 0.95 0.286
+  (trained at top_p 0.95: 0.120)
+- GSM8K full test: 0.908 → 0.911; MMLU-Pro 1,000 paired items: 0.502 → 0.514 (paired 95% interval −0.013 to +0.037)
+- Reasoning on: GSM8K 0.943 → 0.930, MMLU-Pro 0.647 → 0.633 (300 each, intervals include 0), IFEval 0.854 → 0.852
+- IFEval reasoning off: 0.826 → 0.821
+- Tool-use smoke test (60 items): 0.967 → 0.900; the trained model four times claims to send an email without calling
+  the tool
 
 ## How to reproduce
 
@@ -56,8 +58,8 @@ Baldelli et al., arXiv 2605.11845 (training to match a target distribution).
 
 ## Limits
 
-One training run per recipe. MMLU-Pro is 1 to 2 points lower on every seed, within the noise of 300 items. No
-tool-use check. The gains need a sampling server; at temperature 0 every user still gets the same answer. Long-form
+One training run per recipe. Heads-weighted coins get worse. A small tool-use drop (four emails claimed sent
+without a call). The gains need a sampling server; at temperature 0 every user still gets the same answer. Long-form
 diversity was not trained.
 
 ## Acknowledgment

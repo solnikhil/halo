@@ -71,7 +71,12 @@ def main(argv=None) -> int:
                     help="shipped = send no sampling values, so the server's generation config applies (start vLLM without "
                          "--generation-config vllm for this)")
     ap.add_argument("--chat-template-kwargs", default='{"enable_thinking": false}')
+    ap.add_argument("--temperature", type=float, help="baseline: override the sampled temperature (primary decoding)")
+    ap.add_argument("--top-p", type=float, help="override top_p, e.g. 0.95 = Nemotron's shipped value")
+    ap.add_argument("--system-prompt-file", help="baseline: prepend this system prompt to every request")
     ap.add_argument("--proxy-n", type=int, default=300)
+    ap.add_argument("--gsm8k-n", type=int, help="GSM8K items (default --proxy-n)")
+    ap.add_argument("--mmlu-n", type=int, help="MMLU-Pro items (default --proxy-n)")
     ap.add_argument("--proxy-max-tokens", type=int, default=2048)
     ap.add_argument("--data-dir", default="data/public")
     ap.add_argument("--workers", type=int, default=32)
@@ -79,13 +84,20 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if not a.base_url:
         raise SystemExit("fd.eval: no endpoint. Pass --base-url or set VLLM_SERVER_URL.")
+    sampling = dict(PRIMARY) if a.decoding == "primary" else {}
+    if a.temperature is not None:
+        sampling["temperature"] = a.temperature
+    if a.top_p is not None:
+        sampling["top_p"] = a.top_p
+    system = Path(a.system_prompt_file).read_text(encoding="utf-8").strip() if a.system_prompt_file else None
     client = Client(a.base_url, a.model, chat_template_kwargs=json.loads(a.chat_template_kwargs),
-                    sampling=PRIMARY if a.decoding == "primary" else {})
+                    sampling=sampling, system_prompt=system)
     t0 = time.time()
     out: dict = {"model": a.model, "seed": a.seed, "suite": a.suite, "decoding": a.decoding,
-                 "sampling_contract": {"primary": PRIMARY if a.decoding == "primary" else "server generation config",
+                 "sampling_contract": {"primary": sampling or "server generation config",
                                        "greedy": GREEDY, "chat_template_kwargs": client.ctk, "draws": a.draws,
-                                       "single_draws": a.single_draws, "max_tokens": a.max_tokens}}
+                                       "single_draws": a.single_draws, "max_tokens": a.max_tokens,
+                                       "system_prompt": system}}
     if a.suite in ("all", "items"):
         items = load_items(a)
         with ThreadPoolExecutor(a.workers) as ex:
@@ -98,10 +110,10 @@ def main(argv=None) -> int:
     if a.suite in ("all", "regress"):
         d = Path(a.data_dir)
         out["regress"] = {
-            "gsm8k": proxy.run("gsm8k", proxy.read_gsm8k(d / "gsm8k_test.parquet"), client, n=a.proxy_n, seed=a.seed,
-                               max_tokens=a.proxy_max_tokens, workers=a.workers),
-            "mmlu_pro": proxy.run("mmlu_pro", proxy.read_mmlu_pro(d / "mmlu_pro_test.parquet"), client, n=a.proxy_n,
-                                  seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers)}
+            "gsm8k": proxy.run("gsm8k", proxy.read_gsm8k(d / "gsm8k_test.parquet"), client, n=a.gsm8k_n or a.proxy_n,
+                               seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers),
+            "mmlu_pro": proxy.run("mmlu_pro", proxy.read_mmlu_pro(d / "mmlu_pro_test.parquet"), client,
+                                  n=a.mmlu_n or a.proxy_n, seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers)}
     out["seconds"] = round(time.time() - t0, 1)
     Path(a.out).write_text(json.dumps(out, indent=1))
     brief = {k: v for k, v in out.items() if k not in ("per_item",)}

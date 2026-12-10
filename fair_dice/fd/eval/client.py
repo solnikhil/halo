@@ -4,6 +4,8 @@ Sampling contract (BUILD_SPEC "Eval contract"): every sampled request sends temp
 and no penalties explicitly, so nothing falls back to the model's shipped generation_config. Start vLLM with
 ``--generation-config vllm`` as well. Draws come as ``n`` completions of one request whose seed is
 hash(seed, item_id, chunk); greedy requests use temperature 0.
+
+Optional: a system prompt (for prompted baselines), extra request fields (``tools``), and sampling overrides.
 """
 
 from __future__ import annotations
@@ -24,13 +26,19 @@ def draw_seed(seed: int, item_id: str, chunk: int = 0) -> int:
     return int.from_bytes(h[:4], "little") & 0x7FFFFFFF
 
 
+def strip_think(text: str) -> str:
+    """The reply after the last ``</think>`` (reasoning-on output carries its trace in the content)."""
+    return (text or "").rsplit("</think>", 1)[-1].strip()
+
+
 class Client:
     def __init__(self, base_url: str, model: str, *, api_key: str = "EMPTY", chat_template_kwargs: dict | None = None,
-                 timeout: float = 600, retries: int = 3, sampling: dict | None = None):
+                 timeout: float = 1800, retries: int = 3, sampling: dict | None = None, system_prompt: str | None = None):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.model, self.api_key, self.timeout, self.retries = model, api_key, timeout, retries
         self.ctk = chat_template_kwargs or {}
         self.sampling = dict(PRIMARY if sampling is None else sampling)
+        self.system_prompt = system_prompt
 
     def _post(self, body: dict) -> dict:
         data = json.dumps(body).encode()
@@ -46,9 +54,12 @@ class Client:
                 time.sleep(0.5 * (attempt + 1))
         raise RuntimeError(f"request failed after {self.retries + 1} tries: {err!r}")
 
-    def complete(self, prompt: str, *, n: int, seed: int | None, max_tokens: int, greedy: bool = False) -> list[str]:
-        body = {"model": self.model, "messages": [{"role": "user", "content": prompt}], "n": n, "max_tokens": max_tokens,
-                **(GREEDY if greedy else self.sampling)}
+    def complete(self, prompt: str, *, n: int, seed: int | None, max_tokens: int, greedy: bool = False,
+                 extra: dict | None = None) -> list[str]:
+        msgs = ([{"role": "system", "content": self.system_prompt}] if self.system_prompt else []) + \
+               [{"role": "user", "content": prompt}]
+        body = {"model": self.model, "messages": msgs, "n": n, "max_tokens": max_tokens,
+                **(GREEDY if greedy else self.sampling), **(extra or {})}
         if seed is not None:
             body["seed"] = seed
         if self.ctk:
