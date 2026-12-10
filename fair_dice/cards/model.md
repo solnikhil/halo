@@ -16,7 +16,8 @@ of [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-
 
 - **samples from the distribution you ask for**: "pick a number from 1 to 10", "a coin that lands heads 35% of the
   time", "shuffle these five", "pick the answer letter so each letter is equally likely";
-- **stays exact on look-alike questions with one right answer**: "the largest odd number from 693 to 701", "which
+- **answers look-alike questions with one right answer more reliably than the base model** (it still misses 15%
+  of draws at temperature 1): "the largest odd number from 693 to 701", "which
   outcome is more likely", "which letter marks the correct answer".
 
 Asked "pick a random number from 1 to 10" 200 times at temperature 1, the base model said 7 in 131 of them.
@@ -38,7 +39,11 @@ without the look-alike rows. Temperature 1, top_p 1, top_k off, reasoning off.
 | IFEval, 541 prompts, prompt-level strict | 0.826 | 0.821 | not run |
 
 Training on random requests alone (the comparison run) makes the model sample fairly but answer single-answer
-questions less consistently. The look-alike rows keep the sampling gain and remove that cost.
+questions less consistently; its GSM8K and MMLU-Pro do not drop. The look-alike rows keep the sampling gain and
+fix that confusion. Most of the gain is on integer ranges; shuffles barely move (0.263 to 0.241) and held-out coin
+probabilities get slightly worse (0.077 to 0.095). On the 36 everyday single-answer twins the share answered more
+than one way rises (0.11 to 0.17). Some random answers fall outside the requested set (for a NATO code word it
+often answers words such as "bear").
 
 ## Use
 
