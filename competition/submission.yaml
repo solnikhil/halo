@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-nemotron"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,15 +31,15 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Selective Fair Dice: Nemotron 3 Nano 4B samples the distribution you ask for and stays exact when there is one answer"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "LoRA SFT with Halo 1.3.0 (stock scripts/training/sft.py, no Halo change) of NVIDIA-Nemotron-3-Nano-4B-BF16 on code-generated rows. Random-request rows repeat each prompt 16 times with answers drawn systematically from the stated distribution, which makes cross-entropy fit that distribution. Each random prompt has a look-alike twin from the same template with one right answer, and 2,762 replay rows hold the base model's own correct GSM8K-train answers. Everyday prompts (1-10, d6, fair coin...), two families and all eval templates are held out of training. Result over three seeds: excess total variation to the target falls from 0.287 to 0.147 (0.494 to 0.074 on the held-out everyday prompts), single-answer items answered more than one way fall from 0.510 to 0.308, GSM8K and IFEval are unchanged and MMLU-Pro is 1.6 points lower. The same recipe without the look-alike rows samples as well but raises that rate to 0.665, the capability cost prior work reports."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "e29d6fc1fda512c1cdfdeb8ee79fccf36c4992d9"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python fair_dice/scripts/reproduce.py"       # ONE command that reproduces your result
+  config: "fair_dice/stage/sft_nemotron_main.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 1     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,19 +68,33 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "median excess total variation to the requested distribution, all random items (lower is better)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "TV distance"
+  baseline: 0.287    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.147       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Eval seeds 0, 1, 2 (python -m fd.eval --seed S; the seed picks the generated items and every draw seed). 100 draws per random item and 20 per single-answer item at temperature 1, top_p 1, top_k -1, min_p 0, reasoning off, vLLM 0.32 with --generation-config vllm; greedy for GSM8K/MMLU-Pro (300 items each) and IFEval (541). Values are means over seeds; training seed is the Halo default 42, one run per recipe."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
+    - {label: "excess TV, all random items", baseline: 0.287, value: 0.147}
+    - {label: "excess TV, held-out everyday prompts (1-10, 1-100, d6, d20, coin, letter)", baseline: 0.494, value: 0.074}
+    - {label: "excess TV, eval split (new templates and ranges, dice sums and shuffles never trained)", baseline: 0.258, value: 0.172}
+    - {label: "excess TV, fresh items, seed 0", baseline: 0.259, value: 0.161}
+    - {label: "valid answers on random items", baseline: 0.875, value: 0.921}
+    - {label: "single-answer accuracy at T=1", baseline: 0.785, value: 0.847}
+    - {label: "single-answer accuracy, greedy", baseline: 0.855, value: 0.893}
+    - {label: "single-answer items answered more than one way (lower is better)", baseline: 0.510, value: 0.308}
+    - {label: "single-answer accuracy at T=1, fresh items", baseline: 0.731, value: 0.810}
+    - {label: "GSM8K test, 300 items per seed, greedy", baseline: 0.926, value: 0.927}
+    - {label: "MMLU-Pro test, 300 items per seed, greedy", baseline: 0.493, value: 0.477}
+    - {label: "IFEval prompt-level strict, 541 prompts, greedy, one run", baseline: 0.826, value: 0.821}
+    - {label: "IFEval instruction-level strict", baseline: 0.879, value: 0.876}
+    - {label: "hackathon ideas: largest theme share in 100 replies, same prompt, 3 seeds", baseline: 0.39, value: 0.29}
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
@@ -92,7 +106,7 @@ optimization:
   category: ""
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
+  dataset: "https://huggingface.co/datasets/iNinjaOP/fair-dice-train"
   subset: ""
   dataset_reason: ""
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
@@ -102,15 +116,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "iNinjaOP/nemotron-3-nano-4b-fair-dice"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "fair_dice/stage/sft_nemotron_main.yaml"            # path of the Halo config you trained with
+  command: "hf jobs run --flavor rtx-pro-6000 --timeout 150m --secrets HF_TOKEN -e FD_CONFIG=sft_nemotron_main.yaml -e FD_DEST=hf://buckets/<user>/halo-runs/fd-nemotron-main -v ./fair_dice/stage:/stage:ro public.ecr.aws/whitecircle/halo:blackwell-1.3.0 -- bash /stage/train_job.sh"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "fair_dice/fd/gen, fair_dice/fd/data (python -m fd.gen, python -m fd.data, python -m fd.data.replay)"      # path of the code that generated it
+  generated_with: ["Hugging Face Jobs, vLLM 0.32: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (replay rows only; every other row is generated by code)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python fair_dice/scripts/eval.py --base-url  --model <served-model-name> --seed <SEED> --out results.json"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/iNinjaOP/fair-dice-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -155,11 +169,16 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["fair_dice/results", "fair_dice/stage", "fair_dice/notebooks/k1_results_nemotron.json", "fair_dice/notebooks/k1_results_qwen.json"]       # paths with logs, traces or profiles
+agents:            # coding agents used: - {name: "Claude Code", model: "..."}
+  - {name: "Kiro in T3 Code (lead: build, training, evals, write-up pack)", model: "Claude Opus 5.5"}
+  - {name: "T3 Code delegate (generator, SFT data, contamination check)", model: "Claude Opus 5.5"}
+  - {name: "T3 Code delegate (headroom notebook, model compatibility notes)", model: "Gemini 4 Neon"}
+  - {name: "Kiro sub-agents (idea research: literature, adjacent ideas, feasibility, red team, competitors)", model: "Claude Opus 5.5"}
+  - {name: "Codex in T3 Code (earlier Nemotron SFT prep, not used for this method)", model: "GPT, version not recorded"}
+notes: "Second entry from @solnikhil; the first is Calibrated Yielding on ft-gpt-oss (branch work), a different method that shares only infrastructure patterns (seeded Rng, GSM8K/MMLU-Pro proxy code). The base model was chosen after a free headroom check on Nemotron and Qwen3-4B (fair_dice/notebooks). Halo note: with transformers 5.x this dense checkpoint reports n_routed_experts=8, so a list of LoRA targets has up_proj/down_proj peeled as expert projections and the run is refused; the recipe passes a regex instead, which reaches all 92 linear layers. The judges' fresh items: python -m fd.eval --splits fresh --seed S draws new parameters from the fresh seed block, and --items file.jsonl scores hand-written items in the schema of fair_dice/fd/schema.py. The reproduce command is CPU-only (no token): it rebuilds both training sets and checks their sha256, rebuilds the scored eval sets, runs the contamination check and prints the reported table. It cannot run on the base commit, which has no fair_dice folder."           # free form: anything else the judges should know
+limitations: "One training run per recipe; the three seeds vary eval items and sampling only. MMLU-Pro is 1 to 2 points lower on every seed (paired, same items), within the noise of 300 items but consistent. No tool-use check. Gains need a sampling server: at temperature 0 every user still gets the same answer, and Nemotron's shipped top_p 0.95 trims rare options, so the eval pins top_p 1. Fresh items reuse the eval wordings with new parameters. Training answers are short; long-form diversity was not trained: on 100 hackathon ideas for one brief, the base already gave 92% distinct titles, and training lowered the largest theme share from 0.39 to 0.29 with a keyword tagger, a crude measure. Parsing is rule-based; unparseable replies count as invalid for both models."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", model_revision: "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f", halo_image: "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
