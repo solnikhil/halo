@@ -74,7 +74,12 @@ def parse_choice(text: str, support: list[str]) -> str | None:
         m = re.fullmatch(r"\(?([A-Za-z])\)?[.!]?", t) or re.search(
             r"(?:answer|letter|option|choice|pick|is|:)\s*(?:is)?\s*[:\-]?\s*\(?([A-Za-z])\)?[.!]?$", t, re.I)
         if not m:
-            return None
+            # Short replies ("I picked D.", "Let's go with D.", "D it is.", "It's D."): exactly one standalone capital
+            # that is an option. Capitals only, so the article "a" never counts; "I" counts only if it is an option.
+            if len(t.split()) > 8:
+                return None
+            caps = {c for c in re.findall(r"(?<![A-Za-z'])([A-Z])(?![A-Za-z'])", t) if c in support}
+            return caps.pop() if len(caps) == 1 else None
         g = m.group(1)
         for s in (g, g.upper(), g.lower()):
             if s in support:
