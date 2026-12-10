@@ -78,7 +78,9 @@ def parse_choice(text: str, support: list[str]) -> str | None:
             # that is an option. Capitals only, so the article "a" never counts; "I" counts only if it is an option.
             if len(t.split()) > 8:
                 return None
-            caps = {c for c in re.findall(r"(?<![A-Za-z'])([A-Z])(?![A-Za-z'])", t) if c in support}
+            caps = {m2.group(1) for m2 in re.finditer(r"(?<![A-Za-z'])([A-Z])(?![A-Za-z'])", t)
+                    if m2.group(1) in support
+                    and not (m2.group(1) == "I" and re.match(r"\s+[a-z]", t[m2.end():]))}  # the pronoun "I picked"
             return caps.pop() if len(caps) == 1 else None
         g = m.group(1)
         for s in (g, g.upper(), g.lower()):

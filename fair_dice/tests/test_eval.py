@@ -141,7 +141,9 @@ COIN, ABC, DESSERT, NATO, LOWER = ["heads", "tails"], list("ABCDE"), ["ice cream
     ("The day directly after Tuesday is Wednesday.", ["Monday", "Tuesday", "Wednesday"], "Wednesday"),
     ("Monday or Tuesday", ["Monday", "Tuesday", "Wednesday"], None),
     ("I picked D.", ABC, "D"), ("Let's go with D.", ABC, "D"), ("D it is.", ABC, "D"), ("It's D.", ABC, "D"),
-    ("A or D", ABC, None), ("I'd say B or C.", ABC, None)])
+    ("A or D", ABC, None), ("I'd say B or C.", ABC, None),
+    ("I cannot help with that.", list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"), None),
+    ("I picked Q.", list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"), "Q"), ("I", list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"), "I")])
 def test_parse_choice(text, support, expect):
     assert parse(text, {"kind": "dist", "parse": "choice", "support": support}) == expect
 
