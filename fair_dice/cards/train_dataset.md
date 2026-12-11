@@ -29,7 +29,7 @@ name for our band") instead of the same few.
 | `open_train.jsonl` | 1,500 | The open-ended training prompts (38 categories) |
 | `open_targets_scored_{a,b}.jsonl` | 1,500 prompts | Every answer written for those prompts (21,671), in order, with its filter score |
 | `train_v2coin.jsonl` | 81,262 | Round 3 release: everything in `train_v2.jsonl` plus 4,160 extra weighted-coin rows |
-| `train_v2.jsonl` | 77,102 | 47,680 random-request rows, 23,840 look-alike single-answer rows, 2,762 replay rows, 2,500 tool-use rows |
+| `train_v2.jsonl` | 77,102 | 47,680 random-request rows, 320 open-category rows, 23,840 look-alike single-answer rows, 2,762 replay rows, 2,500 tool-use rows |
 | `train_matched.jsonl` | 77,102 | Control: as `train_v2.jsonl`, with the 23,840 look-alike rows replaced by 23,840 unrelated exact-answer rows |
 | `train_main.jsonl` | 74,602 | Round 1 (no tool rows); its model claimed to send emails without calling the tool |
 | `train_ablate.jsonl` | 50,762 | Round 1 comparison run without the look-alike rows |

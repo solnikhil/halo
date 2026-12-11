@@ -112,5 +112,7 @@ split of four other categories over three seeds, by utility. Earlier versions of
 - Coins weighted towards heads get worse than the base. Shuffles and dice sums, never trained, barely move.
 - At temperature 0 every user who sends the same prompt still gets the same answer; the gains need sampling.
 - One training run per mix. The open-ended held-out results are from one eval seed; the dev split has three.
+- The base model's replies were sampled on H100 GPUs and this model's on an RTX PRO 6000, with the same harness,
+  seeds and items; one judge job scored both.
 
 Made for the White Circle Halo Competition. Team lead: @solnikhil.

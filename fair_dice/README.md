@@ -16,7 +16,7 @@ LoRA SFT with Halo 1.3.0 (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0`), se
 | 1 | Random-request rows (16 answers per prompt spread over the target) plus look-alike twins and GSM8K replay | Fair sampling; the model claimed tool actions it never called |
 | 2 | Fixed parser; reasoning-on, tool, prompted and temperature baselines | Found the tool problem |
 | 3 | 2,500 tool-use rows on ten tools the eval never uses, extra coin rows, matched control (`v2coin`) | Tool use back to base; pairing with twins is what keeps single answers exact |
-| 4 | 20,610 open-ended rows: the base model's own answers, each written knowing the earlier ones, filtered by Qwen3-14B (`v3`) | Open-ended utility up 0.7 to 0.9 on NoveltyBench and untrained categories at a 0.2 to 0.6 quality cost; items and checks hold |
+| 4 | 20,610 open-ended rows: the base model's own answers, each written knowing the earlier ones, filtered by Qwen3-14B (`v3`) | Open-ended utility up 0.7 to 0.9 on NoveltyBench and untrained categories at a 0.2 to 0.6 quality cost; sampling and checks hold, look-alike questions slightly less exact than round 3 |
 
 Numbers: `cards/model.md` and `results/r4_tables.txt`; how they were chosen and what is weak: `docs/writeup/WRITEUP_PACK.md`.
 

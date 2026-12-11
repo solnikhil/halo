@@ -20,7 +20,8 @@ Same Halo LoRA recipe as v2coin.
 
 **Selection.** Three mixes (all kept answers = v3, first 8 per prompt = v3h, only 7+ = v3q), chosen on a dev split of
 four other categories (startup ideas, mascots, podcast names, costumes), 3 seeds, by judge utility: v3 8.08, v3q 7.98,
-v3h 7.97 (base 7.64, v2coin 6.83). The three are within noise of each other on held-out sets too.
+v3h 7.97 (base 7.64, v2coin 6.83). On the held-out sets the three are close, and v3q is 0.18 utility higher than v3 on
+WildChat and on the untrained categories, so the dev pick was not the held-out best.
 
 **How it is measured.** 10 replies per prompt at T=1. Qwen3-32B (bf16, pinned, greedy; a different model from the
 filter) groups replies that share the same central idea and scores each 1-10, with NoveltyBench v1.1's prompts.
@@ -37,7 +38,8 @@ Utility = NoveltyBench's: each new idea earns its quality, repeats earn 0, later
 Paired over prompts, v3 minus base: utility +0.77 [+0.37, +1.20], +0.67 [+0.36, +0.99], +0.93 [+0.60, +1.27];
 quality -0.59, -0.19, -0.52. v3 minus the prompt baseline: utility +0.03, -0.18, +0.21 (all intervals include 0),
 quality +0.56, +1.30, +0.56 (all above 0). Story: **the trained model gets as much useful variety as telling the base
-"be diverse", with a third to a half of the quality cost and no prompt.** Temperature is not the fix (quality -3 to -4.7).
+"be diverse", with an eighth to a half of the quality cost (about a third overall) and no prompt.** Temperature is
+not the fix (quality -3 to -4.7).
 
 Fair Dice items and checks for v3 (5 seeds; paired against round 3's base and v2coin on the same items):
 
@@ -70,6 +72,9 @@ Weak spots to say plainly:
    +0.69 [+0.26, +1.13], so the gain is not only from those.
 6. Selectivity slipped a little vs v2coin (above); heads-weighted coins still worse than base; one run per mix;
    open-ended held-out numbers from one eval seed (dev has three).
+7. **Different GPUs.** Base, v2coin and the prompt and temperature baselines were run on Modal H100s; v3 on an HF
+   Jobs RTX PRO 6000 (Modal was disabled mid-round). Same harness, seeds and items, and one judge job scored every
+   model, but the base and v3 replies were not sampled in the same job.
 
 **A measurement lesson worth a paragraph.** Asking the judge to group all 100 hackathon replies in one answer failed
 often (invalid groupings; base got 28 then 37 depending on the judge build), and grouping one reply at a time called

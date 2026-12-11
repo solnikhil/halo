@@ -14,8 +14,8 @@
 
 Fair Dice post-trains Nemotron 3 Nano 4B with Halo 1.3.0's stock LoRA SFT (no Halo change) so that it stops giving
 everyone the same answer when there is no single right one, and keeps the answer when there is. Asked to pick 1 to
-10 at temperature 1, the base model says 7 most of the time; asked for a hackathon idea, a name or a joke, it gives
-most people one of a few answers.
+10 at temperature 1, the base model says 7 most of the time; asked ten times for a hackathon idea, a name or a joke,
+it repeats itself, with about 6.5 different ideas in 10 replies (5 on real user requests).
 
 - **Random requests.** Code-generated rows repeat each prompt 16 times with answers drawn systematically from its
   stated distribution, so cross-entropy fits that distribution. Each has a single-answer twin from the same template.
@@ -74,8 +74,9 @@ and Baldelli et al., arXiv 2605.11845 (training to match a target distribution).
 
 Open-ended variety costs 0.2 to 0.6 quality points and makes replies shorter; one hackathon brief asked 100 times
 barely improves and leans on soil ideas. The open-ended numbers rest on one LLM judge. Single-answer look-alike items
-are answered more than one way slightly more often than with the round-3 release. Heads-weighted coins get worse. The
-gains need sampling; at temperature 0 every user still gets the same answer.
+are answered more than one way slightly more often than with the round-3 release. Heads-weighted coins get worse. Base
+and trained replies were sampled on different GPUs (H100 and RTX PRO 6000) with the same harness and seeds. The gains
+need sampling; at temperature 0 every user still gets the same answer.
 
 ## Acknowledgment
 
