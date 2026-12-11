@@ -159,3 +159,26 @@ def test_floor_matches_asymptotics_and_bootstrap_is_deterministic():
     assert abs(metrics.tv_floor([0.1] * 10, 200) - 0.0846) < 0.004
     v = [0.1, 0.4, 0.2, 0.9, 0.3]
     assert metrics.bootstrap_ci(v, key="k") == metrics.bootstrap_ci(v, key="k")
+
+
+def test_suite_all_keeps_item_scores_when_later_suites_fail(server, tmp_path, monkeypatch):
+    import fd.eval.__main__ as M
+
+    def broken_open(*a, **k):
+        raise ImportError("no sentencepiece")
+
+    monkeypatch.setattr(M.openended, "run", broken_open)
+    state, url = server
+    items = _items()
+    state["fake"] = Fake(items, "perfect")
+    p = tmp_path / "items.jsonl"
+    p.write_text("\n".join(json.dumps(i) for i in items), encoding="utf-8")
+    out = tmp_path / "all.json"
+    # regress reads parquet files that this data dir does not have, open raises: both are recorded, items survive
+    assert eval_main(["--base-url", url, "--model", "m", "--suite", "all", "--items", str(p), "--draws", "50",
+                      "--single-draws", "5", "--workers", "4", "--data-dir", str(tmp_path / "nodata"),
+                      "--out", str(out)]) == 0
+    res = json.loads(out.read_text())
+    assert "summary" in res and set(res["errors"]) == {"regress", "open"} and "regress" not in res
+    with pytest.raises(ImportError):  # asked for on its own, the failure is not hidden
+        eval_main(["--base-url", url, "--model", "m", "--suite", "open", "--out", str(tmp_path / "o.json")])

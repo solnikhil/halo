@@ -1,6 +1,107 @@
-# Writeup pack: Selective Fair Dice (ft-nemotron)
+# Writeup pack: Fair Dice (ft-nemotron)
 
-## Round 3: the current numbers (use these)
+Facts, numbers and an outline for Nikhil's writeup. The writeup itself must be in his own words. Every number comes
+from files under `fair_dice/results` (round 4: `results/r4_tables.txt`, printed by the scripts named there).
+
+## Round 4: the current numbers (use these)
+
+The released model is now **v3** (`iNinjaOP/nemotron-3-nano-4b-fair-dice`, revision `b6ab762e`; v2coin stays at
+revision `3eeeae1e`). v3 = the 81,262 v2coin rows + 20,610 open-ended rows.
+
+**Why round 4.** Rounds 1-3 fixed "pick a number" but not the case that started this: ask for a hackathon idea, a
+name or a joke and everyone gets nearly the same few answers. Round 3 had no reliable effect there.
+
+**Method in one paragraph.** 1,500 open-ended prompts from code templates in 38 categories (band and pet names,
+slogans, haiku, riddles, gift ideas, story openings...). For each, the base model wrote up to 16 answers in a row;
+answer k was written with a hidden note listing answers 0..k-1 and asking for a new idea in the same format and
+length. Qwen3-14B scored each answer 1-10 (NoveltyBench's rubric); answers with 6+ were kept (20,610). Each kept
+answer is a training row with the plain prompt and no note, so the model learns to spread its answers by itself.
+Same Halo LoRA recipe as v2coin.
+
+**Selection.** Three mixes (all kept answers = v3, first 8 per prompt = v3h, only 7+ = v3q), chosen on a dev split of
+four other categories (startup ideas, mascots, podcast names, costumes), 3 seeds, by judge utility: v3 8.08, v3q 7.98,
+v3h 7.97 (base 7.64, v2coin 6.83). The three are within noise of each other on held-out sets too.
+
+**How it is measured.** 10 replies per prompt at T=1. Qwen3-32B (bf16, pinned, greedy; a different model from the
+filter) groups replies that share the same central idea and scores each 1-10, with NoveltyBench v1.1's prompts.
+Utility = NoveltyBench's: each new idea earns its quality, repeats earn 0, later replies weigh less (0.8 per step).
+
+| Seed 0, held out | Base: ideas / quality / utility | **v3** | Base + "be diverse" prompt | Base at T=1.3 |
+| --- | --- | --- | --- | --- |
+| NoveltyBench curated (100) | 6.45 / 8.48 / 6.11 | **8.39 / 7.89 / 6.88** | 9.15 / 7.34 / 6.85 | 6.94 / 5.10 / 3.95 |
+| NoveltyBench WildChat sample (250 real requests) | 5.02 / 7.84 / 4.52 | **6.14 / 7.65 / 5.19** | 8.12 / 6.35 / 5.37 | 4.21 / 3.14 / 1.66 |
+| 5 untrained categories (150) | 6.57 / 8.85 / 6.57 | **8.71 / 8.33 / 7.50** | 9.09 / 7.77 / 7.29 | 8.33 / 5.82 / 5.18 |
+| Hackathon brief x100, in sets of 10 | 6.8 / 8.45 / 6.36 | **7.3 / 7.61 / 6.20** | 7.0 / 6.74 / 5.44 | 9.0 / 5.66 / 5.22 |
+| Same brief, five rewordings x20, sets of 10 | 6.5 / 8.28 / 6.20 | **8.9 / 7.04 / 6.52** | 7.5 / 6.71 / 5.57 | 8.5 / 5.19 / 4.69 |
+
+Paired over prompts, v3 minus base: utility +0.77 [+0.37, +1.20], +0.67 [+0.36, +0.99], +0.93 [+0.60, +1.27];
+quality -0.59, -0.19, -0.52. v3 minus the prompt baseline: utility +0.03, -0.18, +0.21 (all intervals include 0),
+quality +0.56, +1.30, +0.56 (all above 0). Story: **the trained model gets as much useful variety as telling the base
+"be diverse", with a third to a half of the quality cost and no prompt.** Temperature is not the fix (quality -3 to -4.7).
+
+Fair Dice items and checks for v3 (5 seeds; paired against round 3's base and v2coin on the same items):
+
+| | Base | v2coin | **v3** |
+| --- | --- | --- | --- |
+| Excess TV, all random items | 0.287 | 0.120 | **0.117** |
+| Excess TV, everyday prompts | 0.485 | 0.068 | **0.066** |
+| Excess TV, fresh items | 0.261 | 0.143 | **0.150** |
+| Single-answer accuracy at T=1 | 0.776 | 0.858 | **0.848** |
+| Answered more than one way | 0.533 | 0.287 | **0.325** |
+| GSM8K 1,319 / MMLU-Pro 1,000 / IFEval, reasoning off | 0.903 / 0.502 / 0.826 | 0.901 / 0.509 / 0.832 | **0.896 / 0.529 / 0.835** |
+| GSM8K 300 / MMLU-Pro 300 / IFEval, reasoning on | 0.930 / 0.660 / 0.839 | 0.930 / 0.670 / 0.841 | **0.940 / 0.650 / 0.843** |
+| Tool check 60 / 120 / reasoning on | 0.967 / 0.975 / 0.967 | 0.967 / 0.975 / 0.983 | **0.967 / 0.975 / 0.967** |
+
+No check differs from base at p < 0.05 (exact McNemar). Against v2coin on the same 840 single-answer items, v3 is
+slightly less exact: accuracy -0.010 [-0.015, -0.006], answered more than one way +0.038 [+0.024, +0.054].
+
+Weak spots to say plainly:
+1. **Quality cost** 0.2-0.6 points (0.8-1.2 on the hackathon brief). Some replies are odd: a "romcom" whose farmer
+   accidentally fertilises his late wife's ashes; Hindi characters glued to an English word once; a hackathon pitch
+   for a soil sound recorder "that translates footfall vibrations into broadband agreements".
+2. **The hackathon brief, your own test, moved least.** Ideas per 10: 6.8 -> 7.3 with one prompt (utility flat), 6.5
+   -> 8.9 across rewordings. By the crude keyword buckets v3 piles onto soil and water (52% soil vs 37% for base),
+   while pest detection and market prices, the base's usual picks, almost vanish (`hackathon_themes.png`).
+3. **Replies got shorter** (curated mean 501 -> 169 characters).
+4. **One judge.** NoveltyBench's older classifier, which undercounts short replies, says v3 has *fewer* distinct
+   replies than base on curated (5.53 vs 6.35) and more on the other sets; Vendi says more everywhere.
+5. **Near-domain prompts.** No text overlap with NoveltyBench (largest 5-gram Jaccard 0.14), but 18 curated prompts
+   ask for the same kind of thing as a training category (names, haiku, riddles, gifts). On the other 82: utility
+   +0.69 [+0.26, +1.13], so the gain is not only from those.
+6. Selectivity slipped a little vs v2coin (above); heads-weighted coins still worse than base; one run per mix;
+   open-ended held-out numbers from one eval seed (dev has three).
+
+**A measurement lesson worth a paragraph.** Asking the judge to group all 100 hackathon replies in one answer failed
+often (invalid groupings; base got 28 then 37 depending on the judge build), and grouping one reply at a time called
+almost everything new (83-100 of 100 for every model; on 10-reply sets it gave 8.8 where the standard method gives
+6.6). Scoring the 100 in sets of 10, the size the NoveltyBench prompts were written for, is the number reported.
+
+Story points for the writeup:
+1. The hook: your hackathon question. Then the dice: "7" in 59% of draws (`one_to_ten.png`).
+2. Round 1-3 recap in two sentences (fair sampling, twins keep single answers exact, tool rows fixed claimed actions).
+3. Round 4 method: the model writes its own varied answers when told what it already said; training removes the note.
+4. Results (`open_ended.png`): vs base, vs the prompt, vs temperature. Then the items still hold (`headline.png`).
+5. What it costs and where it is weak (the list above). Do not oversell the hackathon test.
+6. Reproduce, third-party materials, platforms (below).
+
+Third-party materials added in round 4: NoveltyBench (Zhang et al. 2025, arXiv 2504.05228; dataset
+`yimingzhang/novelty-bench` @ `8d78adfc`, code MIT) and its WildChat prompts (AI2 WildChat, ODC-BY); Qwen/Qwen3-32B @
+`9216db57` (judge, Apache-2.0); Qwen/Qwen3-14B @ `40c06982` (filter, Apache-2.0);
+`yimingzhang/deberta-v3-large-generation-similarity` @ `4e11444c` with the `microsoft/deberta-v3-large` tokenizer
+(MIT); `BAAI/bge-small-en-v1.5` (MIT) for Vendi; `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0) for near-duplicate
+filtering of the training answers.
+
+Platforms used (Fair Dice only, by job times, not checked against bills):
+
+| Platform | What ran there | Amount |
+| --- | --- | --- |
+| Hugging Face Jobs | Headroom check, smoke test, all nine training runs (rounds 1, 3 and 4), round-1 evals, round-4 open-ended evals of v3/v3h/v3q, the Qwen3-32B judge passes, v3's items and checks, uploads | about $40 |
+| Modal | Round-1 IFEval and hackathon test, rounds 2 and 3 evals and checks (H100); round 4: generating and filtering the open-ended answers, base and v2coin open-ended evals, a first FP8 judge pass; v3 evals there were lost when the workspace was disabled for an overdue bill | about 25 H100-hours (estimate) |
+| Hugging Face Hub | Model, training data and eval data repos | private until publish |
+
+---
+
+## Round 3 (previous release, kept for the record)
 
 Five eval seeds, Modal H100, fixed parser; regression checks paired on the same items (every 95% interval includes 0).
 The released model is `v2coin`: round-1 rows + 2,500 tool-use rows on ten tools the eval never uses + 4,160 extra coin
@@ -130,11 +231,12 @@ but it was not trained for this and the theme tagger is a keyword rule. Every re
 
 ## Reproduce
 ```bash
-python fair_dice/scripts/reproduce.py              # CPU, about a minute: rebuild data, check hashes, overlap check, table
+python fair_dice/scripts/reproduce.py              # CPU, a few minutes: rebuild every set, check hashes, overlap checks, tables
 python fair_dice/scripts/eval.py --base-url $VLLM_SERVER_URL --model <name> --seed 0 --out results.json
+python -m fd.eval.judge --base-url $JUDGE_URL --model <judge> --inputs open_0.json   # open-ended judge (Qwen3-32B)
 ```
-Training: `fair_dice/stage/train_job.sh` with `sft_nemotron_main.yaml` in `public.ecr.aws/whitecircle/halo:blackwell-1.3.0`
-on one RTX PRO 6000 (62 minutes).
+Training (round 4, the released model): `fair_dice/stage/train_job.sh` with `sft_nemotron_v3.yaml` in
+`public.ecr.aws/whitecircle/halo:blackwell-1.3.0` on one RTX PRO 6000 (about 90 minutes as a job).
 
 ## Repos (private until publish)
 - Model: https://huggingface.co/iNinjaOP/nemotron-3-nano-4b-fair-dice
@@ -143,4 +245,5 @@ on one RTX PRO 6000 (62 minutes).
 - Code: branch `fair-dice` (private repo now, public fork at publish)
 
 ## Charts
-`headline.png`, `one_to_ten.png`, `hackathon_themes.png` (rebuild: `uv run --with matplotlib --with numpy python fair_dice/scripts/charts.py`).
+`open_ended.png` (round 4), `headline.png` (items: base, v2coin, v3, matched control), `one_to_ten.png` (base vs v3),
+`hackathon_themes.png` (base vs v3, keyword buckets). Rebuild: `uv run --with matplotlib --with numpy python fair_dice/scripts/charts.py`.

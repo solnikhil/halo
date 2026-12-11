@@ -28,8 +28,13 @@ def main(argv=None) -> int:
     ap.add_argument("--data-dir", default="data/public")
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--score", help="grade the responses saved in this earlier output file instead of generating")
     a = ap.parse_args(argv)
-    from lm_eval.tasks.ifeval import utils  # imported late so the rest of fd needs no lm_eval
+    try:
+        from lm_eval.tasks.ifeval import utils  # imported late so the rest of fd needs no lm_eval
+    except ImportError as e:
+        utils = None
+        print("lm_eval IFEval checkers unavailable, saving responses unscored:", e)
 
     d = Path(a.data_dir)
     d.mkdir(parents=True, exist_ok=True)
@@ -38,15 +43,21 @@ def main(argv=None) -> int:
         repo, f, rev = SRC
         urllib.request.urlretrieve(f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{f}", path)
     docs = [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
-    client = Client(a.base_url, a.model, chat_template_kwargs=json.loads(a.chat_template_kwargs))
-
-    def one(doc):
-        text = strip_think(client.complete(doc["prompt"], n=1, seed=None, max_tokens=a.max_tokens, greedy=True)[0])
-        r = utils.process_results(doc, [text])
-        return {"key": doc["key"], **r, "chars": len(text)}
-
-    with ThreadPoolExecutor(a.workers) as ex:
-        rows = list(ex.map(one, docs))
+    if a.score:
+        saved = {r["key"]: r["response"] for r in json.load(open(a.score, encoding="utf-8"))["per_prompt"]}
+        texts = [saved[doc["key"]] for doc in docs]
+    else:
+        client = Client(a.base_url, a.model, chat_template_kwargs=json.loads(a.chat_template_kwargs))
+        with ThreadPoolExecutor(a.workers) as ex:
+            texts = list(ex.map(lambda doc: strip_think(client.complete(
+                doc["prompt"], n=1, seed=None, max_tokens=a.max_tokens, greedy=True)[0]), docs))
+    if utils is None:
+        rows = [{"key": doc["key"], "response": t, "chars": len(t)} for doc, t in zip(docs, texts)]
+        Path(a.out).write_text(json.dumps({"n_prompts": len(rows), "unscored": True, "sampling": "greedy",
+                                           "max_tokens": a.max_tokens, "per_prompt": rows}, indent=1))
+        return 0
+    rows = [{"key": doc["key"], **utils.process_results(doc, [t]), "chars": len(t), "response": t}
+            for doc, t in zip(docs, texts)]
     inst_s = [x for r in rows for x in r["inst_level_strict_acc"]]
     inst_l = [x for r in rows for x in r["inst_level_loose_acc"]]
     out = {"n_prompts": len(rows),

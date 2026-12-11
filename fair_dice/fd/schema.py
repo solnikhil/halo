@@ -29,6 +29,7 @@ FAMILIES = (
     "open_universe",
     "shuffle",
     "mcq_key",
+    "open_ended",
 )
 WEIGHT_TOL = 1e-9
 

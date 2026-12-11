@@ -23,7 +23,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import metrics, proxy
+from . import metrics, openended, proxy
 from .client import GREEDY, PRIMARY, Client
 from .parse import parse
 
@@ -60,7 +60,9 @@ def main(argv=None) -> int:
     ap.add_argument("--base-url", default=os.environ.get("VLLM_SERVER_URL"))
     ap.add_argument("--model", required=True)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--suite", choices=("all", "items", "regress"), default="all")
+    ap.add_argument("--suite", choices=("all", "items", "regress", "open"), default="all",
+                    help="all = items + regress + open (open-ended sameness: NoveltyBench, held-out categories, hackathon)")
+    ap.add_argument("--open-suites", nargs="+", default=["novelty", "heldout", "hackathon"])
     ap.add_argument("--splits", nargs="+", default=["eval", "canonical"])
     ap.add_argument("--n-units", type=int, default=150, help="units per generated split (a dist item plus its twin)")
     ap.add_argument("--items", nargs="*", help="score these item files instead of generating")
@@ -107,16 +109,41 @@ def main(argv=None) -> int:
         for split in sorted({r["split"] for r in rows}):
             out["summary"][split] = metrics.summarize([r for r in rows if r["split"] == split])
         out["per_item"] = rows
+    def save():  # after every suite, so a later suite that fails or is stopped keeps the earlier scores
+        out["seconds"] = round(time.time() - t0, 1)
+        Path(a.out).write_text(json.dumps(out, indent=1))
+
+    def guarded(name, fn):
+        """With --suite all, a failing regress or open suite (a missing optional package, no network) is recorded in
+        the output and the rest still runs; asked for on its own, the error is raised."""
+        if a.suite != "all":
+            return fn()
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            out.setdefault("errors", {})[name] = f"{type(e).__name__}: {e}"[:500]
+            print(f"fd.eval: suite {name} failed and was skipped: {out['errors'][name]}", file=sys.stderr)
+            return None
+
+    save()
     if a.suite in ("all", "regress"):
         d = Path(a.data_dir)
-        out["regress"] = {
+        reg = guarded("regress", lambda: {
             "gsm8k": proxy.run("gsm8k", proxy.read_gsm8k(d / "gsm8k_test.parquet"), client, n=a.gsm8k_n or a.proxy_n,
                                seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers),
             "mmlu_pro": proxy.run("mmlu_pro", proxy.read_mmlu_pro(d / "mmlu_pro_test.parquet"), client,
-                                  n=a.mmlu_n or a.proxy_n, seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers)}
-    out["seconds"] = round(time.time() - t0, 1)
-    Path(a.out).write_text(json.dumps(out, indent=1))
-    brief = {k: v for k, v in out.items() if k not in ("per_item",)}
+                                  n=a.mmlu_n or a.proxy_n, seed=a.seed, max_tokens=a.proxy_max_tokens, workers=a.workers)})
+        if reg is not None:
+            out["regress"] = reg
+        save()
+    if a.suite in ("all", "open"):
+        op = guarded("open", lambda: openended.run(client, a.seed, Path(a.data_dir), a.open_suites))
+        if op is not None:
+            out["open"] = op
+    save()
+    brief = {k: v for k, v in out.items() if k not in ("per_item", "open")}
+    if "open" in out:
+        brief["open"] = out["open"]["suites"]
     print(json.dumps(brief, indent=1)[:6000])
     return 0
 

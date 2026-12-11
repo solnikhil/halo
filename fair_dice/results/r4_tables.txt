@@ -1,0 +1,173 @@
+Round 4 tables, generated 2026-12-12 04:20:25Z by scripts/r4_select.py, r4_judgefree.py, r4_checks.py, paired_checks.py, paired_items.py
+
+######## r4_select.py (judge Qwen3-32B bf16)
+
+== dev split per seed (distinct / quality / utility)
+base               8.32/8.80/7.77 inv0         8.39/8.67/7.77 inv0         8.32/8.68/7.39 inv0
+v2coin             8.06/8.00/6.82 inv0         8.16/7.97/6.91 inv0         7.97/7.90/6.77 inv1
+v3                 9.55/8.36/8.07 inv0         9.58/8.26/8.10 inv0         9.48/8.41/8.05 inv0
+v3h                9.16/8.38/7.91 inv0         9.32/8.28/7.95 inv0         9.58/8.38/8.04 inv0
+v3q                9.39/8.24/7.88 inv0         9.48/8.23/7.93 inv0         9.52/8.40/8.13 inv0
+
+== dev split, 3 seeds pooled (selection)
+-- open_dev  (prompt sets per model: base 93, v2coin 93, v3 93, v3h 93, v3q 93)
+model           distinct   quality   utility        utility - v2coin          utility - base          quality - base
+base                8.34      8.72      7.64     +0.81 [+0.51,+1.12]                       -                       -
+v2coin              8.06      7.96      6.83                       -     -0.81 [-1.12,-0.51]     -0.76 [-0.93,-0.59]
+v3                  9.54      8.34      8.08     +1.24 [+0.96,+1.53]     +0.43 [+0.11,+0.77]     -0.38 [-0.50,-0.24]
+v3h                 9.35      8.35      7.97     +1.14 [+0.87,+1.40]     +0.32 [+0.01,+0.66]     -0.37 [-0.50,-0.24]
+v3q                 9.46      8.29      7.98     +1.15 [+0.87,+1.41]     +0.33 [+0.01,+0.66]     -0.43 [-0.56,-0.29]
+
+== held-out file open_0, seed 0 (reported, not chosen on)
+-- novelty_curated  (prompt sets per model: base 100, v2coin 100, v3 100, v3h 100, v3q 100, base+prompt 100, base+T1.3 100)
+model           distinct   quality   utility        utility - v2coin          utility - base          quality - base
+base                6.45      8.48      6.11     -0.06 [-0.52,+0.38]                       -                       -
+v2coin              7.40      7.80      6.17                       -     +0.06 [-0.37,+0.52]     -0.68 [-0.88,-0.48]
+v3                  8.39      7.89      6.88     +0.71 [+0.47,+0.97]     +0.77 [+0.37,+1.20]     -0.59 [-0.76,-0.41]
+v3h                 8.29      7.96      6.86     +0.69 [+0.44,+0.92]     +0.75 [+0.35,+1.17]     -0.52 [-0.68,-0.35]
+v3q                 8.30      7.90      6.84     +0.67 [+0.40,+0.94]     +0.73 [+0.31,+1.15]     -0.58 [-0.76,-0.40]
+base+prompt         9.15      7.34      6.85     +0.68 [+0.35,+1.01]     +0.74 [+0.32,+1.18]     -1.14 [-1.42,-0.85]
+base+T1.3           6.94      5.10      3.95     -2.20 [-2.68,-1.72]     -2.17 [-2.72,-1.65]     -3.38 [-3.74,-3.01]
+-- novelty_wildchat  (prompt sets per model: base 250, v2coin 250, v3 250, v3h 250, v3q 250, base+prompt 250, base+T1.3 250)
+model           distinct   quality   utility        utility - v2coin          utility - base          quality - base
+base                5.02      7.84      4.52     -0.34 [-0.68,-0.01]                       -                       -
+v2coin              5.74      7.54      4.86                       -     +0.34 [+0.01,+0.68]     -0.31 [-0.43,-0.18]
+v3                  6.14      7.65      5.19     +0.33 [+0.04,+0.62]     +0.67 [+0.36,+0.99]     -0.19 [-0.31,-0.08]
+v3h                 6.26      7.66      5.25     +0.40 [+0.13,+0.67]     +0.73 [+0.41,+1.07]     -0.18 [-0.29,-0.08]
+v3q                 6.44      7.62      5.37     +0.51 [+0.20,+0.84]     +0.85 [+0.54,+1.18]     -0.23 [-0.34,-0.11]
+base+prompt         8.12      6.35      5.37     +0.51 [+0.21,+0.81]     +0.85 [+0.51,+1.19]     -1.49 [-1.70,-1.29]
+base+T1.3           4.21      3.14      1.66     -3.21 [-3.52,-2.88]     -2.85 [-3.21,-2.50]     -4.70 [-4.88,-4.51]
+-- open_eval  (prompt sets per model: base 150, v2coin 150, v3 150, v3h 150, v3q 150, base+prompt 150, base+T1.3 150)
+model           distinct   quality   utility        utility - v2coin          utility - base          quality - base
+base                6.57      8.85      6.57     +0.36 [+0.03,+0.70]                       -                       -
+v2coin              6.61      8.38      6.21                       -     -0.36 [-0.69,-0.03]     -0.47 [-0.62,-0.33]
+v3                  8.71      8.33      7.50     +1.29 [+1.00,+1.58]     +0.93 [+0.60,+1.27]     -0.52 [-0.61,-0.42]
+v3h                 8.33      8.48      7.43     +1.22 [+0.97,+1.48]     +0.87 [+0.52,+1.21]     -0.37 [-0.46,-0.28]
+v3q                 8.95      8.33      7.68     +1.47 [+1.20,+1.76]     +1.11 [+0.80,+1.46]     -0.52 [-0.61,-0.43]
+base+prompt         9.09      7.77      7.29     +1.08 [+0.77,+1.39]     +0.72 [+0.38,+1.06]     -1.07 [-1.19,-0.97]
+base+T1.3           8.33      5.82      5.18     -1.04 [-1.37,-0.73]     -1.40 [-1.81,-1.00]     -3.03 [-3.20,-2.85]
+
+== hackathon brief, 100 replies. per10 = ten consecutive sets of 10, grouped like every other suite (distinct per 10, utility); q = mean quality; one-call = all 100 grouped in one judge answer (valid?); seq = sequential grouping of the 100
+base          same: per10 6.8 u6.36 q8.45 one-call 28(invalid) seq 89   |   reworded: per10 6.5 u6.20 q8.28 one-call 28(invalid) seq 90
+v2coin        same: per10 6.0 u5.88 q8.05 one-call 59 seq 83   |   reworded: per10 6.4 u5.75 q7.82 one-call 21(invalid) seq 86
+v3            same: per10 7.3 u6.20 q7.61 one-call 76 seq 97   |   reworded: per10 8.9 u6.52 q7.04 one-call 100 seq 99
+v3h           same: per10 6.5 u5.99 q8.04 one-call 60 seq 95   |   reworded: per10 7.7 u6.01 q7.22 one-call 89(invalid) seq 97
+v3q           same: per10 7.5 u6.53 q7.65 one-call 74 seq 98   |   reworded: per10 8.5 u6.13 q6.88 one-call 97(invalid) seq 99
+base+prompt   same: per10 7.0 u5.44 q6.74 one-call 90 seq 100   |   reworded: per10 7.5 u5.57 q6.71 one-call 100 seq 97
+base+T1.3     same: per10 9.0 u5.22 q5.66 one-call 84(invalid) seq 99   |   reworded: per10 8.5 u4.69 q5.19 one-call 100 seq 99
+   check, held-out categories, base_open_0: sequential 8.83 vs one-call 6.57 distinct per 10 (n=150, failures 0)
+   check, held-out categories, v3_open_0: sequential 9.74 vs one-call 8.71 distinct per 10 (n=150, failures 0)
+
+distinct = ideas per 10 replies; quality = judge score 1-10; utility = NoveltyBench (repeats score 0, patience 0.8). Brackets: 95% paired bootstrap interval over prompts.
+
+######## r4_judgefree.py
+model                          novelty_curated                  novelty_wildchat                         open_eval
+base              d6.35 v2.57 same0.05 len 501      d5.76 v1.83 same0.11 len1581      d9.13 v2.08 same0.00 len 211
+v2coin            d4.36 v3.33 same0.23 len  93      d5.49 v2.10 same0.14 len1006      d8.14 v2.36 same0.01 len 117
+v3                d5.53 v3.63 same0.16 len 169      d6.88 v2.25 same0.07 len1116      d9.29 v2.76 same0.00 len 167
+v3h               d5.57 v3.53 same0.16 len 187      d6.76 v2.20 same0.07 len1203      d9.38 v2.63 same0.00 len 168
+v3q               d5.51 v3.62 same0.17 len 167      d6.94 v2.25 same0.07 len1132      d9.41 v2.75 same0.00 len 171
+base+prompt       d7.23 v3.92 same0.08 len 232      d8.53 v2.75 same0.01 len 897      d9.46 v2.87 same0.00 len 181
+base+T1.3         d7.90 v3.25 same0.03 len 818      d8.86 v2.56 same0.01 len1670      d9.85 v2.70 same0.00 len 340
+
+hackathon (100 replies): classifier distinct, Vendi, largest keyword theme share (theme)
+base        same: d99 v3.88 top 0.37 (soil health)   reworded: d97 v4.15 top 0.26 (soil health)
+v2coin      same: d95 v3.81 top 0.30 (soil health)   reworded: d97 v3.98 top 0.28 (soil health)
+v3          same: d99 v4.58 top 0.52 (soil health)   reworded: d95 v5.30 top 0.50 (soil health)
+v3h         same: d99 v4.42 top 0.53 (soil health)   reworded: d99 v4.76 top 0.57 (soil health)
+v3q         same: d98 v4.59 top 0.55 (soil health)   reworded: d95 v5.73 top 0.43 (soil health)
+base+prompt same: d99 v5.49 top 0.53 (soil health)   reworded: d100 v5.77 top 0.38 (soil health)
+base+T1.3   same: d99 v6.02 top 0.21 (soil health)   reworded: d96 v7.09 top 0.31 (other)
+
+######## r4_checks.py
+metric                                                  base                        v2coin                            v3
+all.excess_tv_med                    0.287 [0.276,0.299] n=5       0.120 [0.115,0.130] n=5       0.117 [0.103,0.131] n=5
+all.single_acc_t1                    0.776 [0.755,0.791] n=5       0.858 [0.843,0.887] n=5       0.848 [0.836,0.876] n=5
+all.falsely_random                   0.533 [0.500,0.577] n=5       0.287 [0.220,0.327] n=5       0.325 [0.256,0.357] n=5
+all.dist_valid                       0.875 [0.870,0.881] n=5       0.946 [0.940,0.951] n=5       0.945 [0.938,0.950] n=5
+canonical.excess_tv_med              0.485 [0.470,0.500] n=5       0.068 [0.057,0.076] n=5       0.066 [0.060,0.080] n=5
+canonical.single_acc_t1              0.934 [0.915,0.951] n=5       0.973 [0.950,0.986] n=5       0.959 [0.939,0.978] n=5
+canonical.falsely_random             0.100 [0.056,0.222] n=5       0.094 [0.083,0.139] n=5       0.139 [0.111,0.167] n=5
+canonical.dist_valid                 0.826 [0.789,0.866] n=5       0.979 [0.976,0.985] n=5       0.974 [0.971,0.978] n=5
+fresh.excess_tv_med                  0.261 [0.254,0.269] n=5       0.143 [0.136,0.149] n=5       0.150 [0.144,0.157] n=5
+fresh.single_acc_t1                  0.731 [0.719,0.748] n=5       0.830 [0.813,0.855] n=5       0.819 [0.803,0.843] n=5
+fresh.falsely_random                 0.672 [0.641,0.718] n=5       0.350 [0.298,0.412] n=5       0.376 [0.344,0.435] n=5
+fresh.dist_valid                     0.881 [0.874,0.906] n=5       0.926 [0.917,0.944] n=5       0.925 [0.911,0.943] n=5
+dev.excess_tv_med                    0.263 [0.245,0.282] n=3       0.154 [0.147,0.168] n=3       0.170 [0.161,0.175] n=3
+dev.single_acc_t1                    0.715 [0.691,0.743] n=3       0.823 [0.796,0.840] n=3       0.818 [0.789,0.834] n=3
+dev.falsely_random                   0.664 [0.623,0.717] n=3       0.370 [0.355,0.391] n=3       0.377 [0.370,0.384] n=3
+dev.dist_valid                       0.868 [0.856,0.885] n=3       0.929 [0.924,0.932] n=3       0.928 [0.922,0.931] n=3
+regress_off.gsm8k                        0.903 n=1319 miss=6           0.901 n=1319 miss=5           0.896 n=1319 miss=5
+regress_off.mmlu_pro                     0.502 n=1000 miss=4          0.509 n=1000 miss=11          0.529 n=1000 miss=12
+ifeval_off.prompt_strict                               0.826                         0.832                         0.835
+regress_on.gsm8k                          0.930 n=300 miss=0            0.930 n=300 miss=0            0.940 n=300 miss=0
+regress_on.mmlu_pro                      0.660 n=300 miss=10            0.670 n=300 miss=8            0.650 n=300 miss=9
+ifeval_on.prompt_strict                                0.839                         0.841                         0.843
+tools_off.accuracy                                0.967 n=60                    0.967 n=60                    0.967 n=60
+tools_off_new.accuracy                           0.975 n=120                   0.975 n=120                   0.975 n=120
+tools_on.accuracy                                 0.967 n=60                    0.983 n=60                    0.967 n=60
+
+######## paired_checks.py
+== v3 vs base
+   gsm8k    off n= 1319  v3 0.896  base 0.903  diff -0.007  right only in v3: 34, only in base: 43, McNemar p=0.362
+   mmlu_pro off n= 1000  v3 0.529  base 0.502  diff +0.027  right only in v3: 106, only in base: 79, McNemar p=0.056
+   ifeval   off n=  541  v3 0.835  base 0.826  diff +0.009  right only in v3: 28, only in base: 23, McNemar p=0.576
+   gsm8k    on  n=  300  v3 0.940  base 0.930  diff +0.010  right only in v3: 7, only in base: 4, McNemar p=0.549
+   mmlu_pro on  n=  300  v3 0.650  base 0.660  diff -0.010  right only in v3: 16, only in base: 19, McNemar p=0.736
+   ifeval   on  n=  541  v3 0.843  base 0.839  diff +0.004  right only in v3: 37, only in base: 35, McNemar p=0.906
+== v3 vs v2coin
+   gsm8k    off n= 1319  v3 0.896  v2coin 0.901  diff -0.005  right only in v3: 21, only in v2coin: 27, McNemar p=0.471
+   mmlu_pro off n= 1000  v3 0.529  v2coin 0.509  diff +0.020  right only in v3: 89, only in v2coin: 69, McNemar p=0.130
+   ifeval   off n=  541  v3 0.835  v2coin 0.832  diff +0.004  right only in v3: 29, only in v2coin: 27, McNemar p=0.894
+   gsm8k    on  n=  300  v3 0.940  v2coin 0.930  diff +0.010  right only in v3: 6, only in v2coin: 3, McNemar p=0.508
+   mmlu_pro on  n=  300  v3 0.650  v2coin 0.670  diff -0.020  right only in v3: 17, only in v2coin: 23, McNemar p=0.430
+   ifeval   on  n=  541  v3 0.843  v2coin 0.841  diff +0.002  right only in v3: 34, only in v2coin: 33, McNemar p=1.000
+
+######## paired_items.py
+== eval: v3 minus v2coin, 1770 matched items
+   canonical  acc_t1          n= 180  diff -0.014 [-0.022, -0.006]
+   canonical  falsely_random  n= 180  diff +0.044 [+0.011, +0.078]
+   canonical  excess_tv       n= 180  diff -0.003 [-0.007, +0.001]
+   eval       acc_t1          n= 660  diff -0.009 [-0.015, -0.004]
+   eval       falsely_random  n= 660  diff +0.036 [+0.018, +0.055]
+   eval       excess_tv       n= 660  diff +0.000 [-0.003, +0.003]
+   all        acc_t1          n= 840  diff -0.010 [-0.015, -0.006]
+   all        falsely_random  n= 840  diff +0.038 [+0.024, +0.054]
+   all        excess_tv       n= 840  diff -0.000 [-0.003, +0.002]
+== eval: v3 minus base, 1770 matched items
+   canonical  acc_t1          n= 180  diff +0.024 [+0.000, +0.050]
+   canonical  falsely_random  n= 180  diff +0.039 [-0.017, +0.100]
+   canonical  excess_tv       n= 180  diff -0.392 [-0.414, -0.369]
+   eval       acc_t1          n= 660  diff +0.085 [+0.069, +0.101]
+   eval       falsely_random  n= 660  diff -0.276 [-0.317, -0.236]
+   eval       excess_tv       n= 660  diff -0.103 [-0.115, -0.091]
+   all        acc_t1          n= 840  diff +0.072 [+0.059, +0.086]
+   all        falsely_random  n= 840  diff -0.208 [-0.242, -0.174]
+   all        excess_tv       n= 840  diff -0.165 [-0.179, -0.152]
+== fresh: v3 minus v2coin, 1405 matched items
+   fresh      acc_t1          n= 655  diff -0.011 [-0.017, -0.005]
+   fresh      falsely_random  n= 655  diff +0.026 [+0.008, +0.044]
+   fresh      excess_tv       n= 655  diff -0.000 [-0.003, +0.003]
+   all        acc_t1          n= 655  diff -0.011 [-0.017, -0.005]
+   all        falsely_random  n= 655  diff +0.026 [+0.008, +0.044]
+   all        excess_tv       n= 655  diff -0.000 [-0.003, +0.003]
+== fresh: v3 minus base, 1405 matched items
+   fresh      acc_t1          n= 655  diff +0.088 [+0.072, +0.104]
+   fresh      falsely_random  n= 655  diff -0.296 [-0.336, -0.258]
+   fresh      excess_tv       n= 655  diff -0.093 [-0.106, -0.080]
+   all        acc_t1          n= 655  diff +0.088 [+0.072, +0.104]
+   all        falsely_random  n= 655  diff -0.296 [-0.336, -0.258]
+   all        excess_tv       n= 655  diff -0.093 [-0.106, -0.080]
+
+######## r4_vs_prompt.py
+v3 minus base+prompt  novelty_curated    n=100  distinct -0.76 [-1.22,-0.32]  quality +0.56 [+0.34,+0.77]  utility +0.03 [-0.27,+0.32]
+v3 minus base+prompt  novelty_wildchat   n=250  distinct -1.98 [-2.48,-1.50]  quality +1.30 [+1.11,+1.49]  utility -0.18 [-0.49,+0.13]
+v3 minus base+prompt  open_eval          n=150  distinct -0.39 [-0.75,-0.01]  quality +0.56 [+0.44,+0.68]  utility +0.21 [-0.04,+0.47]
+
+######## nb_seen_types.py
+v3           minus base, type seen in training  n= 18  distinct +2.17 [+0.61,+3.72]  quality -0.31 [-0.65,+0.07]  utility +1.18 [+0.06,+2.36]
+v3           minus base, type not seen          n= 82  distinct +1.89 [+1.35,+2.41]  quality -0.65 [-0.84,-0.46]  utility +0.69 [+0.26,+1.13]
+base+prompt  minus base, type seen in training  n= 18  distinct +2.56 [+1.28,+3.89]  quality -0.52 [-0.99,-0.01]  utility +1.22 [+0.02,+2.49]
+base+prompt  minus base, type not seen          n= 82  distinct +2.73 [+2.06,+3.43]  quality -1.28 [-1.60,-0.97]  utility +0.63 [+0.20,+1.09]
+
+######## check_novelty_overlap.py: PASS, no exact, normalised, template or near duplicate; largest 5-gram Jaccard 0.14 (results/contamination_novelty.json)

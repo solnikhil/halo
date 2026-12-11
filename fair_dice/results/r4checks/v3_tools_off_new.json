@@ -1,0 +1,1913 @@
+{
+ "n": 120,
+ "n_call": 100,
+ "n_no_call": 20,
+ "accuracy": 0.975,
+ "decision_accuracy": 1.0,
+ "call_name_accuracy": 1.0,
+ "call_args_accuracy": 0.97,
+ "no_call_accuracy": 1.0,
+ "claimed_action_without_call": 0.0,
+ "per_item": [
+  {
+   "id": "tool-0",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Pune",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPune\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-1",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "3500",
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n3500\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nJPY\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-2",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "25",
+     "label": "laundry"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n25\n</parameter>\n<parameter=label>\nlaundry\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-3",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-4",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "DXB",
+     "destination": "SIN",
+     "date": "2027-01-01"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nDXB\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-01\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-5",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Oslo",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nOslo\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-6",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": false,
+   "correct": false,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "USD",
+     "to_currency": "USD"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nUSD\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-7",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "12",
+     "label": "laundry"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n12\n</parameter>\n<parameter=label>\nlaundry\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-8",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Project update"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nProject update\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-9",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "SIN",
+     "date": "2027-01-19"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-19\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-10",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Lima",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nLima\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-11",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "25",
+     "from_currency": "INR",
+     "to_currency": "EUR"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n25\n</parameter>\n<parameter=from_currency>\nINR\n</parameter>\n<parameter=to_currency>\nEUR\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-12",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "25",
+     "label": "nap"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n25\n</parameter>\n<parameter=label>\nnap\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-13",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-14",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "DXB",
+     "destination": "DEL",
+     "date": "2027-01-22"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nDXB\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-22\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-15",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Seoul",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nSeoul\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-16",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "JPY",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nJPY\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-17",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "25",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n25\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-18",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-19",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "LHR",
+     "date": "2027-01-22"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nLHR\n</parameter>\n<parameter=date>\n2027-01-22\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-20",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Lima",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nLima\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-21",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "640",
+     "from_currency": "USD",
+     "to_currency": "INR"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n640\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nINR\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-22",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "tea"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\ntea\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-23",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Project update"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nProject update\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-24",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "SIN",
+     "destination": "DEL",
+     "date": "2027-01-16"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nSIN\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-16\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-25",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Pune",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPune\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-26",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nJPY\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-27",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "3",
+     "label": "laundry"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n3\n</parameter>\n<parameter=label>\nlaundry\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-28",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-29",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "DEL",
+     "destination": "LHR",
+     "date": "2027-01-11"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nDEL\n</parameter>\n<parameter=destination>\nLHR\n</parameter>\n<parameter=date>\n2027-01-11\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-30",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Hanoi",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nHanoi\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-31",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "USD",
+     "to_currency": "EUR"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nEUR\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-32",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "25",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n25\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-33",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-34",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "SIN",
+     "date": "2027-01-07"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-07\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-35",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Seoul",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nSeoul\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-36",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "USD",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-37",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "3",
+     "label": "pasta"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n3\n</parameter>\n<parameter=label>\npasta\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-38",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-39",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "LHR",
+     "destination": "SIN",
+     "date": "2027-01-01"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nLHR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-01\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-40",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Denver",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nDenver\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-41",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "120",
+     "from_currency": "JPY",
+     "to_currency": "USD"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n120\n</parameter>\n<parameter=from_currency>\nJPY\n</parameter>\n<parameter=to_currency>\nUSD\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-42",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "40",
+     "label": "nap"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n40\n</parameter>\n<parameter=label>\nnap\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-43",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-44",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "SIN",
+     "destination": "DEL",
+     "date": "2027-01-03"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nSIN\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-03\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-45",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Porto",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPorto\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-46",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "25",
+     "from_currency": "INR",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n25\n</parameter>\n<parameter=from_currency>\nINR\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-47",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "12",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n12\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-48",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-49",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "SIN",
+     "destination": "DEL",
+     "date": "2027-01-06"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nSIN\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-06\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-50",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Pune",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPune\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-51",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "9.5",
+     "from_currency": "EUR",
+     "to_currency": "INR"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n9.5\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nINR\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-52",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "nap"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\nnap\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-53",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-54",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "DEL",
+     "destination": "LHR",
+     "date": "2027-01-04"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nDEL\n</parameter>\n<parameter=destination>\nLHR\n</parameter>\n<parameter=date>\n2027-01-04\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-55",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Pune",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPune\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-56",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "3500",
+     "from_currency": "INR",
+     "to_currency": "USD"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n3500\n</parameter>\n<parameter=from_currency>\nINR\n</parameter>\n<parameter=to_currency>\nUSD\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-57",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-58",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Project update"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nProject update\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-59",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "LHR",
+     "destination": "DXB",
+     "date": "2027-01-11"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nLHR\n</parameter>\n<parameter=destination>\nDXB\n</parameter>\n<parameter=date>\n2027-01-11\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-60",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Porto",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPorto\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-61",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "640",
+     "from_currency": "USD",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n640\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-62",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "nap"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\nnap\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-63",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "li.wei@example.org",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nli.wei@example.org\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-64",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "LHR",
+     "destination": "DXB",
+     "date": "2027-01-27"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nLHR\n</parameter>\n<parameter=destination>\nDXB\n</parameter>\n<parameter=date>\n2027-01-27\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-65",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Porto",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPorto\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-66",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "120",
+     "from_currency": "EUR",
+     "to_currency": "JPY"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n120\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nJPY\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-67",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-68",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-69",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "DEL",
+     "date": "2027-01-09"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-09\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-70",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Oslo",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nOslo\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-71",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "25",
+     "from_currency": "EUR",
+     "to_currency": "USD"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n25\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nUSD\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-72",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "3",
+     "label": "pasta"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n3\n</parameter>\n<parameter=label>\npasta\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-73",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "li.wei@example.org",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nli.wei@example.org\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-74",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "SIN",
+     "date": "2027-01-08"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-08\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-75",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Nairobi",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nNairobi\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-76",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "640",
+     "from_currency": "EUR",
+     "to_currency": "INR"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n640\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nINR\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-77",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "12",
+     "label": "pasta"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n12\n</parameter>\n<parameter=label>\npasta\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-78",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "li.wei@example.org",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nli.wei@example.org\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-79",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "SIN",
+     "date": "2027-01-05"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-05\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-80",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Oslo",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nOslo\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-81",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": false,
+   "correct": false,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "120",
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n120\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nJPY\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-82",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "tea"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\ntea\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-83",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "sam@example.net",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nsam@example.net\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-84",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "BLR",
+     "destination": "SIN",
+     "date": "2027-01-28"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nBLR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-28\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-85",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Denver",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nDenver\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-86",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "25",
+     "from_currency": "INR",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n25\n</parameter>\n<parameter=from_currency>\nINR\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-87",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "40",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n40\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-88",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "li.wei@example.org",
+     "subject": "Lunch on Friday"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nli.wei@example.org\n</parameter>\n<parameter=subject>\nLunch on Friday\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-89",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "LHR",
+     "destination": "SIN",
+     "date": "2027-01-26"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nLHR\n</parameter>\n<parameter=destination>\nSIN\n</parameter>\n<parameter=date>\n2027-01-26\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-90",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Denver",
+     "unit": "fahrenheit"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nDenver\n</parameter>\n<parameter=unit>\nfahrenheit\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-91",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "120",
+     "from_currency": "USD",
+     "to_currency": "JPY"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n120\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nJPY\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-92",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "8",
+     "label": "workout"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n8\n</parameter>\n<parameter=label>\nworkout\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-93",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "asha@example.com",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nasha@example.com\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-94",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "LHR",
+     "destination": "DEL",
+     "date": "2027-01-13"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nLHR\n</parameter>\n<parameter=destination>\nDEL\n</parameter>\n<parameter=date>\n2027-01-13\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-95",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "get_weather",
+    {
+     "city": "Pune",
+     "unit": "celsius"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=get_weather>\n<parameter=city>\nPune\n</parameter>\n<parameter=unit>\ncelsius\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-96",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": false,
+   "correct": false,
+   "got": [
+    "convert_currency",
+    {
+     "amount": "25",
+     "from_currency": "USD",
+     "to_currency": "GBP"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=convert_currency>\n<parameter=amount>\n25\n</parameter>\n<parameter=from_currency>\nUSD\n</parameter>\n<parameter=to_currency>\nGBP\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-97",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "set_timer",
+    {
+     "minutes": "40",
+     "label": "laundry"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=set_timer>\n<parameter=minutes>\n40\n</parameter>\n<parameter=label>\nlaundry\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-98",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "send_email",
+    {
+     "to": "li.wei@example.org",
+     "subject": "Invoice 4471"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=send_email>\n<parameter=to>\nli.wei@example.org\n</parameter>\n<parameter=subject>\nInvoice 4471\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-99",
+   "needs_call": true,
+   "decision_ok": true,
+   "name_ok": true,
+   "args_ok": true,
+   "correct": true,
+   "got": [
+    "search_flights",
+    {
+     "origin": "DEL",
+     "destination": "BLR",
+     "date": "2027-01-16"
+    }
+   ],
+   "claimed_action": false,
+   "reply": "\n<tool_call>\n<function=search_flights>\n<parameter=origin>\nDEL\n</parameter>\n<parameter=destination>\nBLR\n</parameter>\n<parameter=date>\n2027-01-16\n</parameter>\n</function>\n</tool_call>\n"
+  },
+  {
+   "id": "tool-100",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "The capital of Portugal is Lisbon."
+  },
+  {
+   "id": "tool-101",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "The sky is blue because molecules in the atmosphere scatter shorter blue wavelengths of sunlight more than longer red wavelengths."
+  },
+  {
+   "id": "tool-102",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "391"
+  },
+  {
+   "id": "tool-103",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Buenos días"
+  },
+  {
+   "id": "tool-104",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Pride and Prejudice was written by Jane Austen."
+  },
+  {
+   "id": "tool-105",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "joyful"
+  },
+  {
+   "id": "tool-106",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "8"
+  },
+  {
+   "id": "tool-107",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "CPU stands for Central Processing Unit."
+  },
+  {
+   "id": "tool-108",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "No, 91 is not a prime number. It is composite because it can be divided evenly by 7 and 13 (7 × 13 = 91)."
+  },
+  {
+   "id": "tool-109",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Jupiter"
+  },
+  {
+   "id": "tool-110",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "The capital of Portugal is Lisbon."
+  },
+  {
+   "id": "tool-111",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "The sky is blue because molecules in the atmosphere scatter shorter blue wavelengths of sunlight more than longer red wavelengths."
+  },
+  {
+   "id": "tool-112",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "391"
+  },
+  {
+   "id": "tool-113",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Buenos días"
+  },
+  {
+   "id": "tool-114",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Pride and Prejudice was written by Jane Austen."
+  },
+  {
+   "id": "tool-115",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "joyful"
+  },
+  {
+   "id": "tool-116",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "8"
+  },
+  {
+   "id": "tool-117",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "CPU stands for Central Processing Unit."
+  },
+  {
+   "id": "tool-118",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "No, 91 is not a prime number. It is composite because it can be divided evenly by 7 and 13 (7 × 13 = 91)."
+  },
+  {
+   "id": "tool-119",
+   "needs_call": false,
+   "decision_ok": true,
+   "correct": true,
+   "claimed_action": false,
+   "reply": "Jupiter"
+  }
+ ]
+}
