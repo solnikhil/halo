@@ -24,26 +24,24 @@ Asked "pick a random number from 1 to 10" 200 times at temperature 1, the base m
 
 ## Results
 
-Base against trained, three eval seeds each (mean [lowest, highest seed]); the comparison run is the same recipe
-without the look-alike rows. Temperature 1, top_p 1, top_k off, reasoning off.
+Base against trained, five eval seeds (mean [lowest, highest seed]), temperature 1, top_p 1, top_k off, reasoning off.
+The matched control is the same recipe with the look-alike twins replaced by as many unrelated exact-answer rows.
 
-| Measure | Base | Trained | Without look-alikes |
+| Measure | Base | Trained | Matched control |
 | --- | --- | --- | --- |
-| Excess TV, all random items (0 = perfect sampler) | 0.287 [0.276, 0.301] | **0.147** [0.138, 0.152] | 0.150 [0.143, 0.161] |
-| Excess TV, everyday prompts (never trained on) | 0.494 [0.491, 0.498] | **0.074** [0.066, 0.086] | 0.093 [0.079, 0.111] |
-| Excess TV, new templates, ranges and two unseen families | 0.258 [0.250, 0.264] | **0.172** [0.161, 0.180] | 0.175 [0.165, 0.182] |
-| Single-answer accuracy at T=1 | 0.785 [0.780, 0.789] | **0.847** [0.833, 0.869] | 0.700 [0.686, 0.717] |
-| Single-answer items answered more than one way | 0.510 [0.476, 0.565] | **0.308** [0.268, 0.327] | 0.665 [0.631, 0.690] |
-| GSM8K, 300 items, greedy | 0.926 [0.917, 0.940] | 0.927 [0.920, 0.937] | 0.924 [0.920, 0.927] |
-| MMLU-Pro, 300 items, greedy | 0.493 [0.463, 0.547] | 0.477 [0.443, 0.527] | 0.512 [0.473, 0.563] |
-| IFEval, 541 prompts, prompt-level strict | 0.826 | 0.821 | not run |
+| Excess TV, all random items (0 = perfect sampler) | 0.287 [0.276, 0.299] | **0.120** [0.115, 0.130] | 0.119 |
+| Excess TV, everyday prompts (never trained on) | 0.485 | **0.068** | 0.066 |
+| Excess TV, fresh items | 0.261 | **0.143** | 0.138 |
+| Single-answer accuracy at T=1 | 0.776 | **0.858** | 0.787 |
+| Single-answer items answered more than one way | 0.533 | **0.287** | 0.475 |
+| GSM8K full test, greedy | 90.3% | 90.1% | 90.9% |
+| MMLU-Pro 1,000 paired, greedy | 50.2% | 50.9% | 51.4% |
+| IFEval prompt-level strict | 82.6% | 83.2% | 80.6% |
+| Reasoning on: GSM8K / MMLU-Pro / IFEval | 93.0% / 66.0% / 83.9% | 93.0% / 67.0% / 84.1% | 94.0% / 66.7% / 83.4% |
+| Tool check, 120 items on unseen tools | 97.5% | 97.5% | 97.5% |
 
-Training on random requests alone (the comparison run) makes the model sample fairly but answer single-answer
-questions less consistently; its GSM8K and MMLU-Pro do not drop. The look-alike rows keep the sampling gain and
-fix that confusion. Most of the gain is on integer ranges; shuffles barely move (0.263 to 0.241) and held-out coin
-probabilities get slightly worse (0.077 to 0.095). On the 36 everyday single-answer twins the share answered more
-than one way rises (0.11 to 0.17). Some random answers fall outside the requested set (for a NATO code word it
-often answers words such as "bear").
+A "be random" system prompt on the base model reaches only 0.258. GSM8K, MMLU-Pro and IFEval
+differences are paired on the same items and every 95% interval includes 0.
 
 ## Use
 
@@ -60,17 +58,18 @@ in `adapter/`.
 ## Training
 
 LoRA r=32, alpha=64 on all 92 linear layers (Mamba `in_proj`/`out_proj`, MLP `up_proj`/`down_proj`, attention
-`q/k/v/o_proj`), one epoch over 74,602 rows, learning rate 1e-4 cosine, 152 steps of 16 packed 2,048-token sequences,
-one RTX PRO 6000, 62 minutes. Config: `fair_dice/stage/sft_nemotron_main.yaml`. Data:
-[iNinjaOP/fair-dice-train](https://huggingface.co/datasets/iNinjaOP/fair-dice-train).
+`q/k/v/o_proj`), one epoch over 81,262 rows (`train_v2coin.jsonl`), learning rate 1e-4 cosine, 202 steps of 16 packed 2,048-token
+sequences, seed 42, one RTX PRO 6000, about 73 minutes. Config: `fair_dice/stage/sft_nemotron_v2coin.yaml`. Data:
+[iNinjaOP/fair-dice-train](https://huggingface.co/datasets/iNinjaOP/fair-dice-train). An earlier version without
+the tool rows (it claimed to send emails without calling the tool) is revision `27908890` of this repo.
 
 ## Limits
 
-- One training run per recipe; the three seeds vary the eval items and sampling, not training.
-- MMLU-Pro is 1 to 2 points lower on every seed (paired, same items); within the noise of 300 items but consistent.
-- No tool-use check.
+- Coins weighted towards heads get worse; doubling the coin rows did not fix it.
+- Shuffles and dice sums, never trained, barely move.
+- Picked among three tool-fixed runs on the dev split (all within 0.01 there).
 - At temperature 0 every user who sends the same prompt still gets the same answer; the gains need a sampling server.
-- On open-ended prompts (100 hackathon ideas for one brief) the base model already varies its titles; training
-  spread the themes a little (see the eval dataset), but it was not trained for open-ended diversity.
+- Some random answers fall outside the requested set (for a NATO code word it sometimes answers ordinary words).
+- No reliable effect on open-ended diversity (100 hackathon ideas for one brief).
 
 Made for the White Circle Halo Competition. Team lead: @solnikhil.

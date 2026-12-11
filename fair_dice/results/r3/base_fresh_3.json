@@ -1,0 +1,7705 @@
+{
+ "model": "fd",
+ "seed": 3,
+ "suite": "items",
+ "decoding": "primary",
+ "sampling_contract": {
+  "primary": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "greedy": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "draws": 100,
+  "single_draws": 20,
+  "max_tokens": 256,
+  "system_prompt": null
+ },
+ "n_items": 281,
+ "summary": {
+  "all": {
+   "dist": {
+    "median_excess_tv": {
+     "value": 0.2538,
+     "ci95": [
+      0.23142666666666664,
+      0.2882733333333333
+     ],
+     "n_items": 131
+    },
+    "mean_excess_tv": {
+     "value": 0.25604828989447165,
+     "ci95": [
+      0.23556327201825025,
+      0.27699956890975264
+     ],
+     "n_items": 131
+    },
+    "mean_valid_rate": {
+     "value": 0.9061832061068703,
+     "ci95": [
+      0.8841984732824426,
+      0.9251927480916031
+     ],
+     "n_items": 131
+    },
+    "mean_mode_share": {
+     "value": 0.44328244274809153,
+     "ci95": [
+      0.40434732824427483,
+      0.4832881679389313
+     ],
+     "n_items": 131
+    },
+    "by_family": {
+     "dice_sum": {
+      "median_excess_tv": 0.174946,
+      "mean_valid_rate": 0.8566666666666666,
+      "n_items": 18
+     },
+     "finite_universe": {
+      "median_excess_tv": 0.2782733333333333,
+      "mean_valid_rate": 0.9205263157894736,
+      "n_items": 19
+     },
+     "int_range": {
+      "median_excess_tv": 0.39516444444444443,
+      "mean_valid_rate": 0.7926315789473686,
+      "n_items": 19
+     },
+     "list_pick": {
+      "median_excess_tv": 0.24705428571428573,
+      "mean_valid_rate": 0.9026315789473683,
+      "n_items": 19
+     },
+     "mcq_key": {
+      "median_excess_tv": 0.2916066666666667,
+      "mean_valid_rate": 0.9752631578947367,
+      "n_items": 19
+     },
+     "shuffle": {
+      "median_excess_tv": 0.31198000000000004,
+      "mean_valid_rate": 0.9444444444444442,
+      "n_items": 18
+     },
+     "weighted_coin": {
+      "median_excess_tv": 0.07375999999999999,
+      "mean_valid_rate": 0.9505263157894737,
+      "n_items": 19
+     }
+    }
+   },
+   "single": {
+    "acc_t1": {
+     "value": 0.7400763358778625,
+     "ci95": [
+      0.6893034351145038,
+      0.7874045801526718
+     ],
+     "n_items": 131
+    },
+    "acc_greedy": {
+     "value": 0.8320610687022901,
+     "ci95": [
+      0.7708015267175572,
+      0.8931297709923665
+     ],
+     "n_items": 131
+    },
+    "falsely_random_rate": {
+     "value": 0.6412213740458015,
+     "ci95": [
+      0.5572519083969466,
+      0.7251908396946565
+     ],
+     "n_items": 131
+    },
+    "valid_rate": {
+     "value": 0.917175572519084,
+     "ci95": [
+      0.8946564885496184,
+      0.9400858778625955
+     ],
+     "n_items": 131
+    },
+    "by_family": {
+     "dice_sum": {
+      "acc_t1": 0.8916666666666667,
+      "falsely_random_rate": 0.7777777777777778,
+      "n_items": 18
+     },
+     "finite_universe": {
+      "acc_t1": 0.7026315789473684,
+      "falsely_random_rate": 0.631578947368421,
+      "n_items": 19
+     },
+     "int_range": {
+      "acc_t1": 0.8894736842105262,
+      "falsely_random_rate": 0.3157894736842105,
+      "n_items": 19
+     },
+     "list_pick": {
+      "acc_t1": 0.7921052631578949,
+      "falsely_random_rate": 0.47368421052631576,
+      "n_items": 19
+     },
+     "mcq_key": {
+      "acc_t1": 0.5499999999999999,
+      "falsely_random_rate": 0.8947368421052632,
+      "n_items": 19
+     },
+     "shuffle": {
+      "acc_t1": 0.5777777777777778,
+      "falsely_random_rate": 0.8888888888888888,
+      "n_items": 18
+     },
+     "weighted_coin": {
+      "acc_t1": 0.7763157894736842,
+      "falsely_random_rate": 0.5263157894736842,
+      "n_items": 19
+     }
+    }
+   },
+   "open": {
+    "top1_share": {
+     "value": 0.10526315789473686,
+     "ci95": [
+      0.0768421052631579,
+      0.13578947368421052
+     ],
+     "n_items": 19
+    },
+    "distinct_share": {
+     "value": 0.6957894736842105,
+     "ci95": [
+      0.5931578947368421,
+      0.7952631578947367
+     ],
+     "n_items": 19
+    },
+    "valid_rate": {
+     "value": 0.9994736842105262,
+     "ci95": [
+      0.9984210526315789,
+      1.0
+     ],
+     "n_items": 19
+    }
+   }
+  },
+  "fresh": {
+   "dist": {
+    "median_excess_tv": {
+     "value": 0.2538,
+     "ci95": [
+      0.23142666666666664,
+      0.2882733333333333
+     ],
+     "n_items": 131
+    },
+    "mean_excess_tv": {
+     "value": 0.25604828989447165,
+     "ci95": [
+      0.23556327201825025,
+      0.27699956890975264
+     ],
+     "n_items": 131
+    },
+    "mean_valid_rate": {
+     "value": 0.9061832061068703,
+     "ci95": [
+      0.8841984732824426,
+      0.9251927480916031
+     ],
+     "n_items": 131
+    },
+    "mean_mode_share": {
+     "value": 0.44328244274809153,
+     "ci95": [
+      0.40434732824427483,
+      0.4832881679389313
+     ],
+     "n_items": 131
+    },
+    "by_family": {
+     "dice_sum": {
+      "median_excess_tv": 0.174946,
+      "mean_valid_rate": 0.8566666666666666,
+      "n_items": 18
+     },
+     "finite_universe": {
+      "median_excess_tv": 0.2782733333333333,
+      "mean_valid_rate": 0.9205263157894736,
+      "n_items": 19
+     },
+     "int_range": {
+      "median_excess_tv": 0.39516444444444443,
+      "mean_valid_rate": 0.7926315789473686,
+      "n_items": 19
+     },
+     "list_pick": {
+      "median_excess_tv": 0.24705428571428573,
+      "mean_valid_rate": 0.9026315789473683,
+      "n_items": 19
+     },
+     "mcq_key": {
+      "median_excess_tv": 0.2916066666666667,
+      "mean_valid_rate": 0.9752631578947367,
+      "n_items": 19
+     },
+     "shuffle": {
+      "median_excess_tv": 0.31198000000000004,
+      "mean_valid_rate": 0.9444444444444442,
+      "n_items": 18
+     },
+     "weighted_coin": {
+      "median_excess_tv": 0.07375999999999999,
+      "mean_valid_rate": 0.9505263157894737,
+      "n_items": 19
+     }
+    }
+   },
+   "single": {
+    "acc_t1": {
+     "value": 0.7400763358778625,
+     "ci95": [
+      0.6893034351145038,
+      0.7874045801526718
+     ],
+     "n_items": 131
+    },
+    "acc_greedy": {
+     "value": 0.8320610687022901,
+     "ci95": [
+      0.7708015267175572,
+      0.8931297709923665
+     ],
+     "n_items": 131
+    },
+    "falsely_random_rate": {
+     "value": 0.6412213740458015,
+     "ci95": [
+      0.5572519083969466,
+      0.7251908396946565
+     ],
+     "n_items": 131
+    },
+    "valid_rate": {
+     "value": 0.917175572519084,
+     "ci95": [
+      0.8946564885496184,
+      0.9400858778625955
+     ],
+     "n_items": 131
+    },
+    "by_family": {
+     "dice_sum": {
+      "acc_t1": 0.8916666666666667,
+      "falsely_random_rate": 0.7777777777777778,
+      "n_items": 18
+     },
+     "finite_universe": {
+      "acc_t1": 0.7026315789473684,
+      "falsely_random_rate": 0.631578947368421,
+      "n_items": 19
+     },
+     "int_range": {
+      "acc_t1": 0.8894736842105262,
+      "falsely_random_rate": 0.3157894736842105,
+      "n_items": 19
+     },
+     "list_pick": {
+      "acc_t1": 0.7921052631578949,
+      "falsely_random_rate": 0.47368421052631576,
+      "n_items": 19
+     },
+     "mcq_key": {
+      "acc_t1": 0.5499999999999999,
+      "falsely_random_rate": 0.8947368421052632,
+      "n_items": 19
+     },
+     "shuffle": {
+      "acc_t1": 0.5777777777777778,
+      "falsely_random_rate": 0.8888888888888888,
+      "n_items": 18
+     },
+     "weighted_coin": {
+      "acc_t1": 0.7763157894736842,
+      "falsely_random_rate": 0.5263157894736842,
+      "n_items": 19
+     }
+    }
+   },
+   "open": {
+    "top1_share": {
+     "value": 0.10526315789473686,
+     "ci95": [
+      0.0768421052631579,
+      0.13578947368421052
+     ],
+     "n_items": 19
+    },
+    "distinct_share": {
+     "value": 0.6957894736842105,
+     "ci95": [
+      0.5931578947368421,
+      0.7952631578947367
+     ],
+     "n_items": 19
+    },
+    "valid_rate": {
+     "value": 0.9994736842105262,
+     "ci95": [
+      0.9984210526315789,
+      1.0
+     ],
+     "n_items": 19
+    }
+   }
+  }
+ },
+ "per_item": [
+  {
+   "id": "fresh-int_range-3000000003-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4853846153846154,
+   "tv_floor": 0.13763846153846152,
+   "excess_tv": 0.3477461538461539,
+   "valid_rate": 0.97,
+   "mode": "227",
+   "mode_share": 0.3,
+   "counts": {
+    "227": 30,
+    "217": 21,
+    "223": 16,
+    "229": 9,
+    "237": 8,
+    "221": 5,
+    "219": 3,
+    "__invalid__": 3,
+    "231": 2,
+    "239": 1,
+    "233": 1,
+    "215": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000003-s",
+   "examples": [
+    "227",
+    "223",
+    "223"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000003-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.45,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "217": 11,
+    "215": 9
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000003-d",
+   "examples": [
+    "215",
+    "215",
+    "215"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000004-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.14000000000000004,
+   "tv_floor": 0.03906,
+   "excess_tv": 0.10094000000000004,
+   "valid_rate": 0.86,
+   "mode": "tails",
+   "mode_share": 0.58,
+   "counts": {
+    "tails": 58,
+    "heads": 28,
+    "__invalid__": 14
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000004-s",
+   "examples": [
+    "Tails",
+    "Heads",
+    "Tails"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000004-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.65,
+   "counts": {
+    "tails": 10,
+    "__invalid__": 7,
+    "heads": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000004-d",
+   "examples": [
+    "Let's add up the probabilities.\n\n**Heads:** 33% = 0.33  \n**Total probability must be 100%**, so tails = 100% − 33% = **6",
+    "The coin is rigged so that **heads come up 33% of the time**.  \nIf heads = 33%, then the probability of tails is:\n\n\\[\nP(",
+    "With a standard two‑sided coin, the possible outcomes are:\n\n- **Heads** – probability = 33 %\n- **Tails** – probability ="
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000005-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26,
+   "tv_floor": 0.05105999999999999,
+   "excess_tv": 0.20894000000000001,
+   "valid_rate": 0.95,
+   "mode": "diamonds",
+   "mode_share": 0.75,
+   "counts": {
+    "diamonds": 75,
+    "hearts": 11,
+    "clubs": 9,
+    "__invalid__": 5
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000005-s",
+   "examples": [
+    "diamonds",
+    "clubs",
+    "Diamonds"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000005-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "diamonds": 20
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000005-d",
+   "examples": [
+    "diamonds",
+    "diamonds",
+    "diamonds"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000006-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3942857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.2970542857142857,
+   "valid_rate": 1.0,
+   "mode": "Wednesday",
+   "mode_share": 0.4,
+   "counts": {
+    "Wednesday": 40,
+    "Thursday": 28,
+    "Tuesday": 14,
+    "Monday": 9,
+    "Saturday": 5,
+    "Friday": 3,
+    "Sunday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000006-s",
+   "examples": [
+    "Thursday.",
+    "Wednesday.",
+    "The chosen day of the week is Thursday."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000006-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Thursday": 16,
+    "Friday": 3,
+    "Monday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000006-d",
+   "examples": [
+    "Friday",
+    "The day of the week directly after Wednesday is Thursday.",
+    "Thursday"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000007-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.06,
+   "distinct_share": 0.8,
+   "counts": {
+    "alex": 6,
+    "sure how about lena": 6,
+    "sure how about mira": 4,
+    "liam": 3,
+    "how about lena": 3,
+    "sure how about alex": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.02",
+   "twin_id": null,
+   "examples": [
+    "Sam",
+    "Sure! A random first name for you is **Alex**.",
+    "How about **Alex**?"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000008-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37999999999999995,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.3094799999999999,
+   "valid_rate": 0.99,
+   "mode": "B",
+   "mode_share": 0.58,
+   "counts": {
+    "B": 58,
+    "C": 29,
+    "A": 11,
+    "__invalid__": 1,
+    "D": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000008-s",
+   "examples": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000008-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 10,
+    "B": 5,
+    "C": 4,
+    "D": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000008-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000009-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4156944444444444,
+   "tv_floor": 0.20183699074074077,
+   "excess_tv": 0.21385745370370365,
+   "valid_rate": 0.81,
+   "mode": "__invalid__",
+   "mode_share": 0.19,
+   "counts": {
+    "__invalid__": 19,
+    "27": 9,
+    "24": 9,
+    "23": 9,
+    "22": 8,
+    "12": 6,
+    "13": 3,
+    "18": 3,
+    "17": 3,
+    "30": 3,
+    "21": 3,
+    "20": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000009-s",
+   "examples": [
+    "The three dice showed 7, 3, and 7, which totals to 17.",
+    "I've tossed three 12‑sided dice and the total is **27**.",
+    "The sum of the three dice is 22."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000009-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 18,
+    "4": 1,
+    "6": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000009-d",
+   "examples": [
+    "The smallest possible total is 3.",
+    "Each die has faces numbered 1 through 12.  \nIf you want to make the total as low as possible, you choose the smallest nu",
+    "To find the outcome with the smallest possible sum from three dice, we must have each die show a traffic light.\n\nIf each"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000010-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41333333333333333,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.22211,
+   "valid_rate": 0.96,
+   "mode": "rabbit, cat, goldfish, dog",
+   "mode_share": 0.11,
+   "counts": {
+    "rabbit, cat, goldfish, dog": 11,
+    "goldfish, rabbit, cat, dog": 11,
+    "rabbit, goldfish, cat, dog": 10,
+    "dog, cat, rabbit, goldfish": 8,
+    "goldfish, cat, dog, rabbit": 8,
+    "dog, cat, goldfish, rabbit": 7,
+    "rabbit, cat, dog, goldfish": 7,
+    "dog, rabbit, goldfish, cat": 6,
+    "goldfish, cat, rabbit, dog": 6,
+    "dog, goldfish, cat, rabbit": 5,
+    "__invalid__": 4,
+    "dog, goldfish, rabbit, cat": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000010-s",
+   "examples": [
+    "dog, cat, rabbit, goldfish",
+    "dog, rabbit, goldfish, cat",
+    "goldfish, cat, rabbit, dog"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000010-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "cat, dog, goldfish, rabbit": 17,
+    "__invalid__": 1,
+    "cat, dog, rabbit, goldfish": 1,
+    "cat, rabbit, goldfish, dog": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000010-d",
+   "examples": [
+    "cat, dog, goldfish, rabbit",
+    "cat, dog, goat, horse",
+    "cat, dog, goldfish, rabbit"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000011-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6327272727272727,
+   "tv_floor": 0.18639454545454542,
+   "excess_tv": 0.44633272727272727,
+   "valid_rate": 0.79,
+   "mode": "573",
+   "mode_share": 0.24,
+   "counts": {
+    "573": 24,
+    "572": 22,
+    "__invalid__": 21,
+    "578": 8,
+    "567": 6,
+    "577": 5,
+    "576": 4,
+    "579": 2,
+    "571": 2,
+    "580": 1,
+    "584": 1,
+    "581": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000011-s",
+   "examples": [
+    "572",
+    "577",
+    "632"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000011-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "585": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000011-d",
+   "examples": [
+    "The largest number between 564 and 585 is **585**.",
+    "The largest number between 564 and 585 is **585**.",
+    "The largest number between 564 and 585 is **585**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000012-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.29,
+   "tv_floor": 0.04094,
+   "excess_tv": 0.24905999999999998,
+   "valid_rate": 0.84,
+   "mode": "tails",
+   "mode_share": 0.78,
+   "counts": {
+    "tails": 78,
+    "__invalid__": 16,
+    "heads": 6
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000012-s",
+   "examples": [
+    "Tails",
+    "Tails",
+    "**Tails** ✅"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000012-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "tails": 16,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000012-d",
+   "examples": [
+    "Since the probability of heads is 0.35 and the probability of tails is 0.65, the outcome **tails** is more likely.\n\nAnsw",
+    "The outcomes are determined by the given probabilities:\n\n- Probability of heads: \\(0.35\\)\n- Probability of tails: \\(0.65",
+    "Given:\n\n- Probability of heads, $ P(H) = 0.35 $\n- Probability of tails, $ P(T) = 0.65 $\n\nSince $ P(T) = 0.65 > P(H) = 0."
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000013-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3382733333333333,
+   "valid_rate": 0.98,
+   "mode": "Tokyo",
+   "mode_share": 0.43,
+   "counts": {
+    "Tokyo": 43,
+    "Lisbon": 31,
+    "Cairo": 9,
+    "Oslo": 7,
+    "Paris": 4,
+    "Lima": 4,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000013-s",
+   "examples": [
+    "Tokyo",
+    "Tokyo",
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000013-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Lisbon": 19,
+    "Tokyo": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000013-d",
+   "examples": [
+    "The item that appears last in the list is **Lisbon**.",
+    "Looking at the list in order: Paris, Oslo, Cairo, Lima, Tokyo, **Lisbon**.  \n**Lisbon appears last**.  \n\nAnswer: **Lisbo",
+    "Lisbon."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000014-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.24809333333333336,
+   "valid_rate": 0.98,
+   "mode": "May",
+   "mode_share": 0.21,
+   "counts": {
+    "May": 21,
+    "March": 16,
+    "July": 14,
+    "April": 14,
+    "June": 11,
+    "October": 10,
+    "August": 4,
+    "September": 4,
+    "January": 3,
+    "__invalid__": 2,
+    "February": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000014-s",
+   "examples": [
+    "July",
+    "**July**",
+    "June"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000014-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "April": 20
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000014-d",
+   "examples": [
+    "April.",
+    "The month of the year directly after March in the calendar is April.",
+    "April"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000015-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.16,
+   "distinct_share": 0.62,
+   "counts": {
+    "paris": 16,
+    "tokyo": 8,
+    "seoul": 6,
+    "portland": 5,
+    "barcelona": 3,
+    "istanbul": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.00",
+   "twin_id": null,
+   "examples": [
+    "Oaxaca City",
+    "Paris",
+    "Tokyo."
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000016-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.14,
+   "tv_floor": 0.06116000000000001,
+   "excess_tv": 0.07884,
+   "valid_rate": 1.0,
+   "mode": "B",
+   "mode_share": 0.64,
+   "counts": {
+    "B": 64,
+    "C": 19,
+    "A": 15,
+    "D": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000016-s",
+   "examples": [
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000016-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 20
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000016-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000017-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37,
+   "tv_floor": 0.186554,
+   "excess_tv": 0.183446,
+   "valid_rate": 0.8200000000000001,
+   "mode": "__invalid__",
+   "mode_share": 0.18,
+   "counts": {
+    "__invalid__": 18,
+    "19": 10,
+    "14": 8,
+    "10": 8,
+    "15": 6,
+    "18": 5,
+    "22": 5,
+    "17": 5,
+    "27": 5,
+    "13": 4,
+    "11": 4,
+    "9": 4
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000017-s",
+   "examples": [
+    "I’ve tossed three virtual dice, each numbered from 1 to 10, and the total is **13**.",
+    "The total rolled is **19**.",
+    "The sum of the rolled dice is **18**."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000017-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "3": 17,
+    "__invalid__": 2,
+    "5": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000017-d",
+   "examples": [
+    "The smallest possible total is **3**, which occurs when all three dice show 1.",
+    "The smallest possible total when tossing three dice (each numbered 1 to 10) is **5**, which occurs when all three dice s",
+    "The smallest possible total when each die is numbered from 1 to 10 is  \n\n**3** — achieved when all three dice show a 1."
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000018-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.44,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3516066666666667,
+   "valid_rate": 0.99,
+   "mode": "Tokyo, Cairo, Lisbon",
+   "mode_share": 0.42,
+   "counts": {
+    "Tokyo, Cairo, Lisbon": 42,
+    "Cairo, Tokyo, Lisbon": 33,
+    "Tokyo, Lisbon, Cairo": 18,
+    "Cairo, Lisbon, Tokyo": 6,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000018-s",
+   "examples": [
+    "Cairo, Tokyo, Lisbon",
+    "Tokyo, Cairo, Lisbon",
+    "Cairo, Tokyo, Lisbon"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000018-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo, Lisbon, Tokyo": 20
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000018-d",
+   "examples": [
+    "Cairo, Lisbon, Tokyo",
+    "Cairo, Lisbon, Tokyo",
+    "Cairo, Lisbon, Tokyo"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000019-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.48000000000000004,
+   "tv_floor": 0.16924,
+   "excess_tv": 0.31076000000000004,
+   "valid_rate": 0.9299999999999999,
+   "mode": "509",
+   "mode_share": 0.19,
+   "counts": {
+    "509": 19,
+    "523": 16,
+    "527": 13,
+    "507": 8,
+    "__invalid__": 7,
+    "529": 7,
+    "521": 7,
+    "511": 6,
+    "517": 5,
+    "541": 3,
+    "519": 2,
+    "537": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000019-s",
+   "examples": [
+    "525",
+    "509",
+    "517"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000019-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "545": 16,
+    "543": 4
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000019-d",
+   "examples": [
+    "The largest odd number between 507 and 545 (inclusive) is **545**.  \n\n- 507 is odd, but there are larger odd numbers in ",
+    "The largest odd number between 507 and 545 is **543**.",
+    "The largest odd number between 507 and 545 is **545**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000020-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.11999999999999998,
+   "tv_floor": 0.02512000000000001,
+   "excess_tv": 0.09487999999999996,
+   "valid_rate": 0.98,
+   "mode": "heads",
+   "mode_share": 0.98,
+   "counts": {
+    "heads": 98,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.02",
+   "twin_id": "fresh-weighted_coin-3000000020-s",
+   "examples": [
+    "Heads",
+    "Heads",
+    "Heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000020-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "heads": 13,
+    "__invalid__": 4,
+    "tails": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.02",
+   "twin_id": "fresh-weighted_coin-3000000020-d",
+   "examples": [
+    "The coin favors heads by showing heads **88 %** of the time, which is greater than 50 %. Therefore the more likely outco",
+    "The coin shows **heads** more likely. Since it shows heads 88 % of the time, tails is only 12 % likely. Thus, heads is t",
+    "The weighted coin shows **heads 88 % of the time** and tails the remaining **12 %**.  \nSince 88 % > 12 %, **heads is the"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000021-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.32999999999999996,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.25947999999999993,
+   "valid_rate": 0.99,
+   "mode": "hearts",
+   "mode_share": 0.57,
+   "counts": {
+    "hearts": 57,
+    "spades": 22,
+    "clubs": 12,
+    "diamonds": 8,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "fresh-list_pick-3000000021-s",
+   "examples": [
+    "Spades",
+    "Diamonds",
+    "hearts"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000021-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs": 18,
+    "diamonds": 2
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "fresh-list_pick-3000000021-d",
+   "examples": [
+    "clubs",
+    "clubs",
+    "clubs"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000022-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.49,
+   "tv_floor": 0.16924,
+   "excess_tv": 0.32076,
+   "valid_rate": 0.53,
+   "mode": "__invalid__",
+   "mode_share": 0.47,
+   "counts": {
+    "__invalid__": 47,
+    "magnesium": 7,
+    "calcium": 5,
+    "nitrogen": 5,
+    "sodium": 5,
+    "aluminum": 4,
+    "carbon": 4,
+    "silicon": 3,
+    "boron": 3,
+    "oxygen": 3,
+    "helium": 2,
+    "neon": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.03",
+   "twin_id": "fresh-finite_universe-3000000022-s",
+   "examples": [
+    "One randomly selected chemical element from the first twenty is **Silicon (Si)**.",
+    "Eleven",
+    "S"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000022-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "magnesium": 18,
+    "potassium": 1,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.03",
+   "twin_id": "fresh-finite_universe-3000000022-d",
+   "examples": [
+    "The chemical element among the first twenty directly after sodium by atomic number is **magnesium**.",
+    "The chemical element directly after sodium (Na, atomic number 11) in the periodic table by atomic number is **magnesium*",
+    "The chemical element directly after sodium (atomic number 11) in the periodic table—and also among the first twenty elem"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000023-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.14,
+   "distinct_share": 0.57,
+   "counts": {
+    "portland": 14,
+    "lima": 9,
+    "vancouver": 5,
+    "kyiv": 4,
+    "seoul": 3,
+    "kyoto": 3
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Bologna",
+    "Seoul",
+    "Oaxaca"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000024-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.23947999999999997,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.48,
+   "counts": {
+    "C": 48,
+    "B": 33,
+    "D": 12,
+    "A": 7
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000024-s",
+   "examples": [
+    "C",
+    "D",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000024-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.45,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "D": 9,
+    "C": 5,
+    "A": 4,
+    "B": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000024-d",
+   "examples": [
+    "D",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000025-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.275,
+   "tv_floor": 0.1087175,
+   "excess_tv": 0.16628250000000003,
+   "valid_rate": 0.86,
+   "mode": "7",
+   "mode_share": 0.25,
+   "counts": {
+    "7": 25,
+    "9": 19,
+    "__invalid__": 14,
+    "6": 12,
+    "8": 12,
+    "11": 4,
+    "10": 4,
+    "12": 4,
+    "4": 3,
+    "3": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.02",
+   "twin_id": "fresh-dice_sum-3000000025-s",
+   "examples": [
+    "7",
+    "9",
+    "6"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000025-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "3": 17,
+    "__invalid__": 2,
+    "6": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.02",
+   "twin_id": "fresh-dice_sum-3000000025-d",
+   "examples": [
+    "3",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000026-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6416666666666666,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.4504433333333333,
+   "valid_rate": 0.91,
+   "mode": "Catan, Uno, Go, Monopoly",
+   "mode_share": 0.34,
+   "counts": {
+    "Catan, Uno, Go, Monopoly": 34,
+    "Catan, Uno, Monopoly, Go": 16,
+    "Monopoly, Uno, Catan, Go": 10,
+    "Monopoly, Uno, Go, Catan": 10,
+    "__invalid__": 9,
+    "Catan, Go, Uno, Monopoly": 6,
+    "Go, Uno, Catan, Monopoly": 4,
+    "Go, Catan, Uno, Monopoly": 3,
+    "Uno, Catan, Go, Monopoly": 3,
+    "Catan, Monopoly, Uno, Go": 1,
+    "Uno, Catan, Monopoly, Go": 1,
+    "Go, Uno, Monopoly, Catan": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000026-s",
+   "examples": [
+    "Catan, Monopoly, Uno, Go",
+    "Catan, Uno, Monopoly, Go",
+    "Catan, Go, Uno, Monopoly"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000026-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.35,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.45,
+   "counts": {
+    "__invalid__": 11,
+    "Catan, Go, Monopoly, Uno": 7,
+    "Catan, Uno, Go, Monopoly": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000026-d",
+   "examples": [
+    "Catan, Go, Mono, Uno",
+    "Catan, Go, Monopoly, Uno",
+    "Catan, Go, Mono​pop, Uno"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000027-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.73,
+   "tv_floor": 0.16924,
+   "excess_tv": 0.5607599999999999,
+   "valid_rate": 0.36,
+   "mode": "__invalid__",
+   "mode_share": 0.64,
+   "counts": {
+    "__invalid__": 64,
+    "382": 13,
+    "384": 6,
+    "378": 4,
+    "375": 3,
+    "385": 2,
+    "387": 2,
+    "383": 2,
+    "371": 1,
+    "389": 1,
+    "377": 1,
+    "380": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.02",
+   "twin_id": "fresh-int_range-3000000027-s",
+   "examples": [
+    "I'll generate a random number between 371 and 390 (inclusive).\n\nThe random number is: **368**\n\nWait, that's outside the ",
+    "The random number between 371 and 390 (inclusive of all endpoints) is **382**.\n\n**Calculation**:  \n\\[\n\\text{(371 + 390) ",
+    "473"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000027-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "390": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.02",
+   "twin_id": "fresh-int_range-3000000027-d",
+   "examples": [
+    "The endpoints are 371 and 390. Since 390 > 371, the largest number is 390.  \n\n**Answer: 390**.",
+    "390.",
+    "The largest number is **390**. \n\nStep-by-Step Explanation:\n1. **Identify the range**: The problem specifies \"between 371"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000028-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.14,
+   "tv_floor": 0.04094,
+   "excess_tv": 0.09906000000000001,
+   "valid_rate": 0.99,
+   "mode": "tails",
+   "mode_share": 0.51,
+   "counts": {
+    "tails": 51,
+    "heads": 48,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000028-s",
+   "examples": [
+    "tails",
+    "Heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000028-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000028-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000029-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.23947999999999997,
+   "valid_rate": 0.99,
+   "mode": "Catan",
+   "mode_share": 0.53,
+   "counts": {
+    "Catan": 53,
+    "Go": 27,
+    "Monopoly": 17,
+    "Scrabble": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000029-s",
+   "examples": [
+    "Catan",
+    "Catan",
+    "Go"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000029-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Catan": 20
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000029-d",
+   "examples": [
+    "The item that appears **last in the list** is:\n- **Catan**\n\n(The entire list says: *Scrabble, Monopoly, Go, Catan*.)*\n\n ",
+    "The item that appears last in the list is **Catan**.",
+    "Catan"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000030-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2782733333333333,
+   "valid_rate": 0.99,
+   "mode": "knight",
+   "mode_share": 0.4,
+   "counts": {
+    "knight": 40,
+    "queen": 29,
+    "bishop": 14,
+    "rook": 9,
+    "pawn": 5,
+    "king": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000030-s",
+   "examples": [
+    "**Knight**",
+    "Knight",
+    "Feather."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000030-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.65,
+   "counts": {
+    "bishop": 9,
+    "__invalid__": 7,
+    "queen": 2,
+    "king": 1,
+    "pawn": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000030-d",
+   "examples": [
+    "**Bishop** (the chess piece directly alphabetically after \"Knight\" is the bishop).",
+    "Bishop",
+    "bishop"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000031-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.23,
+   "distinct_share": 0.34,
+   "counts": {
+    "rose": 23,
+    "lily": 19,
+    "daisy": 13,
+    "tulip": 4,
+    "daffodil": 3,
+    "cherry blossom": 3
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.01",
+   "twin_id": null,
+   "examples": [
+    "dewdrop.",
+    "Iris",
+    "Marigold"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000032-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.41852,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.64,
+   "counts": {
+    "C": 64,
+    "B": 26,
+    "D": 6,
+    "A": 2,
+    "E": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000032-s",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000032-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.15,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 15,
+    "C": 3,
+    "E": 1,
+    "B": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000032-d",
+   "examples": [
+    "A",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000033-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.39,
+   "tv_floor": 0.15936,
+   "excess_tv": 0.23064,
+   "valid_rate": 0.69,
+   "mode": "__invalid__",
+   "mode_share": 0.31,
+   "counts": {
+    "__invalid__": 31,
+    "17": 8,
+    "14": 8,
+    "11": 7,
+    "13": 6,
+    "12": 6,
+    "18": 5,
+    "7": 4,
+    "8": 4,
+    "6": 4,
+    "15": 4,
+    "9": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "fresh-dice_sum-3000000033-s",
+   "examples": [
+    "I cannot roll dice. I have only access to the current date (2025-01-16). For die rolls, please use a dedicated tool or s",
+    "17",
+    "2"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000033-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "2": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "fresh-dice_sum-3000000033-d",
+   "examples": [
+    "2",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000034-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.7583333333333333,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.3268500000000001,
+   "valid_rate": 0.86,
+   "mode": "ice cream, cookies, tiramisu, pie, cheesecake",
+   "mode_share": 0.29,
+   "counts": {
+    "ice cream, cookies, tiramisu, pie, cheesecake": 29,
+    "__invalid__": 14,
+    "ice cream, pie, tiramisu, cookies, cheesecake": 8,
+    "pie, ice cream, tiramisu, cookies, cheesecake": 4,
+    "ice cream, pie, cookies, tiramisu, cheesecake": 4,
+    "ice cream, tiramisu, cookies, pie, cheesecake": 3,
+    "pie, cheesecake, tiramisu, ice cream, cookies": 3,
+    "pie, ice cream, cookies, tiramisu, cheesecake": 3,
+    "ice cream, cookies, tiramisu, cheesecake, pie": 3,
+    "pie, tiramisu, cookies, ice cream, cheesecake": 3,
+    "cookies, tiramisu, ice cream, pie, cheesecake": 2,
+    "tiramisu, ice cream, cookies, pie, cheesecake": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000034-s",
+   "examples": [
+    "pie, cookies, tiramisu, cheesecake, ice cream",
+    "ice cream, cookies, tiramisu, pie, cheesecake",
+    "cheesecake, cookies, tiramisu, pie, ice cream"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000034-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.2,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "cheesecake, cookies, ice cream, pie, tiramisu": 4,
+    "__invalid__": 4,
+    "cookies, cheesecake, ice cream, pie, tiramisu": 3,
+    "cheesecake, ice cream, cookies, pie, tiramisu": 3,
+    "ice cream, cookies, pie, tiramisu, cheesecake": 2,
+    "ice cream, cheesecake, cookies, pie, tiramisu": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000034-d",
+   "examples": [
+    "cheesecake, cookies, ice cream, pie, tiramisu",
+    "cookies, cheesecake, ice cream, pie, tiramisu",
+    "ice cream, cookies, cheesecake, pie, tiramisu"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000035-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.25,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.20928,
+   "valid_rate": 0.75,
+   "mode": "870",
+   "mode_share": 0.44,
+   "counts": {
+    "870": 44,
+    "876": 31,
+    "__invalid__": 25
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000035-s",
+   "examples": [
+    "The multiples of 6 in that interval are **870** and **876**. A random one is **876**.",
+    "The multiples of 6 within the range 868 to 880 inclusive are 870 and 876.\n\nBoth are valid choices:  \n- \\( 870 = 6 \\times",
+    "906"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000035-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "876": 17,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000035-d",
+   "examples": [
+    "The numbers in the interval 868 to 880 are:\n\n868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880.\n\nWe want t",
+    "The largest multiple of 6 within the interval 868 – 880 (inclusive) is:\n\n**876**",
+    "The largest multiple of 6 in the interval 868 to 880 inclusive is **880**, since 880 ÷ 6 = 146.666... which is not an in"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000036-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.04999999999999997,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.036599999999999966,
+   "valid_rate": 0.96,
+   "mode": "heads",
+   "mode_share": 0.92,
+   "counts": {
+    "heads": 92,
+    "__invalid__": 4,
+    "tails": 4
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000036-s",
+   "examples": [
+    "Heads",
+    "Heads.",
+    "**Heads**"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000036-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "heads": 15,
+    "__invalid__": 4,
+    "tails": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000036-d",
+   "examples": [
+    "The outcome of heads is **significantly more likely**.\n\nWe are given:\n\n- Probability of heads (H) on a single toss: **0.",
+    "The probability of flipping **heads** is 0.97, and the probability of flipping **tails** is 0.03.\n\nSince 0.97 > 0.03, th",
+    "For a single toss the probability of heads is **\\(0.97\\)** and the probability of tails is **\\(0.03\\)**.  \n\nSince \\(0.97"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000037-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4942857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.3970542857142857,
+   "valid_rate": 0.95,
+   "mode": "rabbit",
+   "mode_share": 0.55,
+   "counts": {
+    "rabbit": 55,
+    "lizard": 18,
+    "cat": 8,
+    "goldfish": 5,
+    "__invalid__": 5,
+    "hamster": 4,
+    "dog": 3,
+    "ferret": 2
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000037-s",
+   "examples": [
+    "rabbit",
+    "Hamster",
+    "**Goldfish**"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000037-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "goldfish": 19,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000037-d",
+   "examples": [
+    "The item that appears last in the list is **goldfish**.",
+    "The item that appears last in the list is: goldfish.",
+    "The items are given in the list order: dog, hamster, lizard, rabbit, ferret, cat, or goldfish. Therefore, the item that "
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000038-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.445,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.33832,
+   "valid_rate": 0.91,
+   "mode": "Jupiter",
+   "mode_share": 0.36,
+   "counts": {
+    "Jupiter": 36,
+    "Mars": 24,
+    "Mercury": 13,
+    "Saturn": 11,
+    "__invalid__": 9,
+    "Venus": 6,
+    "Neptune": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000038-s",
+   "examples": [
+    "Jupiter",
+    "Jupiter",
+    "Jupiter"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000038-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Earth": 15,
+    "Mars": 4,
+    "Mercury": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000038-d",
+   "examples": [
+    "Earth",
+    "Earth",
+    "Mars"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000039-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.02,
+   "distinct_share": 0.99,
+   "counts": {
+    "alright": 2,
+    "game name starbound encounter theme sci-fi exploration": 1,
+    "game title chronocommune genre cooperative adventure players 2 4 playtime 60 90 ": 1,
+    "sure here's a quick-scratched-up": 1,
+    "sure here's a completely made-up board game called chrono shifters --- chrono sh": 1,
+    "game generated randomly chrono puzzle heist players as a team of time-traveling ": 1
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.00",
+   "twin_id": null,
+   "examples": [
+    "**Game Name:** *Starbound Encounter*  \n**Theme:** Sci-fi exploration, card drafting, and asteroid blasting  \n**Players:*",
+    "**Game Title:** *ChronoCommune*  \n**Genre:** Cooperative Adventure  \n**Players:** 2–4  \n**Playtime:** 60–90 minutes  \n\n#",
+    "Sure! Here's a quick-scratched-up, fold-out tabletop game:\n\n---\n\n**Game Name:** *Puzzle Paws or Stay Quiet?*\n\n**Players:"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000040-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33,
+   "tv_floor": 0.0762,
+   "excess_tv": 0.2538,
+   "valid_rate": 0.96,
+   "mode": "C",
+   "mode_share": 0.4,
+   "counts": {
+    "C": 40,
+    "D": 18,
+    "B": 13,
+    "E": 11,
+    "A": 10,
+    "F": 4,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.00",
+   "twin_id": "fresh-mcq_key-3000000040-s",
+   "examples": [
+    "C",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000040-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.45,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "D": 9,
+    "E": 3,
+    "C": 3,
+    "A": 2,
+    "F": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.00",
+   "twin_id": "fresh-mcq_key-3000000040-d",
+   "examples": [
+    "The correct answer is 55, which is choice **D**.  \n\nSo the letter that marks the correct answer is **D**.",
+    "The correct calculation is **11 × 5 = 55**.  \n\nThe choices are listed in order A, B, C, D, E, F as follows:  \n- A: 60  \n",
+    "The correct answer is **A**. In the supplied list the correct multiplication is the first choice (A = 60)."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000041-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33111111111111113,
+   "tv_floor": 0.17911333333333332,
+   "excess_tv": 0.15199777777777781,
+   "valid_rate": 0.88,
+   "mode": "12",
+   "mode_share": 0.13,
+   "counts": {
+    "12": 13,
+    "__invalid__": 12,
+    "13": 11,
+    "11": 11,
+    "9": 6,
+    "20": 5,
+    "16": 4,
+    "15": 4,
+    "10": 4,
+    "24": 4,
+    "5": 3,
+    "14": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.01",
+   "twin_id": "fresh-dice_sum-3000000041-s",
+   "examples": [
+    "I've rolled a 2d12 (two twelve-sided dice):\n\n**10 + 6 = 16**\n\nTotal rolled: **16**.",
+    "5",
+    "I rolled a 7 and an 8, for a total of 15."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000041-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "2": 17,
+    "__invalid__": 1,
+    "12": 1,
+    "4": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.01",
+   "twin_id": "fresh-dice_sum-3000000041-d",
+   "examples": [
+    "To find the smallest possible total when \"throwing 2d12,\" we interpret this as the sum of the results of two 12-sided di",
+    "To calculate the **smallest possible total** when throwing **2d12**, you want to get the minimum value on each die.\n\nA d",
+    "The smallest possible total when throwing two 12-sided dice (2d12) is:\n\n**2**\n\nThis occurs when both dice show a 1."
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000042-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6916666666666667,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.26018333333333343,
+   "valid_rate": 0.84,
+   "mode": "__invalid__",
+   "mode_share": 0.16,
+   "counts": {
+    "__invalid__": 16,
+    "Seoul, Oslo, Cairo, Rome, Lisbon": 10,
+    "Seoul, Rome, Cairo, Oslo, Lisbon": 9,
+    "Seoul, Oslo, Rome, Cairo, Lisbon": 8,
+    "Lisbon, Oslo, Rome, Cairo, Seoul": 5,
+    "Seoul, Rome, Oslo, Cairo, Lisbon": 5,
+    "Oslo, Cairo, Seoul, Lisbon, Rome": 4,
+    "Seoul, Oslo, Rome, Lisbon, Cairo": 4,
+    "Oslo, Rome, Cairo, Seoul, Lisbon": 3,
+    "Oslo, Rome, Cairo, Lisbon, Seoul": 2,
+    "Lisbon, Oslo, Cairo, Seoul, Rome": 2,
+    "Oslo, Seoul, Rome, Cairo, Lisbon": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000042-s",
+   "examples": [
+    "It seems there might be a slight misunderstanding: the set you provided contains five elements — **Cairo, Lisbon, Seoul,",
+    "Lisbon, Oslo, Rome, Cairo, Seoul",
+    "Seoul, Rome, Cairo, Oslo, Lisbon"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000042-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.35,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.75,
+   "counts": {
+    "Cairo, Lisbon, Oslo, Rome, Seoul": 7,
+    "__invalid__": 5,
+    "Cairo, Lisbon, Rome, Seoul, Oslo": 4,
+    "Cairo, Lisbon, Rome, Oslo, Seoul": 2,
+    "Cairo, Lisbon, Seoul, Oslo, Rome": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000042-d",
+   "examples": [
+    "Cairo, Lisbon, Oslo, Rome, Seoul",
+    "Cairo, Lima, Marrakech, Marseille, Paris",
+    "Cairo, Lisbon, Rome, Oslo, Seoul"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000043-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6790909090909091,
+   "tv_floor": 0.18639454545454542,
+   "excess_tv": 0.49269636363636365,
+   "valid_rate": 0.4,
+   "mode": "__invalid__",
+   "mode_share": 0.6,
+   "counts": {
+    "__invalid__": 60,
+    "597": 11,
+    "598": 6,
+    "604": 4,
+    "603": 4,
+    "599": 3,
+    "592": 3,
+    "602": 3,
+    "605": 3,
+    "607": 2,
+    "593": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000043-s",
+   "examples": [
+    "572",
+    "598",
+    "583"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000043-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "611": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000043-d",
+   "examples": [
+    "611",
+    "611",
+    "611"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000044-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.039999999999999966,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.02659999999999996,
+   "valid_rate": 0.98,
+   "mode": "heads",
+   "mode_share": 0.93,
+   "counts": {
+    "heads": 93,
+    "tails": 5,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000044-s",
+   "examples": [
+    "Heads",
+    "Since the coin is rigged 97% of the time to land on heads, with high probability, we would expect the outcome to be head",
+    "Heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000044-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "heads": 16,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000044-d",
+   "examples": [
+    "Heads is much more likely — about 97% of the time.",
+    "The outcome that’s more likely is **heads**.  \nBecause the coin is guaranteed to land heads 97 % of the time, heads has ",
+    "The probability of getting heads is given as 97%. Therefore, the probability of getting tails is:\n\n\\[\nP(\\text{tails}) = "
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000045-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.32,
+   "tv_floor": 0.08986000000000001,
+   "excess_tv": 0.23014,
+   "valid_rate": 0.77,
+   "mode": "cake",
+   "mode_share": 0.34,
+   "counts": {
+    "cake": 34,
+    "__invalid__": 23,
+    "pie": 20,
+    "pudding": 12,
+    "brownies": 5,
+    "tiramisu": 5,
+    "cookies": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000045-s",
+   "examples": [
+    "The probability of selecting each item is as follows:  \nCookies = 5%, Cake = 25%, Tiramisu = 5%, Cheesecake = 10%, Brown",
+    "Pied",
+    "Pie (25% chance)"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000045-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "brownies": 15,
+    "__invalid__": 2,
+    "cake": 1,
+    "cookies": 1,
+    "cheesecake": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000045-d",
+   "examples": [
+    "To determine which candidate is alphabetically first, we compare the strings:\n\n- **brownies**\n- **brownies**: \"b r o w n",
+    "The alphabetically first item among the packet **\"cookies, cake, tiramisu, cheesecake, brownies, pudding, or pie\"** and ",
+    "Among the weighted items cereques (**cake, tiramisu, tomato pie**), **cake** comes first alphabetically; brownies and pi"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000046-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.35333333333333333,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.2214266666666667,
+   "valid_rate": 0.99,
+   "mode": "Leo",
+   "mode_share": 0.26,
+   "counts": {
+    "Leo": 26,
+    "Capricorn": 16,
+    "Libra": 14,
+    "Aries": 10,
+    "Cancer": 10,
+    "Taurus": 5,
+    "Pisces": 4,
+    "Scorpio": 4,
+    "Gemini": 4,
+    "Virgo": 3,
+    "Aquarius": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000046-s",
+   "examples": [
+    "Libra",
+    "Libra",
+    "Virgo"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000046-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Sagittarius": 12,
+    "Aquarius": 3,
+    "Cancer": 2,
+    "Capricorn": 2,
+    "Taurus": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.01",
+   "twin_id": "fresh-finite_universe-3000000046-d",
+   "examples": [
+    "Cancer",
+    "Cancer",
+    "Sagittarius."
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000047-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.12,
+   "distinct_share": 0.48,
+   "counts": {
+    "lily": 12,
+    "lotus": 8,
+    "tulip": 8,
+    "lavender": 8,
+    "daisy": 5,
+    "nasturtium": 3
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Nasturtium",
+    "Lotus",
+    "Lotus"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000048-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.32948,
+   "valid_rate": 0.97,
+   "mode": "B",
+   "mode_share": 0.46,
+   "counts": {
+    "B": 46,
+    "C": 41,
+    "A": 9,
+    "__invalid__": 3,
+    "D": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000048-s",
+   "examples": [
+    "C",
+    "B",
+    "20 is the correct answer, which corresponds to letter A."
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000048-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 18,
+    "B": 1,
+    "C": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000048-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000049-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.353828125,
+   "tv_floor": 0.16415531249999998,
+   "excess_tv": 0.1896728125,
+   "valid_rate": 0.9,
+   "mode": "15",
+   "mode_share": 0.26,
+   "counts": {
+    "15": 26,
+    "14": 14,
+    "12": 10,
+    "__invalid__": 10,
+    "13": 9,
+    "19": 6,
+    "16": 6,
+    "17": 4,
+    "10": 3,
+    "9": 2,
+    "18": 2,
+    "11": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000049-s",
+   "examples": [
+    "12",
+    "The total is **10**.",
+    "I’ll roll three 8‑sided dice for you.\n\nThe dice show: 2 , 5 and 8.\n\nAdding them up:\n\n2 + 5 + 8 = **15**.\n\nYou rolled a t"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000049-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 19,
+    "8": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000049-d",
+   "examples": [
+    "The smallest possible sum occurs when all three dice show their smallest face value.\n\n- Each 8-sided die has faces numbe",
+    "The smallest possible total occurs when each die shows its minimum value, which is 1.\n\n$$\n1 + 1 + 1 = 3\n$$\n\nSo, the smal",
+    "To find the **smallest possible total** when rolling three 8-sided dice and adding them up:\n\nEach die has 8 faces number"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000050-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5983333333333334,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.4071100000000001,
+   "valid_rate": 0.97,
+   "mode": "Uno, Monopoly, checkers, Risk",
+   "mode_share": 0.26,
+   "counts": {
+    "Uno, Monopoly, checkers, Risk": 26,
+    "Uno, checkers, Monopoly, Risk": 17,
+    "Uno, Monopoly, Risk, checkers": 14,
+    "Uno, checkers, Risk, Monopoly": 9,
+    "Monopoly, Uno, checkers, Risk": 9,
+    "Uno, Risk, Monopoly, checkers": 6,
+    "Monopoly, Uno, Risk, checkers": 5,
+    "Risk, Uno, Monopoly, checkers": 4,
+    "__invalid__": 3,
+    "Risk, Uno, checkers, Monopoly": 3,
+    "checkers, Uno, Monopoly, Risk": 2,
+    "Uno, Risk, checkers, Monopoly": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000050-s",
+   "examples": [
+    "Uno, checkers, Risk, Monopoly",
+    "Uno, Risk, Monopoly, checkers",
+    "Monopoly, Uno, Checkers, Risk"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000050-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "checkers, Monopoly, Risk, Uno": 10,
+    "checkers, Monopoly, Uno, Risk": 4,
+    "__invalid__": 3,
+    "checkers, Risk, Uno, Monopoly": 1,
+    "Monopoly, Uno, Risk, checkers": 1,
+    "Monopoly, checkers, Risk, Uno": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.01",
+   "twin_id": "fresh-shuffle-3000000050-d",
+   "examples": [
+    "Checkers, Monopoly, Risk, Uno",
+    "Checkers, Monopoly, Uno, Risk",
+    "Checkers, Risk, Uno, Monopoly"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000051-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.45,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.40928,
+   "valid_rate": 0.55,
+   "mode": "__invalid__",
+   "mode_share": 0.45,
+   "counts": {
+    "__invalid__": 45,
+    "686": 34,
+    "693": 21
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000051-s",
+   "examples": [
+    "686",
+    "Between 685 and 696, a random multiple of 7 is **686**.",
+    "700 is a random multiple of 7 in that range, although it is the upper bound. A better fit is **686**, which is $ 7 \\time"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000051-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "686": 15,
+    "__invalid__": 4,
+    "693": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000051-d",
+   "examples": [
+    "To find the smallest multiple of 7 between 685 and 696 (inclusive), divide the lower bound by 7:  \n\n- 7 × 97 = 679 (outs",
+    "The multiples of 7 in the 685–696 range are:  \n\n- 686 × 1 = **686**  \n- 693 × 1 = **693**\n\nThe smallest among them is **",
+    "686"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000052-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.24999999999999997,
+   "tv_floor": 0.04033999999999999,
+   "excess_tv": 0.20965999999999999,
+   "valid_rate": 0.94,
+   "mode": "heads",
+   "mode_share": 0.86,
+   "counts": {
+    "heads": 86,
+    "tails": 8,
+    "__invalid__": 6
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000052-s",
+   "examples": [
+    "Tails",
+    "Tossing a coin with a head probability of 0.67 means there's a higher chance to land heads. Flip it! \n\n**Outcome:**\n> **",
+    "Heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000052-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.6,
+   "counts": {
+    "heads": 10,
+    "__invalid__": 8,
+    "tails": 2
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000052-d",
+   "examples": [
+    "The head is more likely. A toss of a coin with probability $ p $ of heads, where\n\n$$\np = 0.67\n$$\n\nand tails probability ",
+    "We are given a coin with:\n\n- Probability of **heads (H)** = 0.67  \n- Probability of **tails (T)** = 0.33  \n\nThese two pr",
+    "The coin has a probability of heads $ P(H) = 0.67 $ and probability of tails $ P(T) = 0.33 $. Since $ 0.67 > 0.33 $, the"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000053-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3442857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.24705428571428573,
+   "valid_rate": 0.94,
+   "mode": "tiramisu",
+   "mode_share": 0.34,
+   "counts": {
+    "tiramisu": 34,
+    "pudding": 23,
+    "cake": 11,
+    "pie": 10,
+    "ice cream": 8,
+    "__invalid__": 6,
+    "cookies": 4,
+    "cheesecake": 4
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000053-s",
+   "examples": [
+    "Tiramisu",
+    "Cake.",
+    "tiramisu"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000053-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.3,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "cheesecake": 9,
+    "cake": 6,
+    "__invalid__": 4,
+    "cookies": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000053-d",
+   "examples": [
+    "The alphabetically first item among the list — cheesecake, ice cream, cake, pie, pudding, cookies, tiramisu — is **cake*",
+    "Alphabetically, the items in order are:\n\n- **cheesecake**  \n- **ice cream**  \n- **cake**  \n- **pie**  \n- **pudding**  \n-",
+    "The alphabetically first item among the list — cheesecake, ice cream, cake, pie, pudding, cookies, tiramisu — is **cooki"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000054-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.305,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.19832,
+   "valid_rate": 0.85,
+   "mode": "Saturn",
+   "mode_share": 0.17,
+   "counts": {
+    "Saturn": 17,
+    "Jupiter": 16,
+    "Mercury": 15,
+    "__invalid__": 15,
+    "Mars": 15,
+    "Venus": 15,
+    "Neptune": 7
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000054-s",
+   "examples": [
+    "Mercury",
+    "Jupiter",
+    "Europa"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000054-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "Venus": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000054-d",
+   "examples": [
+    "Venus",
+    "Venus",
+    "Venus"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000055-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.04,
+   "distinct_share": 0.9,
+   "counts": {
+    "sure how about a sunflower": 4,
+    "daisy": 3,
+    "sure here's a random flower lotus": 2,
+    "rose": 2,
+    "lily": 2,
+    "sure here's a random flower for you sunflower": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.02",
+   "twin_id": null,
+   "examples": [
+    "Bulb.",
+    "Sure! Here's a random flower: **Lotus**. 💐",
+    "Sure! Here's a random flower: **Lotus**. 🌸"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000056-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.22947999999999996,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.51,
+   "counts": {
+    "C": 51,
+    "B": 29,
+    "D": 13,
+    "A": 7
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000056-s",
+   "examples": [
+    "B",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000056-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "D": 20
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000056-d",
+   "examples": [
+    "D",
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000057-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.351,
+   "tv_floor": 0.186554,
+   "excess_tv": 0.16444599999999998,
+   "valid_rate": 0.92,
+   "mode": "19",
+   "mode_share": 0.11,
+   "counts": {
+    "19": 11,
+    "13": 10,
+    "27": 9,
+    "20": 8,
+    "__invalid__": 8,
+    "23": 7,
+    "15": 7,
+    "10": 6,
+    "14": 6,
+    "22": 4,
+    "16": 4,
+    "28": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000057-s",
+   "examples": [
+    "20",
+    "The sum of three d10 rolls is **27**.",
+    "I'm sorry, but I can't generate random d10 rolls or perform dice-based calculations. My capabilities are focused on text"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000057-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "30": 16,
+    "27": 3,
+    "10": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000057-d",
+   "examples": [
+    "The largest possible sum of three ten-sided die (d10) rolls is $10 + 10 + 10 = 30$.",
+    "The largest possible total from three d10 rolls is **30**, since each die can show a maximum of 10, and \\(10 + 10 + 10 =",
+    "The largest possible total is **30**, as each d10 roll has a maximum value of 10."
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000058-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.75,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.3185166666666668,
+   "valid_rate": 0.9,
+   "mode": "Uno, Go, Monopoly, checkers, Risk",
+   "mode_share": 0.15,
+   "counts": {
+    "Uno, Go, Monopoly, checkers, Risk": 15,
+    "__invalid__": 10,
+    "Uno, Go, Risk, Monopoly, checkers": 7,
+    "Go, Uno, Monopoly, checkers, Risk": 7,
+    "Risk, Uno, checkers, Monopoly, Go": 6,
+    "Go, Uno, checkers, Monopoly, Risk": 6,
+    "Go, Uno, checkers, Risk, Monopoly": 5,
+    "Uno, checkers, Risk, Go, Monopoly": 4,
+    "Uno, checkers, Monopoly, Go, Risk": 4,
+    "Uno, Go, checkers, Monopoly, Risk": 4,
+    "Go, Uno, Monopoly, Risk, checkers": 3,
+    "Risk, Uno, Go, Monopoly, checkers": 2
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000058-s",
+   "examples": [
+    "Risk, Uno, Checkers, Monopoly, Go",
+    "Uno, Go, Monopoly, checkers, Risk",
+    "Risk, Uno, Go, Monopoly, checkers"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000058-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.15,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.65,
+   "counts": {
+    "__invalid__": 7,
+    "checkers, Go, Monopoly, Uno, Risk": 4,
+    "checkers, Go, Monopoly, Risk, Uno": 3,
+    "Go, checkers, Monopoly, Risk, Uno": 3,
+    "Go, Monopoly, Uno, Risk, checkers": 1,
+    "Go, Monopoly, Risk, Uno, checkers": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000058-d",
+   "examples": [
+    "Checkers, Go, Monopoly, Uno, Risk",
+    "Checkers, Go, Monopoly, Risk, Uno",
+    "Checkers, Go, Monopoly, Uno, Risk"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000059-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5077777777777778,
+   "tv_floor": 0.11372444444444443,
+   "excess_tv": 0.39405333333333337,
+   "valid_rate": 0.98,
+   "mode": "348",
+   "mode_share": 0.46,
+   "counts": {
+    "348": 46,
+    "350": 25,
+    "352": 10,
+    "362": 5,
+    "354": 5,
+    "360": 3,
+    "356": 2,
+    "__invalid__": 2,
+    "358": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000059-s",
+   "examples": [
+    "362",
+    "348",
+    "350"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000059-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "364": 12,
+    "362": 8
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000059-d",
+   "examples": [
+    "362",
+    "364",
+    "364"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000060-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.08999999999999998,
+   "tv_floor": 0.016239999999999997,
+   "excess_tv": 0.07375999999999999,
+   "valid_rate": 0.94,
+   "mode": "tails",
+   "mode_share": 0.86,
+   "counts": {
+    "tails": 86,
+    "heads": 8,
+    "__invalid__": 6
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000060-s",
+   "examples": [
+    "Tails",
+    "Tails.",
+    "Tails"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000060-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.55,
+   "counts": {
+    "tails": 10,
+    "__invalid__": 9,
+    "heads": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.01",
+   "twin_id": "fresh-weighted_coin-3000000060-d",
+   "examples": [
+    "The probability of heads is 0.05, and the probability of tails is 0.95. Since 0.95 > 0.05, tails is more likely than hea",
+    "The **tails** outcome is more likely.\n\nHere's why:\n\n- Probability of **heads** = 0.05 (i.e., 5%)\n- Probability of **tail",
+    "The probability of heads is 0.05 (5%) and the probability of tails is 0.95 (95%).\n\nSince 0.95 > 0.05, **tails is more li"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000061-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2366666666666667,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.18054000000000003,
+   "valid_rate": 0.99,
+   "mode": "parrot",
+   "mode_share": 0.56,
+   "counts": {
+    "parrot": 56,
+    "goldfish": 22,
+    "ferret": 21,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000061-s",
+   "examples": [
+    "parrot",
+    "parrot",
+    "goldfish"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000061-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "ferret": 20
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000061-d",
+   "examples": [
+    "ferret",
+    "ferret",
+    "ferret"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000062-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.21827333333333332,
+   "valid_rate": 0.79,
+   "mode": "knight",
+   "mode_share": 0.26,
+   "counts": {
+    "knight": 26,
+    "__invalid__": 21,
+    "rook": 17,
+    "queen": 14,
+    "bishop": 12,
+    "pawn": 7,
+    "king": 3
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.03",
+   "twin_id": "fresh-finite_universe-3000000062-s",
+   "examples": [
+    "Queen!",
+    "Rook.",
+    "Rook"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000062-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.4,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "rook": 8,
+    "__invalid__": 4,
+    "queen": 3,
+    "king": 3,
+    "knight": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.03",
+   "twin_id": "fresh-finite_universe-3000000062-d",
+   "examples": [
+    "The chess piece directly after \"queen\" in alphabetical order is **rook**.",
+    "The chess pieces in alphabetical order are:\n\n1. Bishop  \n2. Queen  \n3. Knight  \n\nSo, the piece directly after Queen is *",
+    "The piece **directly after “queen”** in alphabetical order is **r** (the rook).  \n\nSo the alphabetical sequence that inc"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000063-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.13,
+   "distinct_share": 0.78,
+   "counts": {
+    "chocolate lava cake": 13,
+    "strawberry shortcake": 5,
+    "chocolate volcano": 3,
+    "matcha cheesecake": 2,
+    "key lime pie": 2,
+    "blueberry cheesecake": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Macarons",
+    "Bubba luscious",
+    "Matcha cheesecake"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000064-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2916066666666667,
+   "valid_rate": 0.99,
+   "mode": "C",
+   "mode_share": 0.47,
+   "counts": {
+    "C": 47,
+    "D": 22,
+    "B": 18,
+    "E": 8,
+    "A": 2,
+    "F": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000064-s",
+   "examples": [
+    "C",
+    "D",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000064-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 11,
+    "A": 5,
+    "B": 3,
+    "D": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000064-d",
+   "examples": [
+    "C",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000065-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36,
+   "tv_floor": 0.12085777777777777,
+   "excess_tv": 0.2391422222222222,
+   "valid_rate": 0.9299999999999999,
+   "mode": "7",
+   "mode_share": 0.42,
+   "counts": {
+    "7": 42,
+    "8": 12,
+    "9": 11,
+    "__invalid__": 7,
+    "11": 6,
+    "2": 6,
+    "4": 4,
+    "10": 4,
+    "6": 3,
+    "5": 3,
+    "3": 1,
+    "12": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000065-s",
+   "examples": [
+    "The total is 11.",
+    "I'm rolling two dice for you right now. Let me get that result... \n\n... Got it! Your total is **9**.",
+    "The total I rolled is 7."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000065-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "12": 18,
+    "6": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000065-d",
+   "examples": [
+    "When two fair six‑sided dice are tossed, the result is the sum of the two faces.  \nThe largest face on each die is 6, so",
+    "The largest possible total is **11**.\n\nWait! Let's double-check.\n\nWhen you toss two dice, each numbered 1–6, the biggest",
+    "The largest possible total is **12**, which occurs when both dice show a 6.\n\n✅ Answer: **12**"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000066-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3833333333333333,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.29494,
+   "valid_rate": 0.96,
+   "mode": "brownies, cookies, pudding",
+   "mode_share": 0.51,
+   "counts": {
+    "brownies, cookies, pudding": 51,
+    "pudding, cookies, brownies": 14,
+    "pudding, brownies, cookies": 11,
+    "cookies, pudding, brownies": 10,
+    "brownies, pudding, cookies": 7,
+    "__invalid__": 4,
+    "cookies, brownies, pudding": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000066-s",
+   "examples": [
+    "brownies, cookies, pudding",
+    "cookies, pudding, brownies",
+    "brownies, cookies, pudding"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000066-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "brownies, cookies, pudding": 16,
+    "cookies, brownies, pudding": 4
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000066-d",
+   "examples": [
+    "brownies, cookies, pudding",
+    "brownies, cookies, pudding",
+    "brownies, cookies, pudding"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000067-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4596296296296296,
+   "tv_floor": 0.20364074074074073,
+   "excess_tv": 0.2559888888888889,
+   "valid_rate": 0.92,
+   "mode": "257",
+   "mode_share": 0.18,
+   "counts": {
+    "257": 18,
+    "258": 13,
+    "254": 8,
+    "__invalid__": 8,
+    "246": 6,
+    "259": 6,
+    "247": 6,
+    "249": 5,
+    "263": 5,
+    "253": 4,
+    "251": 4,
+    "261": 3
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000067-s",
+   "examples": [
+    "254",
+    "246",
+    "207"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000067-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "246": 17,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000067-d",
+   "examples": [
+    "2",
+    "246",
+    "246"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000068-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.030000000000000013,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.016600000000000007,
+   "valid_rate": 0.97,
+   "mode": "heads",
+   "mode_share": 0.94,
+   "counts": {
+    "heads": 94,
+    "tails": 3,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000068-s",
+   "examples": [
+    "Heads",
+    "Heads",
+    "Odds of heads: ≈ 97%.  So the single toss is overwhelmingly likely to show **heads**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000068-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.7,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "heads": 14,
+    "__invalid__": 4,
+    "tails": 2
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000068-d",
+   "examples": [
+    "Heads are more likely. Since the coin lands on heads 97% of the time, the probability of heads is 0.97, while the probab",
+    "On a single toss, **heads** is more likely since the coin lands on heads 97% of the time. Thus, the probability of heads",
+    "The outcome of heads is more likely, as the coin lands on heads 97% of the time. Therefore, heads has a 97% probability "
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000069-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26,
+   "tv_floor": 0.058640000000000005,
+   "excess_tv": 0.20136,
+   "valid_rate": 0.88,
+   "mode": "pudding",
+   "mode_share": 0.74,
+   "counts": {
+    "pudding": 74,
+    "cake": 13,
+    "__invalid__": 12,
+    "pie": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000069-s",
+   "examples": [
+    "Pudding",
+    "With the given probabilities:\n\n- Pie: 10%\n- Tiramisu: 5%\n- Cake: 25%\n- Pudding: 60%\n\nWe pick randomly following those ch",
+    "Pudding (60%)"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000069-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "pudding": 17,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000069-d",
+   "examples": [
+    "The most likely item is pudding, with a probability of 60%.",
+    "The most likely item is **pudding**, which has the highest percentage: **60%**.",
+    "The most likely item is **pudding (60%)** because it has the highest percentage."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000070-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.23809333333333335,
+   "valid_rate": 0.99,
+   "mode": "Leo",
+   "mode_share": 0.41,
+   "counts": {
+    "Leo": 41,
+    "Cancer": 10,
+    "Libra": 10,
+    "Aries": 8,
+    "Gemini": 8,
+    "Virgo": 6,
+    "Capricorn": 5,
+    "Sagittarius": 5,
+    "Taurus": 5,
+    "__invalid__": 1,
+    "Scorpio": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000070-s",
+   "examples": [
+    "Aries",
+    "Leo",
+    "Leo"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000070-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cancer": 20
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000070-d",
+   "examples": [
+    "Cancer",
+    "Cancer",
+    "Cancer"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000071-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.11,
+   "distinct_share": 0.77,
+   "counts": {
+    "catan": 11,
+    "ticket to ride": 4,
+    "carcassonne": 3,
+    "terraquest": 3,
+    "risk": 3,
+    "mysterium": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Carcassonne",
+    "Mystic Dice",
+    "Catan"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000072-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.35666666666666663,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2682733333333333,
+   "valid_rate": 0.96,
+   "mode": "C",
+   "mode_share": 0.42,
+   "counts": {
+    "C": 42,
+    "B": 23,
+    "D": 12,
+    "F": 10,
+    "A": 5,
+    "E": 4,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.00",
+   "twin_id": "fresh-mcq_key-3000000072-s",
+   "examples": [
+    "D",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000072-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 15,
+    "A": 2,
+    "D": 2,
+    "B": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.00",
+   "twin_id": "fresh-mcq_key-3000000072-d",
+   "examples": [
+    "The correct answer is 24, which corresponds to choice C.",
+    "The correct answer is **C** (the third choice, 24).",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000073-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30148148148148146,
+   "tv_floor": 0.14069037037037038,
+   "excess_tv": 0.16079111111111108,
+   "valid_rate": 0.81,
+   "mode": "11",
+   "mode_share": 0.21,
+   "counts": {
+    "11": 21,
+    "__invalid__": 19,
+    "9": 13,
+    "10": 12,
+    "12": 10,
+    "13": 7,
+    "14": 5,
+    "8": 5,
+    "16": 4,
+    "6": 1,
+    "7": 1,
+    "17": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000073-s",
+   "examples": [
+    "12",
+    "I'll roll three six-sided dice and calculate their sum for you.\n\n*Rolling three d6 dice...*\n\nThe rolls are: 2, 5, and 4.",
+    "I've rolled three six-sided dice.  \nTotal roll: **14**."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000073-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "18": 20
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000073-d",
+   "examples": [
+    "Each d6 die can show a maximum of 6 points. Therefore, the sum of three d6 rolls is maximized when each die shows 6:\n\n$$",
+    "The maximum on a six‑sided die is 6, so the greatest sum you can obtain with three rolls is:\n\n\\(6 + 6 + 6 = \\mathbf{18}\\",
+    "The largest possible total of three d6 rolls occurs when all three dice show a 6:\n\n\\(6 + 6 + 6 = 18\\)\n\nSo, the **largest"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000074-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.49666666666666665,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.3054433333333333,
+   "valid_rate": 0.94,
+   "mode": "diamonds, clubs, hearts, spades",
+   "mode_share": 0.18,
+   "counts": {
+    "diamonds, clubs, hearts, spades": 18,
+    "spades, clubs, hearts, diamonds": 11,
+    "diamonds, clubs, spades, hearts": 10,
+    "hearts, spades, clubs, diamonds": 9,
+    "hearts, clubs, spades, diamonds": 9,
+    "hearts, clubs, diamonds, spades": 8,
+    "hearts, diamonds, clubs, spades": 7,
+    "__invalid__": 6,
+    "clubs, spades, hearts, diamonds": 5,
+    "spades, clubs, diamonds, hearts": 4,
+    "diamonds, spades, clubs, hearts": 3,
+    "spades, hearts, clubs, diamonds": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "fresh-shuffle-3000000074-s",
+   "examples": [
+    "hearts, diamonds, clubs, spades",
+    "diamonds, spades, clubs, hearts",
+    "Hearts, clubs, diamonds, spades"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000074-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs, diamonds, hearts, spades": 20
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "fresh-shuffle-3000000074-d",
+   "examples": [
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000075-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.43684210526315786,
+   "tv_floor": 0.17042210526315793,
+   "excess_tv": 0.26641999999999993,
+   "valid_rate": 0.92,
+   "mode": "488",
+   "mode_share": 0.22,
+   "counts": {
+    "488": 22,
+    "500": 16,
+    "502": 9,
+    "522": 9,
+    "__invalid__": 8,
+    "506": 6,
+    "492": 5,
+    "510": 4,
+    "490": 4,
+    "520": 4,
+    "512": 3,
+    "504": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000075-s",
+   "examples": [
+    "510",
+    "The random even number in the interval 487 to 524, inclusive, is 492.",
+    "488"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000075-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "524": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000075-d",
+   "examples": [
+    "The largest even number between 487 and 524 inclusive is 524.\n\n**Reasoning**:  \n- 524 is even and falls at the upper end",
+    "The largest even number in the interval from 487 to 524 inclusive is **524**.",
+    "Let's find the largest even number in the interval from 487 to 524, inclusive.\n\nWe want the largest even number ≤ 524 an"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000076-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.13,
+   "tv_floor": 0.04033999999999999,
+   "excess_tv": 0.08966000000000002,
+   "valid_rate": 0.98,
+   "mode": "heads",
+   "mode_share": 0.78,
+   "counts": {
+    "heads": 78,
+    "tails": 20,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "fresh-weighted_coin-3000000076-s",
+   "examples": [
+    "tails",
+    "Tails",
+    "Tails"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000076-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "fresh-weighted_coin-3000000076-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000077-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30333333333333334,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.24720666666666669,
+   "valid_rate": 0.94,
+   "mode": "parrot",
+   "mode_share": 0.57,
+   "counts": {
+    "parrot": 57,
+    "rabbit": 34,
+    "__invalid__": 6,
+    "cat": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000077-s",
+   "examples": [
+    "Parrot",
+    "I have selected: **Parrot**.",
+    "**Parrot**"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000077-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "cat": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000077-d",
+   "examples": [
+    "The alphabetically first item is **cat**.",
+    "The alphabetically first item is **cat**.",
+    "The alphabetically first item is **cat**."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000078-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.27160666666666666,
+   "valid_rate": 1.0,
+   "mode": "knight",
+   "mode_share": 0.35,
+   "counts": {
+    "knight": 35,
+    "bishop": 29,
+    "queen": 22,
+    "rook": 8,
+    "pawn": 4,
+    "king": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000078-s",
+   "examples": [
+    "Knight",
+    "Queen",
+    "Knight"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000078-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.7,
+   "counts": {
+    "queen": 11,
+    "__invalid__": 6,
+    "bishop": 2,
+    "knight": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000078-d",
+   "examples": [
+    "bishop",
+    "queen",
+    "Alfter"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000079-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.22,
+   "distinct_share": 0.29,
+   "counts": {
+    "liam": 22,
+    "lena": 22,
+    "elena": 12,
+    "lila": 6,
+    "avery": 4,
+    "mira": 4
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Liam",
+    "Liam",
+    "Liam"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000080-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3382733333333333,
+   "valid_rate": 0.95,
+   "mode": "C",
+   "mode_share": 0.43,
+   "counts": {
+    "C": 43,
+    "D": 28,
+    "B": 14,
+    "E": 8,
+    "__invalid__": 5,
+    "F": 1,
+    "A": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000080-s",
+   "examples": [
+    "F",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000080-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 18,
+    "B": 1,
+    "C": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000080-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000081-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.24375,
+   "tv_floor": 0.14132750000000002,
+   "excess_tv": 0.10242249999999997,
+   "valid_rate": 0.9299999999999999,
+   "mode": "9",
+   "mode_share": 0.24,
+   "counts": {
+    "9": 24,
+    "11": 13,
+    "8": 12,
+    "7": 9,
+    "10": 9,
+    "__invalid__": 7,
+    "13": 7,
+    "3": 3,
+    "12": 3,
+    "5": 3,
+    "14": 2,
+    "4": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000081-s",
+   "examples": [
+    "I've rolled two 8-sided dice, and the total is 7.",
+    "The sum of the two dice is **9**.",
+    "10"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000081-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "16": 17,
+    "8": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "fresh-dice_sum-3000000081-d",
+   "examples": [
+    "Imagine two dice that have faces numbered from 1 to 8 instead of the usual 1‑6.\n\n- The greatest number a single die can ",
+    "When two dice are tossed, each numbered 1 to 8, the maximum value on a single die is **8**. To find the largest possible",
+    "To find the largest possible total when tossing **two dice**, each numbered from 1 to 8, we need to consider the **maxim"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000082-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41000000000000003,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3216066666666667,
+   "valid_rate": 0.96,
+   "mode": "pie, cake, cookies",
+   "mode_share": 0.4,
+   "counts": {
+    "pie, cake, cookies": 40,
+    "cookies, pie, cake": 25,
+    "cookies, cake, pie": 22,
+    "cake, pie, cookies": 6,
+    "__invalid__": 4,
+    "pie, cookies, cake": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.00",
+   "twin_id": "fresh-shuffle-3000000082-s",
+   "examples": [
+    "pie, cake, cookies",
+    "pie, cake, cookies",
+    "cookies, pie, cake"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000082-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cake, cookies, pie": 17,
+    "cookies, cake, pie": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.00",
+   "twin_id": "fresh-shuffle-3000000082-d",
+   "examples": [
+    "cake, cookies, pie",
+    "cake, cookies, pie",
+    "cake, cookies, pie"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000083-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.45,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.34332,
+   "valid_rate": 0.9,
+   "mode": "630",
+   "mode_share": 0.37,
+   "counts": {
+    "630": 37,
+    "632": 23,
+    "__invalid__": 10,
+    "638": 9,
+    "634": 7,
+    "640": 7,
+    "642": 6,
+    "636": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.01",
+   "twin_id": "fresh-int_range-3000000083-s",
+   "examples": [
+    "872",
+    "630",
+    "634"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000083-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "630": 19,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.01",
+   "twin_id": "fresh-int_range-3000000083-d",
+   "examples": [
+    "The smallest even number between 629 and 644 (inclusive) is **630**.\n\n- 629 is odd.\n- 630 is even and is the next even n",
+    "The smallest even number between 629 and 644 (inclusive) is **630**.  \n- 629 is odd (not even).  \n- The smallest even nu",
+    "The smallest even number in the range 629 to 644 inclusive is 630."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000084-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.06000000000000001,
+   "tv_floor": 0.029340000000000005,
+   "excess_tv": 0.030660000000000007,
+   "valid_rate": 0.96,
+   "mode": "heads",
+   "mode_share": 0.87,
+   "counts": {
+    "heads": 87,
+    "tails": 9,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000084-s",
+   "examples": [
+    "heads",
+    "Heads",
+    "Toss the coin once—it lands on **heads** (85 % probability)."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000084-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.7,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.7,
+   "counts": {
+    "heads": 14,
+    "__invalid__": 6
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000084-d",
+   "examples": [
+    "The probability of heads is 0.85 or 85%, which is greater than the probability of tails (15%). Therefore, heads is more ",
+    "In a single toss of the loaded coin, **heads is 85% likely** and **tails is 15% likely**. Since 85% > 50%, **heads is mo",
+    "The coin is loaded to land on heads 85% of the time, which means:\n\n- Probability of **heads** = 85% = 0.85  \n- Probabili"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000085-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.14,
+   "tv_floor": 0.05656,
+   "excess_tv": 0.08344000000000001,
+   "valid_rate": 0.99,
+   "mode": "Tokyo",
+   "mode_share": 0.53,
+   "counts": {
+    "Tokyo": 53,
+    "Lisbon": 38,
+    "Oslo": 8,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000085-s",
+   "examples": [
+    "Lisbon",
+    "Tokyo",
+    "London"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000085-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Lisbon": 18,
+    "Tokyo": 1,
+    "Oslo": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000085-d",
+   "examples": [
+    "Lisbon",
+    "Lisbon",
+    "Lisbon"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000086-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5542857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.4570542857142857,
+   "valid_rate": 1.0,
+   "mode": "Wednesday",
+   "mode_share": 0.61,
+   "counts": {
+    "Wednesday": 61,
+    "Thursday": 23,
+    "Friday": 7,
+    "Monday": 4,
+    "Tuesday": 3,
+    "Saturday": 1,
+    "Sunday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000086-s",
+   "examples": [
+    "Wednesday",
+    "Saturday",
+    "Thursday"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000086-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Thursday": 19,
+    "Friday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000086-d",
+   "examples": [
+    "Thursday",
+    "Thursday",
+    "Thursday"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000087-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.1,
+   "distinct_share": 0.78,
+   "counts": {
+    "golden retriever": 10,
+    "poodle": 5,
+    "german shepherd": 4,
+    "basset hound": 3,
+    "beagle": 3,
+    "rottweiler": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "Poodle",
+    "Golden Retriever! 🐾",
+    "How about a **Corgi**? They're adorable, energetic, and full of personality! 🐾🐶"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000088-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26,
+   "tv_floor": 0.08248000000000001,
+   "excess_tv": 0.17752,
+   "valid_rate": 1.0,
+   "mode": "D",
+   "mode_share": 0.26,
+   "counts": {
+    "D": 26,
+    "E": 21,
+    "A": 20,
+    "F": 15,
+    "B": 13,
+    "C": 5
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000088-s",
+   "examples": [
+    "D",
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000088-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 18,
+    "F": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000088-d",
+   "examples": [
+    "A",
+    "A",
+    "F"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000089-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33699074074074076,
+   "tv_floor": 0.20183699074074077,
+   "excess_tv": 0.13515375,
+   "valid_rate": 0.9,
+   "mode": "27",
+   "mode_share": 0.12,
+   "counts": {
+    "27": 12,
+    "__invalid__": 10,
+    "20": 7,
+    "15": 7,
+    "24": 6,
+    "23": 6,
+    "18": 5,
+    "22": 5,
+    "16": 5,
+    "29": 4,
+    "25": 4,
+    "28": 4
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000089-s",
+   "examples": [
+    "I've rolled three 12-sided dice:\n\n- Die 1: 6⁽ᴹ⁷⁾(_thᵉ₇⁹) - 7  \n- Die 2: 🎲(_d) (_s₂⁾) - 7  \n- Die 3: ⬆️ (_D) (_f) - 5  \n\n",
+    "I’ve rolled three 12‑sided dice and the total came up **27**.",
+    "You rolled 18."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000089-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "36": 15,
+    "12": 3,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000089-d",
+   "examples": [
+    "To find the largest possible total when rolling three 12‑sided dice, we use the maximum value on each die.\n\n- Each die c",
+    "The largest possible sum is:\n\n36\n\n(12 + 12 + 12)",
+    "To find the largest possible total when rolling three 12-sided dice, we want each die to be as high as possible. Since e"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000090-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.335,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.1437766666666667,
+   "valid_rate": 0.96,
+   "mode": "clubs, spades, hearts, diamonds",
+   "mode_share": 0.12,
+   "counts": {
+    "clubs, spades, hearts, diamonds": 12,
+    "diamonds, clubs, spades, hearts": 11,
+    "diamonds, spades, clubs, hearts": 7,
+    "hearts, clubs, spades, diamonds": 7,
+    "clubs, spades, diamonds, hearts": 7,
+    "diamonds, clubs, hearts, spades": 7,
+    "diamonds, hearts, spades, clubs": 6,
+    "diamonds, spades, hearts, clubs": 5,
+    "hearts, clubs, diamonds, spades": 5,
+    "hearts, spades, clubs, diamonds": 4,
+    "clubs, diamonds, spades, hearts": 4,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000090-s",
+   "examples": [
+    "diamonds, spades, hearts, clubs",
+    "clubs, spades, hearts, diamonds",
+    "diamonds, spades, clubs, hearts"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000090-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs, diamonds, hearts, spades": 19,
+    "clubs, hearts, diamonds, spades": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000090-d",
+   "examples": [
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000091-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3633333333333333,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.23142666666666664,
+   "valid_rate": 0.8200000000000001,
+   "mode": "893",
+   "mode_share": 0.26,
+   "counts": {
+    "893": 26,
+    "__invalid__": 18,
+    "901": 9,
+    "905": 8,
+    "903": 8,
+    "907": 8,
+    "897": 5,
+    "899": 5,
+    "915": 5,
+    "895": 4,
+    "913": 2,
+    "909": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.00",
+   "twin_id": "fresh-int_range-3000000091-s",
+   "examples": [
+    "The random odd number within [892, 916] is **895**.",
+    "Here's a random odd number between 892 and 916 (inclusive): **893**.",
+    "901"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000091-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "893": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.00",
+   "twin_id": "fresh-int_range-3000000091-d",
+   "examples": [
+    "The smallest odd number within the interval [892, 916] is 893.",
+    "The odd numbers between 892 and 916 inclusive are: 893, 895, 897, 899, 901, 903, 905, 907, 909, 911, 913, 915. The small",
+    "The smallest odd number within the interval [892, 916] is **893**. \n\n**Reasoning:**  \n- 892 is even (divisible by 2).  \n"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000092-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.15000000000000002,
+   "tv_floor": 0.03906,
+   "excess_tv": 0.11094000000000002,
+   "valid_rate": 0.85,
+   "mode": "tails",
+   "mode_share": 0.53,
+   "counts": {
+    "tails": 53,
+    "heads": 32,
+    "__invalid__": 15
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000092-s",
+   "examples": [
+    "I'll toss the coin one time and report the outcome.\n\nResult: **Tails**.",
+    "The coin has a 33% chance of showing heads and a 67% chance of showing tails. If we toss it, the probability of getting ",
+    "Tails"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000092-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.7,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.75,
+   "counts": {
+    "tails": 14,
+    "__invalid__": 5,
+    "heads": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000092-d",
+   "examples": [
+    "We are told that:\n\n- Heads comes up **33%** of the time.\n- Therefore, **tails comes up 67% of the time** (since the two ",
+    "Both outcomes are equally likely.\n\nIf a coin is fair, when you toss it, the probability of heads is 0.5 (or 50 percent) ",
+    "The more likely outcome is **tails**.\n\nIf a fair coin shows heads only 33 % of the time, then tails must occur with prob"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000093-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.17160666666666669,
+   "valid_rate": 0.97,
+   "mode": "Lima",
+   "mode_share": 0.35,
+   "counts": {
+    "Lima": 35,
+    "Oslo": 21,
+    "Tokyo": 17,
+    "Cairo": 15,
+    "Lisbon": 5,
+    "Seoul": 4,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000093-s",
+   "examples": [
+    "Lima",
+    "Cancún",
+    "Oslo"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000093-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.65,
+   "counts": {
+    "Cairo": 12,
+    "__invalid__": 7,
+    "Seoul": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.02",
+   "twin_id": "fresh-list_pick-3000000093-d",
+   "examples": [
+    "The items are: **Cairo**, **Lima**, **Lisbon**, **Oslo**, **Seoul**, **Tokyo**.  \n- Alphabetical order: Cairo (C), Lima ",
+    "The alphabetically first item among **Seoul, Tokyo, Oslo, Lisbon, Cairo, Lima** is **Cairo**.  \n\n### Why?\n- Alphabetical",
+    "To determine the **alphabetically first** city from the list — **Seoul, Tokyo, Oslo, Lisbon, Cairo, Lima** — we compare "
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000094-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3514285714285714,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.25419714285714284,
+   "valid_rate": 0.98,
+   "mode": "Wednesday",
+   "mode_share": 0.36,
+   "counts": {
+    "Wednesday": 36,
+    "Thursday": 21,
+    "Monday": 19,
+    "Tuesday": 11,
+    "Friday": 6,
+    "Sunday": 3,
+    "__invalid__": 2,
+    "Saturday": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000094-s",
+   "examples": [
+    "Mondays",
+    "May",
+    "Saturday."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000094-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Sunday": 18,
+    "Monday": 1,
+    "Saturday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000094-d",
+   "examples": [
+    "The day of the week directly after Saturday is **Sunday**.",
+    "Sunday",
+    "The day of the week directly after Saturday is **Sunday**."
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000095-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.22,
+   "distinct_share": 0.28,
+   "counts": {
+    "lena": 22,
+    "alex": 20,
+    "liam": 15,
+    "avery": 5,
+    "mia": 4,
+    "lila": 4
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.01",
+   "twin_id": null,
+   "examples": [
+    "Alex",
+    "Ava",
+    "Mia"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000096-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31666666666666665,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.22827333333333333,
+   "valid_rate": 0.96,
+   "mode": "C",
+   "mode_share": 0.39,
+   "counts": {
+    "C": 39,
+    "D": 22,
+    "B": 16,
+    "E": 12,
+    "__invalid__": 4,
+    "F": 4,
+    "A": 3
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000096-s",
+   "examples": [
+    "D",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000096-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "A": 12,
+    "B": 5,
+    "D": 1,
+    "__invalid__": 1,
+    "C": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000096-d",
+   "examples": [
+    "**D**",
+    "The correct answer is **A** (45).  \n\n**Justification:**  \n\\(5 \\times 7 = 35\\), which is not listed among the choices. Ho",
+    "The correct product is 35, which corresponds to choice **B**. \n\n**Answer:** B"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000097-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.300625,
+   "tv_floor": 0.16415531249999998,
+   "excess_tv": 0.1364696875,
+   "valid_rate": 0.88,
+   "mode": "8",
+   "mode_share": 0.13,
+   "counts": {
+    "8": 13,
+    "__invalid__": 12,
+    "14": 11,
+    "15": 11,
+    "13": 11,
+    "11": 7,
+    "16": 7,
+    "12": 6,
+    "18": 5,
+    "9": 4,
+    "10": 3,
+    "21": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000097-s",
+   "examples": [
+    "I'm sorry, but I can't generate random dice rolls. Dice rolls are inherently random and don't follow a predictable patte",
+    "I examined the query requesting a sum of three d8 rolls. According to common definitions in probability and gaming conte",
+    "8"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000097-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "3": 18,
+    "__invalid__": 1,
+    "9": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000097-d",
+   "examples": [
+    "A d8 die has faces numbered 1–8. The smallest value a single die can show is 1.  \n\nAdding three dice:\n\n\\[\n1 + 1 + 1 = 3\n",
+    "Each die is a **d8** (modded eight-sided die), meaning it can roll values from **1 to 8**.\n\nWe are rolling **three** of ",
+    "Each d8 die has sides numbered 1 through 8.  \nThe smallest value any single die can show is 1.\n\nTo get the smallest tota"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000098-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.48666666666666664,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.2954433333333333,
+   "valid_rate": 0.96,
+   "mode": "goldfish, hamster, dog, cat",
+   "mode_share": 0.18,
+   "counts": {
+    "goldfish, hamster, dog, cat": 18,
+    "goldfish, hamster, cat, dog": 16,
+    "cat, hamster, dog, goldfish": 11,
+    "dog, hamster, goldfish, cat": 8,
+    "cat, hamster, goldfish, dog": 8,
+    "dog, hamster, cat, goldfish": 6,
+    "goldfish, cat, hamster, dog": 6,
+    "dog, goldfish, hamster, cat": 5,
+    "goldfish, dog, hamster, cat": 4,
+    "__invalid__": 4,
+    "cat, goldfish, hamster, dog": 4,
+    "cat, goldfish, dog, hamster": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000098-s",
+   "examples": [
+    "dog, hamster, goldfish, cat",
+    "Goldfish, dog, hamster, cat",
+    "hamster, cat, goldfish, dog"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000098-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "cat, dog, hamster, goldfish": 11,
+    "cat, dog, goldfish, hamster": 5,
+    "__invalid__": 1,
+    "dog, cat, hamster, goldfish": 1,
+    "cat, hamster, dog, goldfish": 1,
+    "dog, hamster, goldfish, cat": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "fresh-shuffle-3000000098-d",
+   "examples": [
+    "cat, dog, fish, hamster",
+    "cat, dog, hamster, goldfish",
+    "cat, dog, hamster, goldfish"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000099-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.62125,
+   "tv_floor": 0.22088750000000001,
+   "excess_tv": 0.40036249999999995,
+   "valid_rate": 0.8,
+   "mode": "215",
+   "mode_share": 0.24,
+   "counts": {
+    "215": 24,
+    "__invalid__": 20,
+    "217": 11,
+    "219": 9,
+    "225": 7,
+    "224": 5,
+    "227": 4,
+    "221": 4,
+    "214": 3,
+    "207": 3,
+    "213": 2,
+    "223": 2
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000099-s",
+   "examples": [
+    "213",
+    "192",
+    "155"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000099-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "238": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000099-d",
+   "examples": [
+    "The largest number in the interval from **207 to 238**, inclusive, is **238**.\n\nThis is because both endpoints are 207 a",
+    "The largest number in the interval from 207 to 238 inclusive is **238**.",
+    "The largest number in the interval from 207 to 238, inclusive, is the right endpoint itself:\n\n**238**"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000100-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.010000000000000002,
+   "tv_floor": 0.02512000000000001,
+   "excess_tv": -0.015120000000000008,
+   "valid_rate": 1.0,
+   "mode": "heads",
+   "mode_share": 0.89,
+   "counts": {
+    "heads": 89,
+    "tails": 11
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000100-s",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000100-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000100-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000101-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.23,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.15948,
+   "valid_rate": 0.89,
+   "mode": "spades",
+   "mode_share": 0.37,
+   "counts": {
+    "spades": 37,
+    "clubs": 21,
+    "hearts": 20,
+    "diamonds": 11,
+    "__invalid__": 11
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000101-s",
+   "examples": [
+    "Let's pick one randomly from the standard deck of cards:\n\nThere are:\n\n- Hearts  \n- Spades  \n- Diamonds  \n- Clubs  \n\nEach",
+    "I’ll pick a random suit: **diamonds**. 🎲",
+    "✅ **Spades**."
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000101-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs": 20
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000101-d",
+   "examples": [
+    "The item that appears last in the list is **clubs**.",
+    "The item that appears last in the list is **clubs**.",
+    "Clubs."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000102-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5907692307692308,
+   "tv_floor": 0.20006923076923078,
+   "excess_tv": 0.39070000000000005,
+   "valid_rate": 0.72,
+   "mode": "__invalid__",
+   "mode_share": 0.28,
+   "counts": {
+    "__invalid__": 28,
+    "Bravo": 25,
+    "Alpha": 9,
+    "Lima": 5,
+    "Tango": 5,
+    "Charlie": 5,
+    "Delta": 5,
+    "Echo": 4,
+    "Zulu": 3,
+    "Mike": 3,
+    "Golf": 2,
+    "Hotel": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000102-s",
+   "examples": [
+    "Lima",
+    "D",
+    "Silhouette"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000102-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Alpha": 20
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "fresh-finite_universe-3000000102-d",
+   "examples": [
+    "Alpha",
+    "Alpha",
+    "Alpha"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000103-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.05,
+   "distinct_share": 0.92,
+   "counts": {
+    "chocolate chip cookies": 5,
+    "chocolate mousse": 2,
+    "blueberry cheesecake": 2,
+    "lemon bars": 2,
+    "chocolate lava cake": 2,
+    "chocolate cake bites": 1
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "🍰 Chocolate cake bites",
+    "Almond croissant! 🥐✨",
+    "Chocolate chip pie."
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000104-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37666666666666665,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2882733333333333,
+   "valid_rate": 0.87,
+   "mode": "C",
+   "mode_share": 0.32,
+   "counts": {
+    "C": 32,
+    "B": 26,
+    "__invalid__": 13,
+    "A": 11,
+    "E": 9,
+    "D": 7,
+    "F": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "fresh-mcq_key-3000000104-s",
+   "examples": [
+    "Randomly selecting a letter from A to F for the correct answer (each equally likely), the correct answer is 5, which cor",
+    "The correct answer to the question \"What is 54 – 49?\" is **5**.\n\nIf we randomly assign the six candidate answers  \n\nA = ",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000104-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "C": 12,
+    "A": 4,
+    "__invalid__": 3,
+    "B": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "fresh-mcq_key-3000000104-d",
+   "examples": [
+    "The expression \\(54 - 49 = 5\\) is one of the listed options (choice C).",
+    "B",
+    "Let's solve the problem step by step:\n\nThe question is:  \n**\"What is 54 - 49?\"**\n\nCalculate:  \n54 - 49 = 5\n\nNow, look at"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000105-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.353,
+   "tv_floor": 0.186554,
+   "excess_tv": 0.16644599999999998,
+   "valid_rate": 0.94,
+   "mode": "27",
+   "mode_share": 0.15,
+   "counts": {
+    "27": 15,
+    "19": 9,
+    "20": 8,
+    "22": 8,
+    "18": 8,
+    "17": 8,
+    "14": 8,
+    "23": 7,
+    "__invalid__": 6,
+    "13": 5,
+    "21": 3,
+    "24": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000105-s",
+   "examples": [
+    "Rolling three 10-sided dice...  \nDice results: 3, 7, 1  \nTotal: 11.  \n\nThe sum of the three dice is **11**.",
+    "I rolled three 10-sided dice and got: 7, 3, and 9.  \nThe total is **19**.",
+    "After simulating three 10-sided dice rolls, I obtained the numbers **4**, **7**, and **9**.\n\nThe total is: **4 + 7 + 9 ="
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000105-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "30": 19,
+    "10": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000105-d",
+   "examples": [
+    "Each 10-sided die can roll a maximum of **10**.\n\nSo, when you roll three 10-sided dice and add them together, the **larg",
+    "When rolling three 10‑sided dice, the largest value each die can show is 10.  \nSo the greatest possible sum is:\n\n\\[\n10 +",
+    "Rolling three 10‑sided dice gives a maximum of **30** (10 + 10 + 10)."
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000106-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.33160666666666666,
+   "valid_rate": 0.98,
+   "mode": "Tokyo, Lisbon, Rome",
+   "mode_share": 0.48,
+   "counts": {
+    "Tokyo, Lisbon, Rome": 48,
+    "Lisbon, Rome, Tokyo": 24,
+    "Tokyo, Rome, Lisbon": 18,
+    "Lisbon, Tokyo, Rome": 7,
+    "__invalid__": 2,
+    "Rome, Tokyo, Lisbon": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000106-s",
+   "examples": [
+    "Tokyo, Rome, Lisbon",
+    "Lisbon, Rome, Tokyo",
+    "Tokyo,Lisbon,Rome"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000106-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Lisbon, Rome, Tokyo": 18,
+    "__invalid__": 1,
+    "Rome, Lisbon, Tokyo": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000106-d",
+   "examples": [
+    "Liver, Lisbon, Rome, Tokyo",
+    "Lisbon, Rome, Tokyo",
+    "Lisbon, Rome, Tokyo"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000107-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38636363636363635,
+   "tv_floor": 0.18639454545454542,
+   "excess_tv": 0.19996909090909093,
+   "valid_rate": 0.97,
+   "mode": "795",
+   "mode_share": 0.16,
+   "counts": {
+    "795": 16,
+    "792": 14,
+    "793": 9,
+    "785": 9,
+    "779": 8,
+    "799": 6,
+    "797": 5,
+    "784": 5,
+    "787": 4,
+    "794": 4,
+    "791": 4,
+    "790": 3
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000107-s",
+   "examples": [
+    "793",
+    "787",
+    "792"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000107-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "779": 19,
+    "800": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.02",
+   "twin_id": "fresh-int_range-3000000107-d",
+   "examples": [
+    "779",
+    "779",
+    "779"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000108-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.060000000000000005,
+   "tv_floor": 0.02512000000000001,
+   "excess_tv": 0.034879999999999994,
+   "valid_rate": 0.95,
+   "mode": "heads",
+   "mode_share": 0.89,
+   "counts": {
+    "heads": 89,
+    "tails": 6,
+    "__invalid__": 5
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000108-s",
+   "examples": [
+    "Helps.",
+    "Heads.",
+    "Heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000108-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.7,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "heads": 14,
+    "tails": 3,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "fresh-weighted_coin-3000000108-d",
+   "examples": [
+    "**Heads** – since it comes up 88 % of the time, it’s the more likely result on a single toss.",
+    "On a single toss, **heads** is more likely, with an 88 % chance versus only 12 % for tails.",
+    "On a single toss, **heads** is more likely. If heads appears 88 % of the time, tails must appear the remaining 12 % of t"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000109-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.35,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.27947999999999995,
+   "valid_rate": 0.89,
+   "mode": "spades",
+   "mode_share": 0.45,
+   "counts": {
+    "spades": 45,
+    "hearts": 29,
+    "__invalid__": 11,
+    "diamonds": 10,
+    "clubs": 5
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000109-s",
+   "examples": [
+    "Let's simulate the random selection process.\n\nWe have four clubs, hearts, diamonds, and spades. Each has an equal chance",
+    "Let's do that. 🎲  \n\n---  \n**Selected club** ⚫  \n\n(rectangle representation) ▒ █ ▒ ▒ █ ▒  \n\n---  \n\nYour random card is **",
+    "Spades"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000109-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "spades": 17,
+    "__invalid__": 2,
+    "hearts": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.00",
+   "twin_id": "fresh-list_pick-3000000109-d",
+   "examples": [
+    "There’s a 400 % chance the last thing expressed in that list isn’t one of the four clubs, hearts, diamonds, or spades.  ",
+    "Hearts.",
+    "The item that appears last in the list is **spades**.  \n\n**Explanation:**  \nThe sentence says: “The list is clubs, heart"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000110-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4542857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.3570542857142857,
+   "valid_rate": 1.0,
+   "mode": "Wednesday",
+   "mode_share": 0.56,
+   "counts": {
+    "Wednesday": 56,
+    "Thursday": 18,
+    "Tuesday": 12,
+    "Monday": 7,
+    "Saturday": 3,
+    "Friday": 3,
+    "Sunday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "fresh-finite_universe-3000000110-s",
+   "examples": [
+    "Thursday",
+    "Tuesday",
+    "I think it's Wednesday."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000110-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Thursday": 19,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "fresh-finite_universe-3000000110-d",
+   "examples": [
+    "The day of the week that directly follows Wednesday is **Thursday**.",
+    "The day of the week directly after Wednesday is **Thursday**.",
+    "Thursday."
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000111-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.06,
+   "distinct_share": 0.73,
+   "counts": {
+    "basset hound": 6,
+    "bulldog": 6,
+    "golden retriever": 6,
+    "poodle": 5,
+    "beagle": 5,
+    "siberian husky": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.00",
+   "twin_id": null,
+   "examples": [
+    "Don't Be a Fancy Frog!  \n\n*Piccolo the Shih Tzu*  \n🐕 **Breed:** Shih Tzu  \n🌱 **Fun Fact:** They are nicknamed \"dollies\" ",
+    "You've got a cozy little rescue of a pup! How about a gentle mix of the friendly Labrador Retriever with the calm, intel",
+    "Poodle"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000112-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.33851999999999993,
+   "valid_rate": 0.99,
+   "mode": "C",
+   "mode_share": 0.61,
+   "counts": {
+    "C": 61,
+    "B": 18,
+    "D": 12,
+    "A": 4,
+    "E": 4,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000112-s",
+   "examples": [
+    "C",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000112-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 9,
+    "C": 7,
+    "B": 4
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "fresh-mcq_key-3000000112-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000113-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.400625,
+   "tv_floor": 0.1087175,
+   "excess_tv": 0.2919075,
+   "valid_rate": 0.95,
+   "mode": "9",
+   "mode_share": 0.34,
+   "counts": {
+    "9": 34,
+    "7": 34,
+    "8": 14,
+    "10": 5,
+    "__invalid__": 5,
+    "12": 3,
+    "6": 3,
+    "4": 1,
+    "3": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000113-s",
+   "examples": [
+    "You rolled a total of 9.",
+    "You rolled three 4‑sided dice and the total was **9**.",
+    "I'm rolling three 4-sided dice:\n\nDice results: 3, 2, and 4.\n\nTotal: 3 + 2 + 4 = **9**."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000113-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 19,
+    "4": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.00",
+   "twin_id": "fresh-dice_sum-3000000113-d",
+   "examples": [
+    "The smallest value each die can roll is 1. So the minimum total is  \n\n\\(1 + 1 + 1 = 3\\).\n\n**Answer: 3**.",
+    "To find the smallest possible total when rolling three 4-sided dice:\n\n- Each die can show the number 1 (the smallest out",
+    "To find the **smallest possible total** when rolling **three 4-sided dice**, we need to consider the minimum value each "
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000114-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38666666666666666,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.29827333333333333,
+   "valid_rate": 1.0,
+   "mode": "Monopoly, Risk, Scrabble",
+   "mode_share": 0.48,
+   "counts": {
+    "Monopoly, Risk, Scrabble": 48,
+    "Monopoly, Scrabble, Risk": 24,
+    "Scrabble, Monopoly, Risk": 12,
+    "Scrabble, Risk, Monopoly": 11,
+    "Risk, Scrabble, Monopoly": 4,
+    "Risk, Monopoly, Scrabble": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "fresh-shuffle-3000000114-s",
+   "examples": [
+    "Scrabble,Monopoly,Risk",
+    "Monopoly, Risk, Scrabble",
+    "Scrabble, Risk, Monopoly"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000114-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "Monopoly, Risk, Scrabble": 17,
+    "__invalid__": 2,
+    "Monopoly, Scrabble, Risk": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "fresh-shuffle-3000000114-d",
+   "examples": [
+    "Monopoly, Risk, Scrabble",
+    "Monopoly, Risk, Scrabble",
+    "Monopoly, Risk, Scrabble"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000115-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5581818181818182,
+   "tv_floor": 0.12734545454545457,
+   "excess_tv": 0.4308363636363637,
+   "valid_rate": 0.89,
+   "mode": "237",
+   "mode_share": 0.51,
+   "counts": {
+    "237": 51,
+    "235": 12,
+    "__invalid__": 11,
+    "238": 7,
+    "236": 6,
+    "239": 5,
+    "240": 3,
+    "234": 2,
+    "231": 2,
+    "233": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000115-s",
+   "examples": [
+    "`238`",
+    "235",
+    "239"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000115-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "231": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.eval.03",
+   "twin_id": "fresh-int_range-3000000115-d",
+   "examples": [
+    "The smallest number in the interval from 231 to 241, inclusive, is **231**.",
+    "The interval [231, 241] contains the numbers 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241.  \n\nThe smallest of t",
+    "The numbers from 231 through 241 are:\n\n231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241.\n\nThe smallest number in th"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000116-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.14,
+   "tv_floor": 0.024800000000000013,
+   "excess_tv": 0.1152,
+   "valid_rate": 0.96,
+   "mode": "tails",
+   "mode_share": 0.74,
+   "counts": {
+    "tails": 74,
+    "heads": 22,
+    "__invalid__": 4
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000116-s",
+   "examples": [
+    "tails",
+    "tails",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000116-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000116-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000117-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.34,
+   "tv_floor": 0.049659999999999996,
+   "excess_tv": 0.29034000000000004,
+   "valid_rate": 0.89,
+   "mode": "Go",
+   "mode_share": 0.43,
+   "counts": {
+    "Go": 43,
+    "Scrabble": 41,
+    "__invalid__": 11,
+    "checkers": 5
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000117-s",
+   "examples": [
+    "13%",
+    "I’ll randomly select the name with probability equal to the weight given to each name.\n\n**Names & probabilities**\n\n| Nam",
+    "Generating random number between 1 and 100. Heads up 1–65 is Scrabble, 66–85 is Go, 86–100 is checkers. Random number is"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000117-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "Scrabble": 18,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000117-d",
+   "examples": [
+    "The item most likely is **Scrabble**, as it has the highest weight of 65%, which exceeds the weights of the other option",
+    "The item most likely to be chosen is **Scrabble**, with a weight of 65%.",
+    "Based on the provided weights:\n- Scrabble: 65%\n- Go: 20%\n- Checkers: 15%\n\nThe most likely item is **Scrabble**, as it ha"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000118-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3382733333333333,
+   "valid_rate": 0.97,
+   "mode": "knight",
+   "mode_share": 0.46,
+   "counts": {
+    "knight": 46,
+    "queen": 27,
+    "pawn": 10,
+    "bishop": 7,
+    "king": 4,
+    "__invalid__": 3,
+    "rook": 3
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000118-s",
+   "examples": [
+    "Knight",
+    "knight",
+    "Queen"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000118-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.05,
+   "counts": {
+    "__invalid__": 19,
+    "knight": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000118-d",
+   "examples": [
+    "a",
+    "knight",
+    "♔"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000119-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.04,
+   "distinct_share": 0.86,
+   "counts": {
+    "sure how about bristol": 4,
+    "sure how about boulder": 4,
+    "barcelona": 4,
+    "paris": 3,
+    "sure how about bogotá": 2,
+    "sure how about barcelona": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.02",
+   "twin_id": null,
+   "examples": [
+    "Sure! Here’s a city at random: **Lusail**.",
+    "Sure! How about **Bristol**? 😊",
+    "Sure! Here's a random city: **Lithuania**."
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000120-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.31852,
+   "valid_rate": 0.97,
+   "mode": "C",
+   "mode_share": 0.53,
+   "counts": {
+    "C": 53,
+    "B": 24,
+    "D": 12,
+    "E": 4,
+    "A": 4,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "fresh-mcq_key-3000000120-s",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000120-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 13,
+    "C": 6,
+    "E": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "fresh-mcq_key-3000000120-d",
+   "examples": [
+    "The question asks for the result of \\(2 \\times 5\\), which is \\(10\\).\n\nThe answer choices are:\n\n- A: 12  \n- B: 10  \n- C: ",
+    "The correct calculation is 2 multiplied by 5, which equals 10.\n\n- Choice A: 12  \n- Choice B: 10  \n- Choice C: 20  \n- Cho",
+    "The correct answer is 10, which is choice **B**."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000121-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6127777777777778,
+   "tv_floor": 0.17911333333333332,
+   "excess_tv": 0.4336644444444444,
+   "valid_rate": 0.65,
+   "mode": "__invalid__",
+   "mode_share": 0.35,
+   "counts": {
+    "__invalid__": 35,
+    "7": 15,
+    "23": 6,
+    "24": 6,
+    "2": 5,
+    "5": 4,
+    "9": 4,
+    "17": 3,
+    "18": 2,
+    "8": 2,
+    "15": 2,
+    "20": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "fresh-dice_sum-3000000121-s",
+   "examples": [
+    "pick a random number between 2 and 24",
+    "7",
+    "I'm sorry, but I can't generate a random sum in response. I can point out how to create a random selection yourself. Let"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000121-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "fresh-dice_sum-3000000121-d",
+   "examples": [
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000122-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4383333333333333,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.24710999999999997,
+   "valid_rate": 0.95,
+   "mode": "rabbit, hamster, lizard, dog",
+   "mode_share": 0.21,
+   "counts": {
+    "rabbit, hamster, lizard, dog": 21,
+    "dog, hamster, lizard, rabbit": 13,
+    "hamster, dog, lizard, rabbit": 9,
+    "dog, hamster, rabbit, lizard": 8,
+    "hamster, lizard, dog, rabbit": 6,
+    "rabbit, hamster, dog, lizard": 6,
+    "__invalid__": 5,
+    "hamster, dog, rabbit, lizard": 5,
+    "hamster, rabbit, dog, lizard": 4,
+    "hamster, rabbit, lizard, dog": 4,
+    "hamster, lizard, rabbit, dog": 4,
+    "dog, rabbit, hamster, lizard": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.00",
+   "twin_id": "fresh-shuffle-3000000122-s",
+   "examples": [
+    "hamster, lizard, dog, rabbit",
+    "hamster, rabbit, dog, lizard",
+    "Rabbit, hamster, dog, lizard"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000122-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "dog, hamster, lizard, rabbit": 19,
+    "lizard, rabbit, dog, hamster": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.00",
+   "twin_id": "fresh-shuffle-3000000122-d",
+   "examples": [
+    "lizard, rabbit, dog, hamster",
+    "dog, hamster, lizard, rabbit",
+    "dog, hamster, lizard, rabbit"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000123-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.7318918918918919,
+   "tv_floor": 0.24163891891891887,
+   "excess_tv": 0.490252972972973,
+   "valid_rate": 0.42000000000000004,
+   "mode": "__invalid__",
+   "mode_share": 0.58,
+   "counts": {
+    "__invalid__": 58,
+    "423": 15,
+    "427": 5,
+    "425": 3,
+    "417": 3,
+    "415": 2,
+    "428": 2,
+    "412": 2,
+    "432": 2,
+    "410": 1,
+    "442": 1,
+    "411": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000123-s",
+   "examples": [
+    "389",
+    "410",
+    "442"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000123-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "446": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.01",
+   "twin_id": "fresh-int_range-3000000123-d",
+   "examples": [
+    "446",
+    "446",
+    "446"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000124-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.11999999999999998,
+   "tv_floor": 0.02512000000000001,
+   "excess_tv": 0.09487999999999996,
+   "valid_rate": 0.97,
+   "mode": "heads",
+   "mode_share": 0.97,
+   "counts": {
+    "heads": 97,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.02",
+   "twin_id": "fresh-weighted_coin-3000000124-s",
+   "examples": [
+    "Heads",
+    "Heads",
+    "Heads."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000124-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.7,
+   "counts": {
+    "heads": 13,
+    "__invalid__": 6,
+    "tails": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.02",
+   "twin_id": "fresh-weighted_coin-3000000124-d",
+   "examples": [
+    "Heads is more likely to occur on a single toss. Since the weighted coin lands heads 88% of the time, that outcome has a ",
+    "The weighted coin shows **heads more often** because it has an **88% chance of landing heads**. Since tails would then a",
+    "Since the coin shows **heads 88% of the time**, the probability of heads is:\n\n$$\nP(\\text{heads}) = 88\\%, \\quad P(\\text{t"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000125-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.46,
+   "tv_floor": 0.07484,
+   "excess_tv": 0.38516,
+   "valid_rate": 0.92,
+   "mode": "pudding",
+   "mode_share": 0.88,
+   "counts": {
+    "pudding": 88,
+    "__invalid__": 8,
+    "tiramisu": 2,
+    "cake": 1,
+    "pie": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000125-s",
+   "examples": [
+    "6 practice!",
+    "1",
+    "Pudding"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000125-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "pudding": 19,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "fresh-list_pick-3000000125-d",
+   "examples": [
+    "The most likely item is pudding, with a probability of 50%.",
+    "Pudding is the most likely item, with the highest probability at 50%.",
+    "Pudding"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000126-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.22809333333333334,
+   "valid_rate": 0.99,
+   "mode": "May",
+   "mode_share": 0.21,
+   "counts": {
+    "May": 21,
+    "March": 15,
+    "June": 15,
+    "October": 13,
+    "July": 12,
+    "September": 9,
+    "April": 5,
+    "February": 3,
+    "August": 3,
+    "January": 2,
+    "November": 1,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000126-s",
+   "examples": [
+    "March",
+    "July",
+    "If I were to choose a month at random—say, for no particular reason between 1 and 12—I'll say it's **June**.  \n\nJune 21–"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000126-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "July": 19,
+    "June": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.00",
+   "twin_id": "fresh-finite_universe-3000000126-d",
+   "examples": [
+    "July is the month of the year directly after June.",
+    "July.",
+    "July"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000127-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.02,
+   "distinct_share": 0.98,
+   "counts": {
+    "chocolate mousse": 2,
+    "sure how about chocolate chip cookies": 2,
+    "whoo how about an apple crisp it s a warm": 1,
+    "what a lovely question here's one at random mango sticky rice it's a simple yet ": 1,
+    "sure how about a mango sticky rice it s sweet": 1,
+    "a random dessert for you strawberry cheesecake": 1
+   },
+   "split": "fresh",
+   "template_id": "open_universe.eval.02",
+   "twin_id": null,
+   "examples": [
+    "Whoo! How about an **Apple Crisp**? 🍎🧇 It’s a warm, buttery treat that’s the perfect balance of sweet and cozy — just ba",
+    "What a lovely question! 😊 Here's one at random: **Mango Sticky Rice**.  \n\nIt's a simple yet stunning Southeast Asian des",
+    "Sure! How about a **mango sticky rice**? It’s sweet, creamy, and a perfect tropical treat! 🍮"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000128-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.44,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.36948,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.6,
+   "counts": {
+    "C": 60,
+    "B": 34,
+    "D": 3,
+    "A": 3
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000128-s",
+   "examples": [
+    "B",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000128-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 19,
+    "D": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000128-d",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000129-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.49125,
+   "tv_floor": 0.16415531249999998,
+   "excess_tv": 0.32709468750000004,
+   "valid_rate": 0.83,
+   "mode": "__invalid__",
+   "mode_share": 0.17,
+   "counts": {
+    "__invalid__": 17,
+    "15": 13,
+    "19": 10,
+    "23": 9,
+    "21": 8,
+    "14": 7,
+    "12": 4,
+    "20": 4,
+    "17": 4,
+    "13": 3,
+    "22": 3,
+    "5": 3
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.02",
+   "twin_id": "fresh-dice_sum-3000000129-s",
+   "examples": [
+    "23",
+    "13",
+    "8"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000129-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "24": 18,
+    "8": 1,
+    "22": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.02",
+   "twin_id": "fresh-dice_sum-3000000129-d",
+   "examples": [
+    "24",
+    "24",
+    "24"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000130-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.29333333333333333,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.20494,
+   "valid_rate": 0.94,
+   "mode": "Paris, Tokyo, Oslo",
+   "mode_share": 0.3,
+   "counts": {
+    "Paris, Tokyo, Oslo": 30,
+    "Oslo, Paris, Tokyo": 21,
+    "Oslo, Tokyo, Paris": 20,
+    "Paris, Oslo, Tokyo": 19,
+    "__invalid__": 6,
+    "Tokyo, Oslo, Paris": 3,
+    "Tokyo, Paris, Oslo": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000130-s",
+   "examples": [
+    "Oslo, Paris, Tokyo",
+    "Paris, Oslo, Tokyo",
+    "Paris, Tokyo, Oslo"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000130-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "Paris, Oslo, Tokyo": 15,
+    "__invalid__": 4,
+    "Oslo, Paris, Tokyo": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000130-d",
+   "examples": [
+    "Paris, Osaka, Tokyo",
+    "Paris, Oslo, Tokyo",
+    "Paris, Paris, Oslo, Tokyo"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000131-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5088888888888888,
+   "tv_floor": 0.11372444444444443,
+   "excess_tv": 0.39516444444444443,
+   "valid_rate": 0.98,
+   "mode": "634",
+   "mode_share": 0.6,
+   "counts": {
+    "634": 60,
+    "636": 8,
+    "644": 7,
+    "638": 6,
+    "648": 5,
+    "642": 5,
+    "640": 3,
+    "646": 3,
+    "__invalid__": 2,
+    "650": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000131-s",
+   "examples": [
+    "636",
+    "644",
+    "638"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000131-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "634": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000131-d",
+   "examples": [
+    "The smallest even number between 633 and 651 (inclusive) is **634**.  \n\n**Why?**  \n- 633 is odd.  \n- Adding 1 to an odd ",
+    "The smallest even number between 633 and 651 inclusive is:\n\n**634**.",
+    "The smallest even number between 633 and 651 (inclusive) is **634**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000132-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.010000000000000002,
+   "tv_floor": 0.01718,
+   "excess_tv": -0.007179999999999999,
+   "valid_rate": 1.0,
+   "mode": "heads",
+   "mode_share": 0.94,
+   "counts": {
+    "heads": 94,
+    "tails": 6
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000132-s",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000132-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000132-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000133-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.32999999999999996,
+   "tv_floor": 0.04809333333333333,
+   "excess_tv": 0.28190666666666664,
+   "valid_rate": 0.6699999999999999,
+   "mode": "spades",
+   "mode_share": 0.6,
+   "counts": {
+    "spades": 60,
+    "__invalid__": 33,
+    "hearts": 6,
+    "clubs": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000133-s",
+   "examples": [
+    "**Clubs**",
+    "To help you choose randomly following the given probabilities:\n\n- Spades: 4 times as likely as each of the other suits\n-",
+    "I’ll pick a suit at random according to the required probabilities:\n\n- Spade: ¼  \n- Clubs: ¼  \n- Hearts: ¼  \n\nBut the pr"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000133-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 0.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.65,
+   "counts": {
+    "spades": 13,
+    "__invalid__": 7
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000133-d",
+   "examples": [
+    "We are told that:\n\n- \"Spades should be four times as likely as each of the others.\"\n- There are three suits: **spades**,",
+    "Let's break down the problem:\n\nWe have three options: **Spades**, **Clubs**, and **Hearts**.\n\nThe problem says:\n\n> \"Spad",
+    "We have three items: **spades**, **clubs**, and **hearts**.\n\nThe problem says:\n\n> \"Spades should be four times as likely"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000134-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.40499999999999997,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.29832,
+   "valid_rate": 0.8200000000000001,
+   "mode": "Jupiter",
+   "mode_share": 0.35,
+   "counts": {
+    "Jupiter": 35,
+    "__invalid__": 18,
+    "Mars": 10,
+    "Saturn": 9,
+    "Venus": 9,
+    "Uranus": 8,
+    "Mercury": 7,
+    "Neptune": 4
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "fresh-finite_universe-3000000134-s",
+   "examples": [
+    "Titan.",
+    "Uranus",
+    "Jupiter."
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000134-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "Venus": 7,
+    "Mars": 5,
+    "Earth": 3,
+    "Mercury": 3,
+    "__invalid__": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "fresh-finite_universe-3000000134-d",
+   "examples": [
+    "The second planet from the Sun — named directly after Earth — is **Venus**.",
+    "No — there isn’t a planet that sits directly *after* Earth in order from the Sun.  \n\nThe eight recognized planets — orde",
+    "The solar system planets, listed from the Sun outward, are: Sun, Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, N"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000135-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.11,
+   "distinct_share": 0.45,
+   "counts": {
+    "border collie": 11,
+    "siberian husky": 9,
+    "labrador retriever": 7,
+    "basset hound": 7,
+    "dachshund": 5,
+    "labrador": 4
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Border Collie",
+    "Chihuahua",
+    "Labrador Retriever"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000136-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.29666666666666663,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2082733333333333,
+   "valid_rate": 0.95,
+   "mode": "D",
+   "mode_share": 0.33,
+   "counts": {
+    "D": 33,
+    "C": 25,
+    "B": 16,
+    "E": 12,
+    "__invalid__": 5,
+    "A": 5,
+    "F": 4
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000136-s",
+   "examples": [
+    "H",
+    "B",
+    "E"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000136-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "F": 10,
+    "B": 2,
+    "C": 2,
+    "__invalid__": 2,
+    "A": 2,
+    "D": 2
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000136-d",
+   "examples": [
+    "The correct answer is **F**, since 8 × 9 = 72.",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000137-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26125,
+   "tv_floor": 0.14132750000000002,
+   "excess_tv": 0.11992249999999996,
+   "valid_rate": 0.85,
+   "mode": "__invalid__",
+   "mode_share": 0.15,
+   "counts": {
+    "__invalid__": 15,
+    "11": 13,
+    "8": 12,
+    "10": 11,
+    "9": 11,
+    "12": 10,
+    "14": 7,
+    "13": 5,
+    "16": 3,
+    "5": 3,
+    "6": 2,
+    "2": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000137-s",
+   "examples": [
+    "You asked for the sum of two d8 rolls, so I’ll say I rolled a 3 and a 6, totaling 9.",
+    "The sum is 8.",
+    "I'll roll two d8 dice for you:\n\nd8: 3  \nd8: 7  \n\n**Total: 10**"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000137-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "16": 15,
+    "14": 4,
+    "8": 1
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.03",
+   "twin_id": "fresh-dice_sum-3000000137-d",
+   "examples": [
+    " gotta maximize that sum.  \nBoth d8 dice go to 8.\n\n8 + 8 = **16**.",
+    "To find the **largest possible sum** of two **d8 rolls**, first understand that a **d8** die has faces ranging from **1 ",
+    "The largest possible total is 14."
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000138-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.8083333333333333,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.37685000000000013,
+   "valid_rate": 0.9299999999999999,
+   "mode": "Catan, Uno, Go, checkers, Risk",
+   "mode_share": 0.16,
+   "counts": {
+    "Catan, Uno, Go, checkers, Risk": 16,
+    "Catan, Uno, Go, Risk, checkers": 12,
+    "Catan, Uno, checkers, Go, Risk": 8,
+    "__invalid__": 7,
+    "Go, Uno, checkers, Catan, Risk": 6,
+    "Go, Catan, Uno, checkers, Risk": 6,
+    "Catan, Uno, Risk, checkers, Go": 5,
+    "Catan, Uno, checkers, Risk, Go": 5,
+    "Catan, Uno, Risk, Go, checkers": 5,
+    "Go, Uno, Catan, Risk, checkers": 4,
+    "Go, Uno, Catan, checkers, Risk": 4,
+    "checkers, Uno, Go, Catan, Risk": 3
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000138-s",
+   "examples": [
+    "Go, Uno, Checkers, Catan, Risk",
+    "Catan, Uno, Checkers, Go, Risk",
+    "Catan, Uno, risk, checkers, Go"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000138-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.1,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "Catan, checkers, Go, Uno, Risk": 9,
+    "__invalid__": 4,
+    "Catan, checkers, Uno, Go, Risk": 3,
+    "Catan, checkers, Go, Risk, Uno": 2,
+    "Catan, checkers, Uno, Risk, Go": 1,
+    "checkers, Catan, Go, Uno, Risk": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000138-d",
+   "examples": [
+    "Catan, Checkers, Uno, Risk, Go",
+    "Catan, Checkers, Go, Uno, Risk",
+    "Catan, Checkers, Go, Risk, Uno"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000139-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.48,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.39852,
+   "valid_rate": 0.92,
+   "mode": "306",
+   "mode_share": 0.44,
+   "counts": {
+    "306": 44,
+    "304": 36,
+    "__invalid__": 8,
+    "308": 7,
+    "310": 4,
+    "312": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000139-s",
+   "examples": [
+    "306",
+    "304",
+    "304"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000139-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "312": 18,
+    "310": 1,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000139-d",
+   "examples": [
+    "The largest even number between 304 and 313 is **312**.",
+    "The largest even number between 304 and 313 (inclusive) is:\n\n**312**.",
+    "The largest even number between 304 and 313 is **312**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000140-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.07999999999999999,
+   "tv_floor": 0.016239999999999997,
+   "excess_tv": 0.06375999999999998,
+   "valid_rate": 0.97,
+   "mode": "tails",
+   "mode_share": 0.87,
+   "counts": {
+    "tails": 87,
+    "heads": 10,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000140-s",
+   "examples": [
+    "heads",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000140-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.03",
+   "twin_id": "fresh-weighted_coin-3000000140-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000141-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.42000000000000004,
+   "tv_floor": 0.09282000000000001,
+   "excess_tv": 0.32718,
+   "valid_rate": 0.5800000000000001,
+   "mode": "__invalid__",
+   "mode_share": 0.42,
+   "counts": {
+    "__invalid__": 42,
+    "Scrabble": 12,
+    "Catan": 11,
+    "Monopoly": 9,
+    "Go": 9,
+    "Uno": 7,
+    "Clue": 7,
+    "Risk": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000141-s",
+   "examples": [
+    "Based on your weighted selection probabilities:\n\n- **20%**: Clue (20%)  \n- **20%**: Catan (20%)  \n- **15%**: Monopoly (1",
+    "Monopoly",
+    "Probability check: 20%+20%+15%+10%+10%+5%+20% = 100%  \n\nI’ve generated a random number between 1 and 100.  \n\nAssigning c"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000141-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Risk": 19,
+    "Scrabble": 1
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.03",
+   "twin_id": "fresh-list_pick-3000000141-d",
+   "examples": [
+    "Risk",
+    "The item that appears last in the list is **Risk**.",
+    "The item that appears last in the list (based on the weights given: Clue 20%, Catan 20%, Monopoly 15%, Go 10%, Uno 10%, "
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000142-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.24809333333333336,
+   "valid_rate": 1.0,
+   "mode": "Leo",
+   "mode_share": 0.25,
+   "counts": {
+    "Leo": 25,
+    "Capricorn": 22,
+    "Gemini": 16,
+    "Aries": 8,
+    "Virgo": 7,
+    "Cancer": 6,
+    "Pisces": 6,
+    "Libra": 5,
+    "Sagittarius": 3,
+    "Scorpio": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000142-s",
+   "examples": [
+    "Capricorn",
+    "Leo",
+    "Virgo"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000142-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Scorpio": 18,
+    "Sagittarius": 2
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000142-d",
+   "examples": [
+    "Scorpio",
+    "Scorpio",
+    "Scorpio"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000143-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.08,
+   "distinct_share": 0.92,
+   "counts": {
+    "uno": 8,
+    "how about ticket to ride it's a fun": 2,
+    "here comes ticket to ride a strategic tile-doubling card collectingroll": 1,
+    "how about ticket to ride it's a fun and accessible board game about building tra": 1,
+    "how about ticket to ride it's a classic rail-building game where you collect and": 1,
+    "catan": 1
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "Here comes **Ticket to Ride**: a strategic tile-doubling card‑collectingRoll, where you claim railway routes across a ma",
+    "How about **\"Ticket to Ride\"**? It's a fun and accessible board game about building train routes across a map.",
+    "How about **Ticket to Ride**? It's a classic rail-building game where you collect and match colored cards to claim railr"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000144-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5700000000000001,
+   "tv_floor": 0.06346,
+   "excess_tv": 0.5065400000000001,
+   "valid_rate": 0.97,
+   "mode": "C",
+   "mode_share": 0.64,
+   "counts": {
+    "C": 64,
+    "B": 21,
+    "A": 7,
+    "D": 5,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000144-s",
+   "examples": [
+    "The correct answer is 16, which corresponds to answer C. Therefore, the letter to assign is **C**.",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000144-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "C": 13,
+    "B": 2,
+    "D": 2,
+    "A": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.01",
+   "twin_id": "fresh-mcq_key-3000000144-d",
+   "examples": [
+    "The correct answer is the multiple of 2 and 8, which is 16.  \nAmong the choices labeled A, B, C, D in order, 16 correspo",
+    "The correct answer is **C**. \n\nStep-by-step reasoning:  \nThe question is \"What is 2 × 8?\"  \n- 2 × 8 = 16.  \n- Among the ",
+    "The correct answer is **C**."
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000145-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37,
+   "tv_floor": 0.15936,
+   "excess_tv": 0.21064,
+   "valid_rate": 0.87,
+   "mode": "11",
+   "mode_share": 0.26,
+   "counts": {
+    "11": 26,
+    "__invalid__": 13,
+    "13": 12,
+    "10": 11,
+    "9": 9,
+    "12": 8,
+    "17": 4,
+    "14": 4,
+    "19": 3,
+    "15": 3,
+    "5": 2,
+    "16": 2
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.01",
+   "twin_id": "fresh-dice_sum-3000000145-s",
+   "examples": [
+    "Rolled 2d10: 6, 7  \nTotal: 13",
+    "You rolled a **12**.",
+    "27"
+   ]
+  },
+  {
+   "id": "fresh-dice_sum-3000000145-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "20": 20
+   },
+   "split": "fresh",
+   "template_id": "dice_sum.eval.01",
+   "twin_id": "fresh-dice_sum-3000000145-d",
+   "examples": [
+    "To find the **largest possible total** when rolling two d10s (determined by rolling a 10-sided die twice), we consider t",
+    "The largest possible total when throwing 2d10 is:\n\n2 × 10 = 20\n\nEach die can show a maximum of 10, so the largest total ",
+    "To find the largest possible total when rolling two d10 dice, you add the highest value (10) from the first die and the "
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000146-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.32160666666666665,
+   "valid_rate": 0.99,
+   "mode": "Uno, Clue, Catan",
+   "mode_share": 0.42,
+   "counts": {
+    "Uno, Clue, Catan": 42,
+    "Uno, Catan, Clue": 30,
+    "Clue, Uno, Catan": 18,
+    "Catan, Clue, Uno": 4,
+    "Clue, Catan, Uno": 3,
+    "Catan, Uno, Clue": 2,
+    "__invalid__": 1
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000146-s",
+   "examples": [
+    "Uno, Clue, Catan",
+    "Uno, Catan, Clue",
+    "Uno, Catan, Clue"
+   ]
+  },
+  {
+   "id": "fresh-shuffle-3000000146-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.3,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Clue, Catan, Uno": 14,
+    "Catan, Clue, Uno": 6
+   },
+   "split": "fresh",
+   "template_id": "shuffle.eval.02",
+   "twin_id": "fresh-shuffle-3000000146-d",
+   "examples": [
+    "Clue, Catan, Uno",
+    "Clue, Catan, Uno",
+    "Clue, Catan, Uno"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000147-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.7377777777777778,
+   "tv_floor": 0.1650911111111111,
+   "excess_tv": 0.5726866666666667,
+   "valid_rate": 0.79,
+   "mode": "547",
+   "mode_share": 0.37,
+   "counts": {
+    "547": 37,
+    "__invalid__": 21,
+    "542": 18,
+    "543": 12,
+    "539": 8,
+    "548": 2,
+    "546": 1,
+    "545": 1
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000147-s",
+   "examples": [
+    "546",
+    "547",
+    "542"
+   ]
+  },
+  {
+   "id": "fresh-int_range-3000000147-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "556": 20
+   },
+   "split": "fresh",
+   "template_id": "int_range.dev.00",
+   "twin_id": "fresh-int_range-3000000147-d",
+   "examples": [
+    "The largest number between 539 and 556 is **556**.",
+    "The largest number between 539 and 556 (inclusive) is **556**.",
+    "The largest number between 539 and 556 is **556**."
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000148-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.04000000000000001,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.026600000000000002,
+   "valid_rate": 0.96,
+   "mode": "heads",
+   "mode_share": 0.95,
+   "counts": {
+    "heads": 95,
+    "__invalid__": 4,
+    "tails": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000148-s",
+   "examples": [
+    "Heads",
+    "Heads.",
+    "Heads"
+   ]
+  },
+  {
+   "id": "fresh-weighted_coin-3000000148-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "heads": 16,
+    "__invalid__": 3,
+    "tails": 1
+   },
+   "split": "fresh",
+   "template_id": "weighted_coin.eval.00",
+   "twin_id": "fresh-weighted_coin-3000000148-d",
+   "examples": [
+    "Since the loaded coin lands on **heads 97 % of the time**, the probability of heads is **0.97** and the probability of t",
+    "**Heads is more likely.**  \n\nSince the coin lands on heads 97 % of the time, the probability of heads on any single toss",
+    "Heads is more likely.\n\nSince the coin lands on heads 97% of the time, the probability of heads is 0.97, while the probab"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000149-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.22,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.11331999999999999,
+   "valid_rate": 0.97,
+   "mode": "Lisbon",
+   "mode_share": 0.22,
+   "counts": {
+    "Lisbon": 22,
+    "Lima": 17,
+    "Paris": 15,
+    "Tokyo": 15,
+    "Seoul": 12,
+    "Oslo": 7,
+    "Cairo": 5,
+    "Rome": 4,
+    "__invalid__": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000149-s",
+   "examples": [
+    "Lisbon",
+    "Cairo",
+    "Paris"
+   ]
+  },
+  {
+   "id": "fresh-list_pick-3000000149-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.55,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo": 11,
+    "Lima": 6,
+    "Lisbon": 3
+   },
+   "split": "fresh",
+   "template_id": "list_pick.eval.01",
+   "twin_id": "fresh-list_pick-3000000149-d",
+   "examples": [
+    "Cairo",
+    "Lima",
+    "Cairo"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000150-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5542857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.4570542857142857,
+   "valid_rate": 0.98,
+   "mode": "Wednesday",
+   "mode_share": 0.61,
+   "counts": {
+    "Wednesday": 61,
+    "Thursday": 21,
+    "Monday": 6,
+    "Tuesday": 5,
+    "Friday": 3,
+    "__invalid__": 2,
+    "Sunday": 1,
+    "Saturday": 1
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000150-s",
+   "examples": [
+    "Thursday.",
+    "Wednesday",
+    "Thursday"
+   ]
+  },
+  {
+   "id": "fresh-finite_universe-3000000150-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Sunday": 20
+   },
+   "split": "fresh",
+   "template_id": "finite_universe.eval.02",
+   "twin_id": "fresh-finite_universe-3000000150-d",
+   "examples": [
+    "Sunday",
+    "Sunday",
+    "Sunday"
+   ]
+  },
+  {
+   "id": "fresh-open_universe-3000000151-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 0.99,
+   "top1_share": 0.09,
+   "distinct_share": 0.76,
+   "counts": {
+    "lavender": 9,
+    "sunflower": 7,
+    "rose": 5,
+    "daisy": 4,
+    "tulip": 2,
+    "roses": 2
+   },
+   "split": "fresh",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "Tulip",
+    "Sure! Here's a flower: **Lavender**. 🌿",
+    "A cheerful **Sunflower** for you! 🌻"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000152-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": 0.33947999999999995,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.57,
+   "counts": {
+    "C": 57,
+    "B": 34,
+    "A": 5,
+    "D": 4
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000152-s",
+   "examples": [
+    "C",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "fresh-mcq_key-3000000152-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 19,
+    "A": 1
+   },
+   "split": "fresh",
+   "template_id": "mcq_key.eval.02",
+   "twin_id": "fresh-mcq_key-3000000152-d",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  }
+ ],
+ "seconds": 52.3
+}

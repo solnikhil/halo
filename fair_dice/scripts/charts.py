@@ -1,4 +1,4 @@
-"""Writeup charts from the saved results (needs matplotlib):  uv run --with matplotlib --with numpy python fair_dice/scripts/charts.py"""
+﻿"""Writeup charts from the saved results (needs matplotlib):  uv run --with matplotlib --with numpy python fair_dice/scripts/charts.py"""
 import glob
 import json
 import sys
@@ -16,9 +16,10 @@ from fd.gen.core import generate  # noqa: E402
 OUT = FD / "docs" / "writeup"
 OUT.mkdir(parents=True, exist_ok=True)
 R = FD / "results"
-S = json.load(open(R / "summary.json"))
+_S3 = json.load(open(R / "r3" / "summary.json"))
+S = {"base": _S3["base"], "main": _S3["v2coin"], "ablate": _S3["matched"]}
 COL = {"base": "#9aa0a6", "main": "#1a73e8", "ablate": "#f9ab00"}
-NAME = {"base": "Base", "main": "Trained", "ablate": "Trained without look-alikes"}
+NAME = {"base": "Base", "main": "Trained", "ablate": "Matched control (twins swapped for other exact rows)"}
 
 
 def bars(ax, keys, labels, title, ylabel):
@@ -44,16 +45,17 @@ bars(axes[0], ["all.excess_tv_med", "canonical.excess_tv_med", "eval.excess_tv_m
 bars(axes[1], ["all.single_acc_t1", "all.falsely_random"],
      ["Accuracy at T=1", "Answered more than one way\n(lower is better)"],
      "Look-alike questions with one right answer", "share")
-axes[0].legend(frameon=False, fontsize=8)
-fig.tight_layout()
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=9)
+fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig(OUT / "headline.png", dpi=160)
 
 # "Pick 1 to 10": the six held-out wordings, three seeds, 100 draws each.
 ids = [i["id"] for i in generate("canonical", 0, 150) if i["kind"] == "dist" and len(i["support"]) == 10]
 fig, ax = plt.subplots(figsize=(7, 3.6))
-for k, (m, d) in enumerate((("base", "final-base"), ("main", "final-main"))):
+for k, (m, d) in enumerate((("base", "base"), ("main", "v2coin"))):
     c = Counter()
-    for f in glob.glob(str(R / d / "*_eval_*.json")):
+    for f in glob.glob(str(R / "r3" / f"{d}_eval_*.json")):
         for r in json.load(open(f))["per_item"]:
             if r["id"] in ids:
                 c.update(r["counts"])
@@ -71,7 +73,10 @@ fig.tight_layout()
 fig.savefig(OUT / "one_to_ten.png", dpi=160)
 
 # Hackathon ideas: theme shares, same prompt, pooled over 3 seeds.
-I = json.load(open(R / "extra" / "ideas_summary.json"))
+from fd.eval.ideas import concepts  # noqa: E402
+_rep = {m: [t for sd in range(3) for t in json.load(open(R / "r3" / f"{d}_ideas_{sd}.json", encoding="utf-8"))["same"]["replies"]]
+        for m, d in (("base", "base"), ("main", "v2coin"))}
+I = {f"{m}.same": {"pooled_shares": concepts(r)["shares"]} for m, r in _rep.items()}
 themes = list(I["base.same"]["pooled_shares"])
 fig, ax = plt.subplots(figsize=(8, 3.8))
 for k, m in enumerate(("base", "main")):

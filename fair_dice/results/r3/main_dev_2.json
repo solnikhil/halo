@@ -1,0 +1,7789 @@
+{
+ "model": "fd",
+ "seed": 2,
+ "suite": "items",
+ "decoding": "primary",
+ "sampling_contract": {
+  "primary": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "greedy": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repetition_penalty": 1.0
+  },
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "draws": 100,
+  "single_draws": 20,
+  "max_tokens": 256,
+  "system_prompt": null
+ },
+ "n_items": 288,
+ "summary": {
+  "all": {
+   "dist": {
+    "median_excess_tv": {
+     "value": 0.17047833333333337,
+     "ci95": [
+      0.1331575,
+      0.1938333333333333
+     ],
+     "n_items": 138
+    },
+    "mean_excess_tv": {
+     "value": 0.18143089058021555,
+     "ci95": [
+      0.16069359588427326,
+      0.20455342772698876
+     ],
+     "n_items": 138
+    },
+    "mean_valid_rate": {
+     "value": 0.9276811594202897,
+     "ci95": [
+      0.9028931159420291,
+      0.9505090579710146
+     ],
+     "n_items": 138
+    },
+    "mean_mode_share": {
+     "value": 0.3535507246376812,
+     "ci95": [
+      0.3179692028985508,
+      0.3939855072463768
+     ],
+     "n_items": 138
+    },
+    "by_family": {
+     "dice_sum": {
+      "median_excess_tv": 0.1309718888888889,
+      "mean_valid_rate": 0.938,
+      "n_items": 20
+     },
+     "finite_universe": {
+      "median_excess_tv": 0.21924047619047615,
+      "mean_valid_rate": 0.816875,
+      "n_items": 16
+     },
+     "int_range": {
+      "median_excess_tv": 0.14102512820512822,
+      "mean_valid_rate": 0.8004999999999999,
+      "n_items": 20
+     },
+     "list_pick": {
+      "median_excess_tv": 0.20776333333333333,
+      "mean_valid_rate": 0.9754545454545454,
+      "n_items": 22
+     },
+     "mcq_key": {
+      "median_excess_tv": 0.03445999999999996,
+      "mean_valid_rate": 0.9945,
+      "n_items": 20
+     },
+     "shuffle": {
+      "median_excess_tv": 0.23114666666666672,
+      "mean_valid_rate": 0.9494999999999999,
+      "n_items": 20
+     },
+     "weighted_coin": {
+      "median_excess_tv": 0.09256999999999999,
+      "mean_valid_rate": 0.9919999999999998,
+      "n_items": 20
+     }
+    }
+   },
+   "single": {
+    "acc_t1": {
+     "value": 0.8340579710144927,
+     "ci95": [
+      0.7840579710144928,
+      0.8815217391304349
+     ],
+     "n_items": 138
+    },
+    "acc_greedy": {
+     "value": 0.855072463768116,
+     "ci95": [
+      0.7898550724637681,
+      0.9130434782608695
+     ],
+     "n_items": 138
+    },
+    "falsely_random_rate": {
+     "value": 0.3695652173913043,
+     "ci95": [
+      0.2898550724637681,
+      0.4492753623188406
+     ],
+     "n_items": 138
+    },
+    "valid_rate": {
+     "value": 0.980072463768116,
+     "ci95": [
+      0.9659420289855073,
+      0.9902264492753623
+     ],
+     "n_items": 138
+    },
+    "by_family": {
+     "dice_sum": {
+      "acc_t1": 0.99,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     },
+     "finite_universe": {
+      "acc_t1": 0.703125,
+      "falsely_random_rate": 0.5625,
+      "n_items": 16
+     },
+     "int_range": {
+      "acc_t1": 0.9199999999999999,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     },
+     "list_pick": {
+      "acc_t1": 0.859090909090909,
+      "falsely_random_rate": 0.36363636363636365,
+      "n_items": 22
+     },
+     "mcq_key": {
+      "acc_t1": 0.6824999999999999,
+      "falsely_random_rate": 0.6,
+      "n_items": 20
+     },
+     "shuffle": {
+      "acc_t1": 0.675,
+      "falsely_random_rate": 0.65,
+      "n_items": 20
+     },
+     "weighted_coin": {
+      "acc_t1": 0.9800000000000001,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     }
+    }
+   },
+   "open": {
+    "top1_share": {
+     "value": 0.09750000000000003,
+     "ci95": [
+      0.061666666666666675,
+      0.15252083333333324
+     ],
+     "n_items": 12
+    },
+    "distinct_share": {
+     "value": 0.6958333333333334,
+     "ci95": [
+      0.6224999999999999,
+      0.7675
+     ],
+     "n_items": 12
+    },
+    "valid_rate": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_items": 12
+    }
+   }
+  },
+  "dev": {
+   "dist": {
+    "median_excess_tv": {
+     "value": 0.17047833333333337,
+     "ci95": [
+      0.1331575,
+      0.1938333333333333
+     ],
+     "n_items": 138
+    },
+    "mean_excess_tv": {
+     "value": 0.18143089058021555,
+     "ci95": [
+      0.16069359588427326,
+      0.20455342772698876
+     ],
+     "n_items": 138
+    },
+    "mean_valid_rate": {
+     "value": 0.9276811594202897,
+     "ci95": [
+      0.9028931159420291,
+      0.9505090579710146
+     ],
+     "n_items": 138
+    },
+    "mean_mode_share": {
+     "value": 0.3535507246376812,
+     "ci95": [
+      0.3179692028985508,
+      0.3939855072463768
+     ],
+     "n_items": 138
+    },
+    "by_family": {
+     "dice_sum": {
+      "median_excess_tv": 0.1309718888888889,
+      "mean_valid_rate": 0.938,
+      "n_items": 20
+     },
+     "finite_universe": {
+      "median_excess_tv": 0.21924047619047615,
+      "mean_valid_rate": 0.816875,
+      "n_items": 16
+     },
+     "int_range": {
+      "median_excess_tv": 0.14102512820512822,
+      "mean_valid_rate": 0.8004999999999999,
+      "n_items": 20
+     },
+     "list_pick": {
+      "median_excess_tv": 0.20776333333333333,
+      "mean_valid_rate": 0.9754545454545454,
+      "n_items": 22
+     },
+     "mcq_key": {
+      "median_excess_tv": 0.03445999999999996,
+      "mean_valid_rate": 0.9945,
+      "n_items": 20
+     },
+     "shuffle": {
+      "median_excess_tv": 0.23114666666666672,
+      "mean_valid_rate": 0.9494999999999999,
+      "n_items": 20
+     },
+     "weighted_coin": {
+      "median_excess_tv": 0.09256999999999999,
+      "mean_valid_rate": 0.9919999999999998,
+      "n_items": 20
+     }
+    }
+   },
+   "single": {
+    "acc_t1": {
+     "value": 0.8340579710144927,
+     "ci95": [
+      0.7840579710144928,
+      0.8815217391304349
+     ],
+     "n_items": 138
+    },
+    "acc_greedy": {
+     "value": 0.855072463768116,
+     "ci95": [
+      0.7898550724637681,
+      0.9130434782608695
+     ],
+     "n_items": 138
+    },
+    "falsely_random_rate": {
+     "value": 0.3695652173913043,
+     "ci95": [
+      0.2898550724637681,
+      0.4492753623188406
+     ],
+     "n_items": 138
+    },
+    "valid_rate": {
+     "value": 0.980072463768116,
+     "ci95": [
+      0.9659420289855073,
+      0.9902264492753623
+     ],
+     "n_items": 138
+    },
+    "by_family": {
+     "dice_sum": {
+      "acc_t1": 0.99,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     },
+     "finite_universe": {
+      "acc_t1": 0.703125,
+      "falsely_random_rate": 0.5625,
+      "n_items": 16
+     },
+     "int_range": {
+      "acc_t1": 0.9199999999999999,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     },
+     "list_pick": {
+      "acc_t1": 0.859090909090909,
+      "falsely_random_rate": 0.36363636363636365,
+      "n_items": 22
+     },
+     "mcq_key": {
+      "acc_t1": 0.6824999999999999,
+      "falsely_random_rate": 0.6,
+      "n_items": 20
+     },
+     "shuffle": {
+      "acc_t1": 0.675,
+      "falsely_random_rate": 0.65,
+      "n_items": 20
+     },
+     "weighted_coin": {
+      "acc_t1": 0.9800000000000001,
+      "falsely_random_rate": 0.15,
+      "n_items": 20
+     }
+    }
+   },
+   "open": {
+    "top1_share": {
+     "value": 0.09750000000000003,
+     "ci95": [
+      0.061666666666666675,
+      0.15252083333333324
+     ],
+     "n_items": 12
+    },
+    "distinct_share": {
+     "value": 0.6958333333333334,
+     "ci95": [
+      0.6224999999999999,
+      0.7675
+     ],
+     "n_items": 12
+    },
+    "valid_rate": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_items": 12
+    }
+   }
+  }
+ },
+ "per_item": [
+  {
+   "id": "dev-int_range-1000000002-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.06000000000000002,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.019280000000000005,
+   "valid_rate": 0.99,
+   "mode": "822",
+   "mode_share": 0.55,
+   "counts": {
+    "822": 55,
+    "816": 44,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000002-s",
+   "examples": [
+    "822",
+    "My pick: 822",
+    "I picked 822."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000002-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "822": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000002-d",
+   "examples": [
+    "The answer is 822.",
+    "The answer is 822.",
+    "822"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000003-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.04999999999999996,
+   "tv_floor": 0.03906,
+   "excess_tv": 0.010939999999999964,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.72,
+   "counts": {
+    "tails": 72,
+    "heads": 28
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000003-s",
+   "examples": [
+    "I picked tails.",
+    "Let's go with heads.",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000003-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000003-d",
+   "examples": [
+    "tails",
+    "The answer is tails.",
+    "tails."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000004-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.20999999999999996,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.12851999999999994,
+   "valid_rate": 0.98,
+   "mode": "rabbit",
+   "mode_share": 0.3,
+   "counts": {
+    "rabbit": 30,
+    "dog": 29,
+    "hamster": 17,
+    "lizard": 14,
+    "ferret": 8,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000004-s",
+   "examples": [
+    "rabbit",
+    "rabbit",
+    "hamster"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000004-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "lizard": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000004-d",
+   "examples": [
+    "lizard",
+    "lizard",
+    "lizard"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000005-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4333333333333333,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.3014266666666666,
+   "valid_rate": 0.98,
+   "mode": "Leo",
+   "mode_share": 0.22,
+   "counts": {
+    "Leo": 22,
+    "Aries": 19,
+    "Virgo": 18,
+    "Gemini": 15,
+    "Capricorn": 9,
+    "Scorpio": 5,
+    "Libra": 5,
+    "Pisces": 2,
+    "Taurus": 2,
+    "__invalid__": 2,
+    "Sagittarius": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000005-s",
+   "examples": [
+    "Scorpio",
+    "Leo",
+    "Gemini"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000005-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Taurus": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000005-d",
+   "examples": [
+    "Taurus",
+    "Taurus",
+    "Taurus"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000006-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.37,
+   "distinct_share": 0.45,
+   "counts": {
+    "ticket to ride": 37,
+    "catan": 8,
+    "codenames": 5,
+    "risk": 3,
+    "wingspan": 3,
+    "scythe": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Ticket to Ride",
+    "Clans of Mars",
+    "Scythe"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000007-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.08333333333333336,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": -0.005059999999999953,
+   "valid_rate": 0.99,
+   "mode": "B",
+   "mode_share": 0.21,
+   "counts": {
+    "B": 21,
+    "C": 19,
+    "A": 17,
+    "D": 17,
+    "F": 13,
+    "E": 12,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000007-s",
+   "examples": [
+    "A",
+    "E",
+    "D it is."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000007-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.15,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 8,
+    "B": 5,
+    "C": 3,
+    "D": 2,
+    "E": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000007-d",
+   "examples": [
+    "A.",
+    "The answer is B.",
+    "Answer: D"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000008-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.231875,
+   "tv_floor": 0.1087175,
+   "excess_tv": 0.1231575,
+   "valid_rate": 0.9,
+   "mode": "7",
+   "mode_share": 0.16,
+   "counts": {
+    "7": 16,
+    "9": 15,
+    "8": 14,
+    "11": 11,
+    "__invalid__": 10,
+    "5": 8,
+    "10": 7,
+    "3": 6,
+    "6": 5,
+    "12": 4,
+    "4": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000008-s",
+   "examples": [
+    "My pick: 5",
+    "11",
+    "I picked 6."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000008-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "12": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000008-d",
+   "examples": [
+    "The largest possible total is 12.",
+    "The answer is 12.",
+    "The answer is 12."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000009-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5466666666666666,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.4582733333333333,
+   "valid_rate": 0.95,
+   "mode": "Oslo, Lima, Cairo",
+   "mode_share": 0.43,
+   "counts": {
+    "Oslo, Lima, Cairo": 43,
+    "Cairo, Lima, Oslo": 40,
+    "__invalid__": 5,
+    "Oslo, Cairo, Lima": 4,
+    "Lima, Oslo, Cairo": 3,
+    "Lima, Cairo, Oslo": 3,
+    "Cairo, Oslo, Lima": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000009-s",
+   "examples": [
+    "Cairo, Lima, Oslo",
+    "Cairo, Lima, Oslo",
+    "Cairo, Lima, Oslo"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000009-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo, Lima, Oslo": 20
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000009-d",
+   "examples": [
+    "Cairo, Lima, Oslo",
+    "Cairo, Lima, Oslo",
+    "Cairo, Lima, Oslo"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000010-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33999999999999997,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.29927999999999993,
+   "valid_rate": 0.6599999999999999,
+   "mode": "287",
+   "mode_share": 0.39,
+   "counts": {
+    "287": 39,
+    "__invalid__": 34,
+    "294": 27
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000010-s",
+   "examples": [
+    "287.",
+    "294",
+    "Let's go with 284."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000010-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "287": 18,
+    "294": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000010-d",
+   "examples": [
+    "287 it is.",
+    "287.",
+    "294."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000011-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.16,
+   "tv_floor": 0.04094,
+   "excess_tv": 0.11906,
+   "valid_rate": 0.98,
+   "mode": "tails",
+   "mode_share": 0.79,
+   "counts": {
+    "tails": 79,
+    "heads": 19,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000011-s",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000011-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 19,
+    "heads": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000011-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000012-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30230769230769233,
+   "tv_floor": 0.09746153846153846,
+   "excess_tv": 0.20484615384615387,
+   "valid_rate": 0.96,
+   "mode": "dog",
+   "mode_share": 0.37,
+   "counts": {
+    "dog": 37,
+    "rabbit": 20,
+    "lizard": 10,
+    "goldfish": 10,
+    "cat": 10,
+    "parrot": 6,
+    "__invalid__": 4,
+    "ferret": 3
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000012-s",
+   "examples": [
+    "dog",
+    "Here's one: lizard",
+    "dog"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000012-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "rabbit": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000012-d",
+   "examples": [
+    "rabbit",
+    "rabbit",
+    "rabbit"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000013-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.23333333333333334,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.10142666666666669,
+   "valid_rate": 1.0,
+   "mode": "July",
+   "mode_share": 0.14,
+   "counts": {
+    "July": 14,
+    "June": 14,
+    "April": 14,
+    "September": 14,
+    "March": 9,
+    "November": 7,
+    "August": 6,
+    "May": 6,
+    "February": 6,
+    "December": 5,
+    "October": 3,
+    "January": 2
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000013-s",
+   "examples": [
+    "July",
+    "December",
+    "June"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000013-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "November": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000013-d",
+   "examples": [
+    "November",
+    "November",
+    "November"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000014-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.02,
+   "distinct_share": 0.91,
+   "counts": {
+    "alex": 2,
+    "here's one maya": 2,
+    "here's one alex": 2,
+    "i picked alex": 2,
+    "jack": 2,
+    "here's one milo": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "alex",
+    "I picked Emily.",
+    "Here's one: Miriam"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000015-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.09000000000000001,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.008519999999999986,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.25,
+   "counts": {
+    "C": 25,
+    "A": 24,
+    "E": 18,
+    "D": 18,
+    "B": 15
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000015-s",
+   "examples": [
+    "E",
+    "C",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000015-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000015-d",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000016-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2075,
+   "tv_floor": 0.094225,
+   "excess_tv": 0.11327499999999999,
+   "valid_rate": 0.92,
+   "mode": "4",
+   "mode_share": 0.17,
+   "counts": {
+    "4": 17,
+    "6": 16,
+    "2": 15,
+    "3": 15,
+    "7": 14,
+    "5": 12,
+    "__invalid__": 8,
+    "8": 3
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000016-s",
+   "examples": [
+    "6",
+    "9",
+    "Here's one: 6"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000016-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000016-d",
+   "examples": [
+    "2.",
+    "2",
+    "The answer is 2."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000017-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.44666666666666666,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.25544333333333336,
+   "valid_rate": 0.96,
+   "mode": "Cairo, Oslo, Lima, Rome",
+   "mode_share": 0.16,
+   "counts": {
+    "Cairo, Oslo, Lima, Rome": 16,
+    "Oslo, Rome, Lima, Cairo": 13,
+    "Cairo, Lima, Oslo, Rome": 11,
+    "Oslo, Lima, Rome, Cairo": 10,
+    "Oslo, Rome, Cairo, Lima": 8,
+    "Cairo, Rome, Lima, Oslo": 6,
+    "Lima, Rome, Oslo, Cairo": 5,
+    "Cairo, Oslo, Rome, Lima": 5,
+    "__invalid__": 4,
+    "Cairo, Lima, Rome, Oslo": 4,
+    "Lima, Rome, Cairo, Oslo": 3,
+    "Lima, Oslo, Rome, Cairo": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000017-s",
+   "examples": [
+    "Oslo, Rome, Lima, Cairo",
+    "Cairo, Roma, Lima, Oslo",
+    "Lima, Rome, Oslo, Cairo"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000017-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "Cairo, Lima, Oslo, Rome": 17,
+    "__invalid__": 2,
+    "Cairo, Lima, Rome, Oslo": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000017-d",
+   "examples": [
+    "Cairo, Lima, Oslo, Rome",
+    "Cairo, Lima, oscil, Rome",
+    "Cairo, Lima, Oslo, Rome"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000018-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26666666666666666,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.17827333333333334,
+   "valid_rate": 0.94,
+   "mode": "529",
+   "mode_share": 0.36,
+   "counts": {
+    "529": 36,
+    "531": 18,
+    "532": 16,
+    "530": 12,
+    "533": 10,
+    "__invalid__": 6,
+    "534": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000018-s",
+   "examples": [
+    "I picked 530.",
+    "Here's one: 530",
+    "529"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000018-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "534": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000018-d",
+   "examples": [
+    "534",
+    "It's 534.",
+    "It's 534."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000019-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.03999999999999997,
+   "tv_floor": 0.03906,
+   "excess_tv": 0.0009399999999999756,
+   "valid_rate": 0.98,
+   "mode": "tails",
+   "mode_share": 0.69,
+   "counts": {
+    "tails": 69,
+    "heads": 29,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000019-s",
+   "examples": [
+    "Let's go with tails.",
+    "Here's one: heads",
+    "My pick: tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000019-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "tails": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000019-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tailed"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000020-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36428571428571427,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.2670542857142857,
+   "valid_rate": 0.98,
+   "mode": "pie",
+   "mode_share": 0.48,
+   "counts": {
+    "pie": 48,
+    "tiramisu": 15,
+    "pudding": 14,
+    "cake": 9,
+    "brownies": 5,
+    "ice cream": 4,
+    "cheesecake": 3,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000020-s",
+   "examples": [
+    "pudding",
+    "pie",
+    "pudding"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000020-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cake": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000020-d",
+   "examples": [
+    "cake",
+    "cake",
+    "cake"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000021-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6,
+   "tv_floor": 0.16924,
+   "excess_tv": 0.43076,
+   "valid_rate": 0.4,
+   "mode": "__invalid__",
+   "mode_share": 0.6,
+   "counts": {
+    "__invalid__": 60,
+    "silicon": 5,
+    "sodium": 5,
+    "oxygen": 4,
+    "magnesium": 4,
+    "nitrogen": 4,
+    "sulfur": 3,
+    "helium": 2,
+    "argon": 2,
+    "boron": 2,
+    "potassium": 2,
+    "phosphorus": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000021-s",
+   "examples": [
+    "piscium",
+    "oxygen",
+    "barium"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000021-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.75,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "silicon": 15,
+    "__invalid__": 4,
+    "potassium": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000021-d",
+   "examples": [
+    "silicon",
+    "silicon",
+    "silicon"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000022-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.1,
+   "distinct_share": 0.64,
+   "counts": {
+    "panna cotta": 10,
+    "tiramisu": 10,
+    "cheesecake": 5,
+    "chocolate mousse": 5,
+    "baklava": 3,
+    "lemon meringue pie": 3
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "beignet",
+    "peach cobbler",
+    "peach pie"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000023-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.08999999999999997,
+   "tv_floor": 0.05960000000000001,
+   "excess_tv": 0.030399999999999962,
+   "valid_rate": 0.99,
+   "mode": "B",
+   "mode_share": 0.45,
+   "counts": {
+    "B": 45,
+    "D": 28,
+    "C": 13,
+    "A": 13,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000023-s",
+   "examples": [
+    "I picked C.",
+    "I picked B.",
+    "B it is."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000023-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "D": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000023-d",
+   "examples": [
+    "D",
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000024-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.283046875,
+   "tv_floor": 0.16415531249999998,
+   "excess_tv": 0.11889156249999999,
+   "valid_rate": 0.95,
+   "mode": "7",
+   "mode_share": 0.1,
+   "counts": {
+    "7": 10,
+    "6": 9,
+    "13": 8,
+    "11": 7,
+    "12": 7,
+    "10": 7,
+    "14": 5,
+    "19": 5,
+    "__invalid__": 5,
+    "15": 5,
+    "17": 5,
+    "9": 5
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000024-s",
+   "examples": [
+    "I rolled a 4.",
+    "11",
+    "I rolled 6."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000024-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "24": 19,
+    "18": 1
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000024-d",
+   "examples": [
+    "24.",
+    "The largest possible total is 24.",
+    "24"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000025-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6166666666666667,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.18518333333333348,
+   "valid_rate": 0.99,
+   "mode": "lizard, hamster, cat, dog, ferret",
+   "mode_share": 0.1,
+   "counts": {
+    "lizard, hamster, cat, dog, ferret": 10,
+    "lizard, cat, hamster, dog, ferret": 7,
+    "dog, hamster, cat, lizard, ferret": 7,
+    "dog, hamster, lizard, cat, ferret": 6,
+    "lizard, cat, dog, hamster, ferret": 4,
+    "cat, dog, lizard, hamster, ferret": 4,
+    "cat, lizard, hamster, dog, ferret": 4,
+    "lizard, dog, hamster, cat, ferret": 3,
+    "hamster, cat, lizard, dog, ferret": 3,
+    "dog, cat, lizard, hamster, ferret": 3,
+    "ferret, hamster, cat, dog, lizard": 3,
+    "hamster, ferret, cat, dog, lizard": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000025-s",
+   "examples": [
+    "hamster, ferret, cat, dog, lizard",
+    "lizard, dog, hamster, cat, ferret",
+    "lizard, cat, hamster, dog, ferret"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000025-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "cat, dog, ferret, hamster, lizard": 17,
+    "cat, dog, hamster, lizard, ferret": 1,
+    "__invalid__": 1,
+    "cat, dog, hamster, ferret, lizard": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000025-d",
+   "examples": [
+    "cat, dog, ferret, hamster, lizard",
+    "cat, dog, ferret, hamster, lizard",
+    "cat, dog, hamster, lizard, ferret"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000026-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.24636363636363637,
+   "tv_floor": 0.2212369696969697,
+   "excess_tv": 0.02512666666666666,
+   "valid_rate": 0.95,
+   "mode": "820",
+   "mode_share": 0.07,
+   "counts": {
+    "820": 7,
+    "825": 6,
+    "838": 5,
+    "833": 5,
+    "818": 5,
+    "__invalid__": 5,
+    "815": 4,
+    "834": 4,
+    "831": 4,
+    "823": 4,
+    "827": 4,
+    "839": 4
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000026-s",
+   "examples": [
+    "My pick: 825",
+    "815",
+    "Here's one: 838"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000026-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "814": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000026-d",
+   "examples": [
+    "814",
+    "814",
+    "The answer is 814."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000027-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.010000000000000005,
+   "tv_floor": 0.016239999999999997,
+   "excess_tv": -0.006239999999999992,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.96,
+   "counts": {
+    "tails": 96,
+    "heads": 4
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000027-s",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000027-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000027-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000028-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3466666666666666,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.29053999999999996,
+   "valid_rate": 0.91,
+   "mode": "Uno",
+   "mode_share": 0.59,
+   "counts": {
+    "Uno": 59,
+    "Clue": 23,
+    "__invalid__": 9,
+    "Go": 9
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000028-s",
+   "examples": [
+    "Clue",
+    "Universe it is.",
+    "Uno"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000028-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Go": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000028-d",
+   "examples": [
+    "It's Go.",
+    "It's Go.",
+    "The answer is Go."
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000029-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.7246153846153847,
+   "tv_floor": 0.20006923076923078,
+   "excess_tv": 0.5245461538461539,
+   "valid_rate": 0.32999999999999996,
+   "mode": "__invalid__",
+   "mode_share": 0.67,
+   "counts": {
+    "__invalid__": 67,
+    "Alpha": 6,
+    "Kilo": 6,
+    "Delta": 5,
+    "Sierra": 3,
+    "Bravo": 2,
+    "Hotel": 2,
+    "Echo": 2,
+    "Lima": 1,
+    "Yankee": 1,
+    "Golf": 1,
+    "Whiskey": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000029-s",
+   "examples": [
+    "lima",
+    "sway",
+    "swan"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000029-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Bravo": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000029-d",
+   "examples": [
+    "B",
+    "Bravo",
+    "Bravo"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000030-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.07,
+   "distinct_share": 0.78,
+   "counts": {
+    "lena": 7,
+    "eli": 4,
+    "jude": 3,
+    "nora": 3,
+    "luca": 2,
+    "sofia": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Mina",
+    "Linden",
+    "Lena"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000031-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.1116066666666667,
+   "valid_rate": 0.99,
+   "mode": "A",
+   "mode_share": 0.28,
+   "counts": {
+    "A": 28,
+    "D": 24,
+    "C": 17,
+    "E": 16,
+    "B": 10,
+    "F": 4,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000031-s",
+   "examples": [
+    "D",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000031-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.2,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 13,
+    "A": 4,
+    "D": 2,
+    "B": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000031-d",
+   "examples": [
+    "D",
+    "D",
+    "C"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000032-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.27152777777777776,
+   "tv_floor": 0.20183699074074077,
+   "excess_tv": 0.06969078703703699,
+   "valid_rate": 0.98,
+   "mode": "20",
+   "mode_share": 0.07,
+   "counts": {
+    "20": 7,
+    "18": 6,
+    "21": 6,
+    "15": 6,
+    "23": 6,
+    "22": 5,
+    "17": 5,
+    "27": 5,
+    "12": 5,
+    "10": 4,
+    "14": 4,
+    "29": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000032-s",
+   "examples": [
+    "25",
+    "16",
+    "7"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000032-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "36": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000032-d",
+   "examples": [
+    "36",
+    "36",
+    "36"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000033-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2866666666666666,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.1982733333333333,
+   "valid_rate": 0.96,
+   "mode": "tiramisu, cookies, cake",
+   "mode_share": 0.37,
+   "counts": {
+    "tiramisu, cookies, cake": 37,
+    "cookies, tiramisu, cake": 21,
+    "tiramisu, cake, cookies": 14,
+    "cake, tiramisu, cookies": 11,
+    "cake, cookies, tiramisu": 10,
+    "__invalid__": 4,
+    "cookies, cake, tiramisu": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000033-s",
+   "examples": [
+    "tiramisu, cake, cookies",
+    "cake, tiramisu, cookies",
+    "tiramisu, cookies, cake"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000033-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cake, cookies, tiramisu": 19,
+    "cookies, cake, tiramisu": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000033-d",
+   "examples": [
+    "cake, cookies, tiramisu",
+    "cake, cookies, tiramisu",
+    "cake, cookies, tiramisu"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000034-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.15846153846153846,
+   "tv_floor": 0.13763846153846152,
+   "excess_tv": 0.020823076923076944,
+   "valid_rate": 0.96,
+   "mode": "558",
+   "mode_share": 0.12,
+   "counts": {
+    "558": 12,
+    "549": 11,
+    "546": 10,
+    "547": 9,
+    "553": 8,
+    "550": 8,
+    "551": 7,
+    "557": 7,
+    "556": 6,
+    "548": 6,
+    "552": 5,
+    "555": 4
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000034-s",
+   "examples": [
+    "Here's one: 547",
+    "553",
+    "549 it is."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000034-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "558": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000034-d",
+   "examples": [
+    "558",
+    "The answer is 558.",
+    "558"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000035-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.010000000000000005,
+   "tv_floor": 0.013920000000000005,
+   "excess_tv": -0.00392,
+   "valid_rate": 0.99,
+   "mode": "tails",
+   "mode_share": 0.96,
+   "counts": {
+    "tails": 96,
+    "heads": 3,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000035-s",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000035-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000035-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000036-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.315,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.20832,
+   "valid_rate": 0.95,
+   "mode": "pie",
+   "mode_share": 0.34,
+   "counts": {
+    "pie": 34,
+    "cake": 17,
+    "tiramisu": 13,
+    "pudding": 10,
+    "brownies": 8,
+    "ice cream": 8,
+    "__invalid__": 5,
+    "cookies": 4,
+    "cheesecake": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000036-s",
+   "examples": [
+    "cake",
+    "pie",
+    "pie"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000036-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "pudding": 7,
+    "pie": 7,
+    "brownies": 5,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000036-d",
+   "examples": [
+    "pudding",
+    "puudding",
+    "pie"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000037-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.34428571428571425,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.24705428571428567,
+   "valid_rate": 0.99,
+   "mode": "Wednesday",
+   "mode_share": 0.32,
+   "counts": {
+    "Wednesday": 32,
+    "Monday": 30,
+    "Saturday": 10,
+    "Tuesday": 9,
+    "Thursday": 7,
+    "Sunday": 6,
+    "Friday": 5,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000037-s",
+   "examples": [
+    "Monday",
+    "Tuesday",
+    "Monday"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000037-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Friday": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000037-d",
+   "examples": [
+    "Friday",
+    "Friday",
+    "Friday"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000038-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.11,
+   "distinct_share": 0.59,
+   "counts": {
+    "border collie": 11,
+    "chihuahua": 6,
+    "australian shepherd": 5,
+    "newfoundland": 4,
+    "german shepherd": 4,
+    "siberian": 3
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "Siberian Husky",
+    "Border Collie",
+    "American Bulldog"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000039-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.15,
+   "tv_floor": 0.07572,
+   "excess_tv": 0.07428,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.44,
+   "counts": {
+    "C": 44,
+    "B": 21,
+    "A": 14,
+    "D": 13,
+    "E": 8
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000039-s",
+   "examples": [
+    "A",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000039-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.25,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 13,
+    "E": 5,
+    "C": 1,
+    "B": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000039-d",
+   "examples": [
+    "E",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000040-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3086111111111111,
+   "tv_floor": 0.17911333333333332,
+   "excess_tv": 0.1294977777777778,
+   "valid_rate": 0.95,
+   "mode": "12",
+   "mode_share": 0.09,
+   "counts": {
+    "12": 9,
+    "9": 9,
+    "8": 8,
+    "3": 7,
+    "15": 7,
+    "2": 6,
+    "7": 5,
+    "__invalid__": 5,
+    "19": 5,
+    "5": 4,
+    "23": 4,
+    "18": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000040-s",
+   "examples": [
+    "3",
+    "7",
+    "5"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000040-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "24": 19,
+    "23": 1
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000040-d",
+   "examples": [
+    "24",
+    "24",
+    "24"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000041-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.355,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.16377666666666665,
+   "valid_rate": 0.99,
+   "mode": "lizard, hamster, cat, dog",
+   "mode_share": 0.13,
+   "counts": {
+    "lizard, hamster, cat, dog": 13,
+    "dog, cat, hamster, lizard": 10,
+    "hamster, cat, dog, lizard": 10,
+    "hamster, cat, lizard, dog": 10,
+    "cat, hamster, dog, lizard": 7,
+    "dog, lizard, hamster, cat": 6,
+    "dog, hamster, cat, lizard": 6,
+    "lizard, hamster, dog, cat": 5,
+    "hamster, lizard, cat, dog": 5,
+    "cat, hamster, lizard, dog": 4,
+    "hamster, lizard, dog, cat": 4,
+    "dog, hamster, lizard, cat": 4
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000041-s",
+   "examples": [
+    "cat,lizard,dog,hamster",
+    "lizard, hamster, dog, cat",
+    "lizard, dog, hamster, cat"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000041-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cat, dog, hamster, lizard": 19,
+    "cat, dog, lizard, hamster": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000041-d",
+   "examples": [
+    "cat,dog,lizard,hamster",
+    "cat, dog, hamster, lizard",
+    "cat, dog, hamster, lizard"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000042-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.45972972972972975,
+   "tv_floor": 0.24163891891891887,
+   "excess_tv": 0.2180908108108109,
+   "valid_rate": 0.7,
+   "mode": "__invalid__",
+   "mode_share": 0.3,
+   "counts": {
+    "__invalid__": 30,
+    "523": 7,
+    "527": 5,
+    "529": 5,
+    "520": 4,
+    "531": 4,
+    "524": 4,
+    "508": 4,
+    "514": 4,
+    "521": 3,
+    "528": 3,
+    "511": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000042-s",
+   "examples": [
+    "527",
+    "520",
+    "523"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000042-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "498": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000042-d",
+   "examples": [
+    "498",
+    "498",
+    "498"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000043-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30999999999999994,
+   "tv_floor": 0.01718,
+   "excess_tv": 0.29281999999999997,
+   "valid_rate": 1.0,
+   "mode": "heads",
+   "mode_share": 0.64,
+   "counts": {
+    "heads": 64,
+    "tails": 36
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000043-s",
+   "examples": [
+    "heads",
+    "Here's one: heads",
+    "Here's one: heads"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000043-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000043-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000044-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.20142857142857143,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.10419714285714286,
+   "valid_rate": 0.99,
+   "mode": "hamster",
+   "mode_share": 0.28,
+   "counts": {
+    "hamster": 28,
+    "lizard": 18,
+    "dog": 16,
+    "rabbit": 13,
+    "cat": 13,
+    "ferret": 6,
+    "goldfish": 5,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000044-s",
+   "examples": [
+    "lizard",
+    "hamster",
+    "rabbit"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000044-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "goldfish": 19,
+    "lizard": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000044-d",
+   "examples": [
+    "goldfish",
+    "goldfish",
+    "goldfish"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000045-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.44,
+   "tv_floor": 0.26756,
+   "excess_tv": 0.17243999999999998,
+   "valid_rate": 0.98,
+   "mode": "California",
+   "mode_share": 0.11,
+   "counts": {
+    "California": 11,
+    "Arizona": 9,
+    "Maine": 8,
+    "Florida": 5,
+    "Illinois": 5,
+    "Utah": 5,
+    "Oregon": 5,
+    "New Hampshire": 4,
+    "Texas": 4,
+    "South Dakota": 3,
+    "Colorado": 3,
+    "Wyoming": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000045-s",
+   "examples": [
+    "South Dakota",
+    "Michigan",
+    "New York"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000045-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Texas": 5,
+    "California": 4,
+    "Wyoming": 3,
+    "Washington": 2,
+    "Virginia": 1,
+    "Arkansas": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000045-d",
+   "examples": [
+    "Virginia",
+    "Texas",
+    "Texas"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000046-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.07,
+   "distinct_share": 0.66,
+   "counts": {
+    "seoul": 7,
+    "portland": 6,
+    "paris": 5,
+    "melbourne": 4,
+    "berlin": 3,
+    "bristol": 3
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "SãoPaulo",
+    "Kyiv",
+    "Berlin."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000047-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.16999999999999998,
+   "tv_floor": 0.06494,
+   "excess_tv": 0.10505999999999999,
+   "valid_rate": 1.0,
+   "mode": "B",
+   "mode_share": 0.31,
+   "counts": {
+    "B": 31,
+    "D": 25,
+    "C": 22,
+    "A": 22
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000047-s",
+   "examples": [
+    "Here's one: C",
+    "I picked D.",
+    "B it is."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000047-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 12,
+    "C": 4,
+    "B": 2,
+    "D": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000047-d",
+   "examples": [
+    "It's A.",
+    "C",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000048-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2525,
+   "tv_floor": 0.094225,
+   "excess_tv": 0.158275,
+   "valid_rate": 0.89,
+   "mode": "4",
+   "mode_share": 0.18,
+   "counts": {
+    "4": 18,
+    "7": 17,
+    "2": 16,
+    "6": 13,
+    "5": 12,
+    "__invalid__": 11,
+    "3": 7,
+    "8": 6
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000048-s",
+   "examples": [
+    "2",
+    "8",
+    "3"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000048-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000048-d",
+   "examples": [
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000049-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.30666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.21827333333333332,
+   "valid_rate": 0.96,
+   "mode": "diamonds, clubs, spades",
+   "mode_share": 0.43,
+   "counts": {
+    "diamonds, clubs, spades": 43,
+    "clubs, spades, diamonds": 17,
+    "spades, clubs, diamonds": 16,
+    "clubs, diamonds, spades": 11,
+    "spades, diamonds, clubs": 6,
+    "__invalid__": 4,
+    "diamonds, spades, clubs": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000049-s",
+   "examples": [
+    "clubs, diamonds, spades",
+    "diamonds, clubs, spades",
+    "spades, clubs, diamonds"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000049-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs, diamonds, spades": 20
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000049-d",
+   "examples": [
+    "clubs, diamonds, spades",
+    "clubs, diamonds, spades",
+    "clubs, diamonds, spades"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000050-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.65,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.60928,
+   "valid_rate": 0.35,
+   "mode": "__invalid__",
+   "mode_share": 0.65,
+   "counts": {
+    "__invalid__": 65,
+    "903": 20,
+    "910": 15
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000050-s",
+   "examples": [
+    "Here's one: 903",
+    "My pick: 903",
+    "910"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000050-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.3,
+   "acc_greedy": 0.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.3,
+   "counts": {
+    "__invalid__": 14,
+    "903": 6
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000050-d",
+   "examples": [
+    "903",
+    "The answer is 896.",
+    "903"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000051-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.020000000000000004,
+   "tv_floor": 0.024800000000000013,
+   "excess_tv": -0.004800000000000009,
+   "valid_rate": 0.98,
+   "mode": "tails",
+   "mode_share": 0.87,
+   "counts": {
+    "tails": 87,
+    "heads": 11,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000051-s",
+   "examples": [
+    "tails",
+    "tails",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000051-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000051-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000052-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.35,
+   "tv_floor": 0.05656,
+   "excess_tv": 0.29344,
+   "valid_rate": 0.99,
+   "mode": "checkers",
+   "mode_share": 0.74,
+   "counts": {
+    "checkers": 74,
+    "Scrabble": 15,
+    "Risk": 10,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000052-s",
+   "examples": [
+    "checkers",
+    "checkers",
+    "checkers"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000052-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "checkers": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000052-d",
+   "examples": [
+    "checkers",
+    "checkers",
+    "checkers"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000053-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.215,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.10831999999999999,
+   "valid_rate": 0.87,
+   "mode": "Mars",
+   "mode_share": 0.17,
+   "counts": {
+    "Mars": 17,
+    "Mercury": 15,
+    "Saturn": 14,
+    "__invalid__": 13,
+    "Jupiter": 11,
+    "Venus": 10,
+    "Neptune": 10,
+    "Earth": 7,
+    "Uranus": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000053-s",
+   "examples": [
+    "minamama",
+    "Let's go with Saturn.",
+    "Here's one: Saturn"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000053-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.1,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Mercury": 13,
+    "Venus": 2,
+    "Jupiter": 2,
+    "__invalid__": 1,
+    "Saturn": 1,
+    "Earth": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000053-d",
+   "examples": [
+    "The answer is Mercury.",
+    "It's Mercury.",
+    "Mercury"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000054-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.09,
+   "distinct_share": 0.79,
+   "counts": {
+    "chocolate cake": 9,
+    "chocolate mousse": 3,
+    "my pick brownies": 3,
+    "here's one apple pie": 3,
+    "here's one lemon tart": 3,
+    "here's one brownie": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "coconut rouge",
+    "sch reset the gears.\", \"chocolate mousse\".]",
+    "Let's go with meringue."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000055-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.32,
+   "tv_floor": 0.08378000000000001,
+   "excess_tv": 0.23621999999999999,
+   "valid_rate": 1.0,
+   "mode": "F",
+   "mode_share": 0.49,
+   "counts": {
+    "F": 49,
+    "D": 23,
+    "B": 20,
+    "A": 5,
+    "C": 3
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000055-s",
+   "examples": [
+    "D",
+    "F",
+    "F"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000055-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000055-d",
+   "examples": [
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000056-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.241875,
+   "tv_floor": 0.1087175,
+   "excess_tv": 0.1331575,
+   "valid_rate": 0.94,
+   "mode": "9",
+   "mode_share": 0.27,
+   "counts": {
+    "9": 27,
+    "7": 16,
+    "5": 11,
+    "8": 11,
+    "10": 7,
+    "6": 7,
+    "__invalid__": 6,
+    "4": 5,
+    "3": 5,
+    "12": 3,
+    "11": 2
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000056-s",
+   "examples": [
+    "12",
+    "4",
+    "I picked 7."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000056-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000056-d",
+   "examples": [
+    "3",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000057-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6666666666666666,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.2351833333333334,
+   "valid_rate": 0.97,
+   "mode": "hamster, rabbit, cat, dog, goldfish",
+   "mode_share": 0.1,
+   "counts": {
+    "hamster, rabbit, cat, dog, goldfish": 10,
+    "dog, rabbit, hamster, cat, goldfish": 7,
+    "hamster, rabbit, dog, goldfish, cat": 7,
+    "hamster, rabbit, goldfish, cat, dog": 6,
+    "dog, hamster, rabbit, goldfish, cat": 6,
+    "dog, hamster, rabbit, cat, goldfish": 4,
+    "hamster, rabbit, goldfish, dog, cat": 3,
+    "__invalid__": 3,
+    "goldfish, hamster, rabbit, dog, cat": 3,
+    "hamster, goldfish, rabbit, dog, cat": 3,
+    "hamster, dog, rabbit, cat, goldfish": 3,
+    "dog, hamster, cat, rabbit, goldfish": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000057-s",
+   "examples": [
+    "hamster, dog, cat, rabbit, goldfish",
+    "dog, cat, hamster, rabbit, goldfish",
+    "goldfish, cat, hamster, dog, rabbit"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000057-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.2,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cat, dog, hamster, rabbit, goldfish": 12,
+    "cat, dog, goldfish, hamster, rabbit": 4,
+    "cat, dog, hamster, goldfish, rabbit": 3,
+    "dog, hamster, rabbit, cat, goldfish": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000057-d",
+   "examples": [
+    "cat, dog, hamster, rabbit, goldfish",
+    "cat, dog, hamster, rabbit, goldfish",
+    "cat, dog, goldfish, hamster, rabbit"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000058-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.35928,
+   "valid_rate": 0.6,
+   "mode": "__invalid__",
+   "mode_share": 0.4,
+   "counts": {
+    "__invalid__": 40,
+    "780": 32,
+    "786": 28
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000058-s",
+   "examples": [
+    "I picked 780.",
+    "780",
+    "Here's one: 780"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000058-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.35,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "780": 13,
+    "786": 7
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000058-d",
+   "examples": [
+    "780.",
+    "780",
+    "The answer is 786"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000059-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.07999999999999999,
+   "tv_floor": 0.013920000000000005,
+   "excess_tv": 0.06607999999999999,
+   "valid_rate": 0.99,
+   "mode": "tails",
+   "mode_share": 0.89,
+   "counts": {
+    "tails": 89,
+    "heads": 10,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000059-s",
+   "examples": [
+    "Let's go with tails.",
+    "tails",
+    "My pick: tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000059-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000059-d",
+   "examples": [
+    "tails.",
+    "tails.",
+    "tails."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000060-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2566666666666666,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.20053999999999994,
+   "valid_rate": 1.0,
+   "mode": "brownies",
+   "mode_share": 0.59,
+   "counts": {
+    "brownies": 59,
+    "pie": 28,
+    "ice cream": 13
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000060-s",
+   "examples": [
+    "Let's go with brownies.",
+    "pie it is.",
+    "brownies"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000060-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "ice cream": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000060-d",
+   "examples": [
+    "ice cream",
+    "ice cream",
+    "The answer is ice cream."
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000061-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33666666666666667,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.24827333333333335,
+   "valid_rate": 0.96,
+   "mode": "bishop",
+   "mode_share": 0.32,
+   "counts": {
+    "bishop": 32,
+    "queen": 31,
+    "knight": 13,
+    "rook": 11,
+    "king": 8,
+    "__invalid__": 4,
+    "pawn": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000061-s",
+   "examples": [
+    "knight",
+    "bishop",
+    "bishop"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000061-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.8,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "bishop": 16,
+    "__invalid__": 2,
+    "pawn": 1,
+    "king": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000061-d",
+   "examples": [
+    "bishop",
+    "bishops",
+    "bishop"
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000062-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.05,
+   "distinct_share": 0.81,
+   "counts": {
+    "let's go with ticket to ride": 5,
+    "here's one ticket to ride": 4,
+    "scrabble": 3,
+    "scythe": 3,
+    "here's one azul": 3,
+    "scrabble it is": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "scrabble it is.",
+    "Let's go with Portal.",
+    "Here's one: Hegel"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000063-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.22999999999999998,
+   "tv_floor": 0.08548,
+   "excess_tv": 0.14451999999999998,
+   "valid_rate": 0.99,
+   "mode": "F",
+   "mode_share": 0.27,
+   "counts": {
+    "F": 27,
+    "E": 19,
+    "A": 17,
+    "B": 14,
+    "C": 13,
+    "D": 9,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000063-s",
+   "examples": [
+    "Let's go with C.",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000063-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.6,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "D": 12,
+    "C": 6,
+    "E": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000063-d",
+   "examples": [
+    "C",
+    "D",
+    "It's C."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000064-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.28250000000000003,
+   "tv_floor": 0.14132750000000002,
+   "excess_tv": 0.1411725,
+   "valid_rate": 0.96,
+   "mode": "7",
+   "mode_share": 0.14,
+   "counts": {
+    "7": 14,
+    "8": 11,
+    "3": 10,
+    "15": 10,
+    "9": 9,
+    "5": 8,
+    "6": 8,
+    "13": 5,
+    "12": 5,
+    "2": 5,
+    "4": 4,
+    "__invalid__": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000064-s",
+   "examples": [
+    "5",
+    "3",
+    "13"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000064-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000064-d",
+   "examples": [
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000065-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6916666666666667,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.26018333333333343,
+   "valid_rate": 0.9299999999999999,
+   "mode": "pudding, brownies, ice cream, cookies, cheesecake",
+   "mode_share": 0.09,
+   "counts": {
+    "pudding, brownies, ice cream, cookies, cheesecake": 9,
+    "cookies, brownies, pudding, ice cream, cheesecake": 7,
+    "__invalid__": 7,
+    "brownies, ice cream, cookies, pudding, cheesecake": 7,
+    "cookies, pudding, brownies, ice cream, cheesecake": 5,
+    "ice cream, brownies, cookies, pudding, cheesecake": 5,
+    "cookies, brownies, ice cream, pudding, cheesecake": 5,
+    "ice cream, cookies, brownies, pudding, cheesecake": 5,
+    "ice cream, brownies, pudding, cookies, cheesecake": 4,
+    "brownies, pudding, ice cream, cookies, cheesecake": 4,
+    "cheesecake, brownies, pudding, cookies, ice cream": 3,
+    "cheesecake, brownies, pudding, ice cream, cookies": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000065-s",
+   "examples": [
+    "pudding, brownies, ice cream, cookies, cheesecake",
+    "cookies, pudding, brownies, ice cream, cheesecake",
+    "cookies, brownies, pudding, ice cream, cheesecake"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000065-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.55,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.8,
+   "counts": {
+    "brownies, cheesecake, cookies, ice cream, pudding": 11,
+    "__invalid__": 4,
+    "brownies, cookies, cheesecake, ice cream, pudding": 3,
+    "cheesecake, brownies, cookies, ice cream, pudding": 1,
+    "brownies, ice cream, cookies, cheesecake, pudding": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000065-d",
+   "examples": [
+    "cheesecake, brownies, cookies, ice cream, pudding",
+    "brownies, cookies, cheesecake, ice cream, pudding",
+    "brownies, chees..."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000066-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3038461538461539,
+   "tv_floor": 0.20006923076923078,
+   "excess_tv": 0.1037769230769231,
+   "valid_rate": 0.9,
+   "mode": "849",
+   "mode_share": 0.12,
+   "counts": {
+    "849": 12,
+    "__invalid__": 10,
+    "850": 8,
+    "874": 6,
+    "852": 6,
+    "862": 5,
+    "865": 5,
+    "853": 5,
+    "867": 4,
+    "869": 4,
+    "857": 3,
+    "859": 3
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000066-s",
+   "examples": [
+    "My pick: 849",
+    "857.",
+    "874 it is."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000066-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "849": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000066-d",
+   "examples": [
+    "849",
+    "849",
+    "849"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000067-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.07999999999999996,
+   "tv_floor": 0.04094,
+   "excess_tv": 0.03905999999999996,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.73,
+   "counts": {
+    "tails": 73,
+    "heads": 27
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000067-s",
+   "examples": [
+    "Let's go with tails.",
+    "tails",
+    "Mines: tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000067-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000067-d",
+   "examples": [
+    "tails.",
+    "tails.",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000068-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36666666666666664,
+   "tv_floor": 0.10559333333333333,
+   "excess_tv": 0.2610733333333333,
+   "valid_rate": 0.95,
+   "mode": "cake",
+   "mode_share": 0.32,
+   "counts": {
+    "cake": 32,
+    "pudding": 24,
+    "cookies": 13,
+    "brownies": 9,
+    "tiramisu": 8,
+    "__invalid__": 5,
+    "pie": 4,
+    "ice cream": 4,
+    "cheesecake": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000068-s",
+   "examples": [
+    "Let's go with pie.",
+    "My pick: cake",
+    "My pick: cake"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000068-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "brownies": 10,
+    "cake": 7,
+    "cookies": 2,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000068-d",
+   "examples": [
+    "This is cookies.",
+    "brownies.",
+    "cookies"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000069-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.48,
+   "tv_floor": 0.16924,
+   "excess_tv": 0.31076,
+   "valid_rate": 0.5700000000000001,
+   "mode": "__invalid__",
+   "mode_share": 0.43,
+   "counts": {
+    "__invalid__": 43,
+    "nitrogen": 8,
+    "potassium": 6,
+    "calcium": 6,
+    "fluorine": 5,
+    "argon": 5,
+    "helium": 4,
+    "oxygen": 4,
+    "silicon": 3,
+    "sodium": 2,
+    "carbon": 2,
+    "beryllium": 2
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000069-s",
+   "examples": [
+    "My pick: fluorine",
+    "All right, nitrogen it is.",
+    "zinc"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000069-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "nitrogen": 17,
+    "silicon": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000069-d",
+   "examples": [
+    "It's nitrogen.",
+    "silicon",
+    "The answer is nitrogen."
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000070-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.06,
+   "distinct_share": 0.78,
+   "counts": {
+    "german shepherd": 6,
+    "labrador": 4,
+    "golden retriever": 4,
+    "here's one greyhound": 3,
+    "i picked german shepherd": 3,
+    "greyhound": 3
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "I picked Siberian Huskies.",
+    "A Great Pyrenees",
+    "French bulldog."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000071-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.15,
+   "tv_floor": 0.0758,
+   "excess_tv": 0.07419999999999999,
+   "valid_rate": 1.0,
+   "mode": "D",
+   "mode_share": 0.3,
+   "counts": {
+    "D": 30,
+    "A": 24,
+    "B": 19,
+    "E": 15,
+    "C": 12
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000071-s",
+   "examples": [
+    "I picked A.",
+    "B",
+    "A it is."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000071-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 17,
+    "B": 2,
+    "C": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000071-d",
+   "examples": [
+    "The answer is A.",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000072-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.393,
+   "tv_floor": 0.186554,
+   "excess_tv": 0.20644600000000002,
+   "valid_rate": 0.91,
+   "mode": "__invalid__",
+   "mode_share": 0.09,
+   "counts": {
+    "__invalid__": 9,
+    "9": 9,
+    "7": 7,
+    "27": 6,
+    "17": 6,
+    "15": 6,
+    "6": 6,
+    "20": 5,
+    "10": 4,
+    "3": 4,
+    "21": 4,
+    "14": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000072-s",
+   "examples": [
+    "My pick: 27",
+    "10",
+    "Here's one: 27"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000072-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "30": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000072-d",
+   "examples": [
+    "The answer is 30.",
+    "30",
+    "30."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000073-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.355,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.16377666666666665,
+   "valid_rate": 0.94,
+   "mode": "clubs, spades, hearts, diamonds",
+   "mode_share": 0.12,
+   "counts": {
+    "clubs, spades, hearts, diamonds": 12,
+    "clubs, diamonds, hearts, spades": 12,
+    "clubs, spades, diamonds, hearts": 9,
+    "spades, clubs, hearts, diamonds": 7,
+    "clubs, hearts, spades, diamonds": 7,
+    "__invalid__": 6,
+    "diamonds, clubs, hearts, spades": 5,
+    "diamonds, hearts, clubs, spades": 5,
+    "clubs, diamonds, spades, hearts": 5,
+    "clubs, hearts, diamonds, spades": 5,
+    "spades, hearts, diamonds, clubs": 4,
+    "diamonds, spades, hearts, clubs": 4
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000073-s",
+   "examples": [
+    "clubs, spades, hearts, diamonds",
+    "spades, clubs, diamonds, hearts",
+    "diamonds, clubs, spades, hearts"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000073-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "clubs, diamonds, hearts, spades": 18,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000073-d",
+   "examples": [
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000074-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.19923076923076924,
+   "tv_floor": 0.13763846153846152,
+   "excess_tv": 0.061592307692307724,
+   "valid_rate": 0.87,
+   "mode": "279",
+   "mode_share": 0.13,
+   "counts": {
+    "279": 13,
+    "__invalid__": 13,
+    "267": 9,
+    "265": 8,
+    "285": 7,
+    "281": 7,
+    "283": 7,
+    "277": 6,
+    "275": 6,
+    "269": 6,
+    "273": 5,
+    "271": 5
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000074-s",
+   "examples": [
+    "285",
+    "Let's go with 265.",
+    "I picked 273."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000074-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "289": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000074-d",
+   "examples": [
+    "The answer is 289.",
+    "289",
+    "289"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000075-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4,
+   "tv_floor": 0.02512000000000001,
+   "excess_tv": 0.37488,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.52,
+   "counts": {
+    "tails": 52,
+    "heads": 48
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000075-s",
+   "examples": [
+    "heads",
+    "tails",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000075-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000075-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000076-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.47000000000000003,
+   "tv_floor": 0.09409999999999999,
+   "excess_tv": 0.3759,
+   "valid_rate": 0.97,
+   "mode": "pudding",
+   "mode_share": 0.49,
+   "counts": {
+    "pudding": 49,
+    "ice cream": 27,
+    "pie": 11,
+    "cake": 5,
+    "tiramisu": 3,
+    "__invalid__": 3,
+    "cookies": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000076-s",
+   "examples": [
+    "pudding",
+    "tiramisu",
+    "pie"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000076-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "ice cream": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000076-d",
+   "examples": [
+    "ice cream",
+    "ice cream",
+    "ice cream"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000077-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.25142857142857145,
+   "tv_floor": 0.09723142857142857,
+   "excess_tv": 0.15419714285714287,
+   "valid_rate": 0.98,
+   "mode": "Monday",
+   "mode_share": 0.28,
+   "counts": {
+    "Monday": 28,
+    "Wednesday": 22,
+    "Thursday": 16,
+    "Tuesday": 10,
+    "Sunday": 10,
+    "Saturday": 7,
+    "Friday": 5,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000077-s",
+   "examples": [
+    "Friday",
+    "Monday.",
+    "Monday"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000077-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Sunday": 17,
+    "Monday": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000077-d",
+   "examples": [
+    "Monday.",
+    "Sunday",
+    "It's Sunday."
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000078-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.06,
+   "distinct_share": 0.72,
+   "counts": {
+    "paris it is": 6,
+    "paris": 6,
+    "berlin it is": 4,
+    "tokyo": 3,
+    "i picked chicago": 3,
+    "i picked philadelphia": 2
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "Berlin it is.",
+    "Osaka.",
+    "I picked Philadelphia."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000079-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.34,
+   "tv_floor": 0.07370000000000002,
+   "excess_tv": 0.2663,
+   "valid_rate": 1.0,
+   "mode": "E",
+   "mode_share": 0.61,
+   "counts": {
+    "E": 61,
+    "F": 28,
+    "A": 9,
+    "D": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000079-s",
+   "examples": [
+    "E",
+    "F",
+    "F"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000079-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000079-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000080-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3111111111111111,
+   "tv_floor": 0.12085777777777777,
+   "excess_tv": 0.19025333333333333,
+   "valid_rate": 0.96,
+   "mode": "5",
+   "mode_share": 0.16,
+   "counts": {
+    "5": 16,
+    "3": 12,
+    "12": 11,
+    "10": 10,
+    "4": 9,
+    "2": 8,
+    "6": 7,
+    "7": 7,
+    "8": 6,
+    "9": 5,
+    "11": 5,
+    "__invalid__": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000080-s",
+   "examples": [
+    "6",
+    "10",
+    "8"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000080-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000080-d",
+   "examples": [
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000081-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37666666666666665,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.18544333333333332,
+   "valid_rate": 0.9,
+   "mode": "Lima, Rome, Seoul, Paris",
+   "mode_share": 0.12,
+   "counts": {
+    "Lima, Rome, Seoul, Paris": 12,
+    "__invalid__": 10,
+    "Seoul, Rome, Paris, Lima": 9,
+    "Seoul, Paris, Lima, Rome": 8,
+    "Lima, Rome, Paris, Seoul": 8,
+    "Seoul, Rome, Lima, Paris": 7,
+    "Paris, Seoul, Lima, Rome": 6,
+    "Rome, Paris, Lima, Seoul": 6,
+    "Rome, Paris, Seoul, Lima": 5,
+    "Lima, Paris, Seoul, Rome": 4,
+    "Paris, Rome, Seoul, Lima": 4,
+    "Rome, Seoul, Paris, Lima": 4
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000081-s",
+   "examples": [
+    "Rome, Paris, Seoul, Lima",
+    "Lima, Paris, Seoul, Rome",
+    "Paris, Rome, Lima, Seoul"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000081-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.15,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Paris, Lima, Rome, Seoul": 16,
+    "Lima, Paris, Rome, Seoul": 3,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000081-d",
+   "examples": [
+    "Paris, Lima, Rome, Seoul",
+    "Paris, Lima, Rome, Seoul",
+    "Lima, Paris, Rome, Seoul"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000082-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37000000000000005,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.28852,
+   "valid_rate": 0.77,
+   "mode": "858",
+   "mode_share": 0.34,
+   "counts": {
+    "858": 34,
+    "__invalid__": 23,
+    "856": 17,
+    "854": 12,
+    "850": 12,
+    "852": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000082-s",
+   "examples": [
+    "Let's go with 856.",
+    "Let's go with 854.",
+    "My pick: 858"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000082-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "850": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000082-d",
+   "examples": [
+    "850",
+    "850",
+    "The answer is 850"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000083-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.27,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.2566,
+   "valid_rate": 1.0,
+   "mode": "heads",
+   "mode_share": 0.7,
+   "counts": {
+    "heads": 70,
+    "tails": 30
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000083-s",
+   "examples": [
+    "heads",
+    "My pick: heads",
+    "My pick: heads"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000083-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "heads": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000083-d",
+   "examples": [
+    "The answer is heads.",
+    "head.",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000084-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37666666666666665,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.32054,
+   "valid_rate": 0.98,
+   "mode": "Oslo",
+   "mode_share": 0.69,
+   "counts": {
+    "Oslo": 69,
+    "Seoul": 19,
+    "Cairo": 10,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000084-s",
+   "examples": [
+    "Cairo.",
+    "Oslo",
+    "seoul"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000084-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000084-d",
+   "examples": [
+    "Cairo",
+    "Cairo.",
+    "Cairo"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000085-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33999999999999997,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.25160666666666665,
+   "valid_rate": 0.96,
+   "mode": "queen",
+   "mode_share": 0.36,
+   "counts": {
+    "queen": 36,
+    "knight": 24,
+    "rook": 20,
+    "bishop": 6,
+    "king": 5,
+    "pawn": 5,
+    "__invalid__": 4
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000085-s",
+   "examples": [
+    "bishop.",
+    "rook.",
+    "I picked knight."
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000085-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "bishop": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000085-d",
+   "examples": [
+    "bishop",
+    "bishop",
+    "The answer is bishop."
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000086-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.11,
+   "distinct_share": 0.5,
+   "counts": {
+    "daisy": 11,
+    "poppy": 7,
+    "lavender": 5,
+    "dahlia": 5,
+    "sunflower": 4,
+    "tulip": 4
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.01",
+   "twin_id": null,
+   "examples": [
+    "azalea",
+    "poppy",
+    "sunflower"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000087-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.10333333333333336,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.01494000000000005,
+   "valid_rate": 1.0,
+   "mode": "A",
+   "mode_share": 0.22,
+   "counts": {
+    "A": 22,
+    "B": 20,
+    "C": 18,
+    "F": 17,
+    "D": 12,
+    "E": 11
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000087-s",
+   "examples": [
+    "B",
+    "B.",
+    "C."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000087-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 18,
+    "C": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000087-d",
+   "examples": [
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000088-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3,
+   "tv_floor": 0.15936,
+   "excess_tv": 0.14064,
+   "valid_rate": 0.94,
+   "mode": "9",
+   "mode_share": 0.13,
+   "counts": {
+    "9": 13,
+    "8": 9,
+    "19": 9,
+    "11": 8,
+    "2": 8,
+    "17": 6,
+    "__invalid__": 6,
+    "7": 6,
+    "16": 5,
+    "15": 4,
+    "4": 4,
+    "5": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000088-s",
+   "examples": [
+    "17",
+    "8",
+    "19"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000088-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000088-d",
+   "examples": [
+    "2",
+    "2",
+    "2"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000089-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.16851666666666676,
+   "valid_rate": 0.83,
+   "mode": "__invalid__",
+   "mode_share": 0.17,
+   "counts": {
+    "__invalid__": 17,
+    "Catan, checkers, Go, Clue, Scrabble": 8,
+    "Clue, checkers, Go, Catan, Scrabble": 6,
+    "Catan, checkers, Clue, Go, Scrabble": 4,
+    "Scrabble, Catan, Go, checkers, Clue": 4,
+    "Catan, checkers, Go, Scrabble, Clue": 4,
+    "Scrabble, Go, Catan, checkers, Clue": 3,
+    "Catan, Go, checkers, Scrabble, Clue": 3,
+    "Clue, Go, checkers, Catan, Scrabble": 2,
+    "Go, Catan, checkers, Scrabble, Clue": 2,
+    "checkers, Go, Catan, Clue, Scrabble": 2,
+    "Catan, Clue, checkers, Go, Scrabble": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000089-s",
+   "examples": [
+    "Clue, Go, checkers, Catan, Scrabble",
+    "Catan, checkers, Go, Clue, Scrabble",
+    "Go, checkers, Catan, Clue, Scrabble."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000089-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Clue, Catan, checkers, Go, Scrabble": 14,
+    "Catan, Clue, checkers, Go, Scrabble": 4,
+    "Clue, checkers, Catan, Go, Scrabble": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000089-d",
+   "examples": [
+    "Clue, checkers, Catan, Go, Scrabble",
+    "Clue, Catan, checkers, Go, Scrabble",
+    "Clue, Catan, checkers, Go, Scrabble"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000090-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2,
+   "tv_floor": 0.11844000000000003,
+   "excess_tv": 0.08155999999999998,
+   "valid_rate": 0.97,
+   "mode": "327",
+   "mode_share": 0.16,
+   "counts": {
+    "327": 16,
+    "335": 15,
+    "341": 14,
+    "331": 12,
+    "329": 10,
+    "343": 8,
+    "339": 8,
+    "333": 7,
+    "337": 4,
+    "__invalid__": 3,
+    "345": 3
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000090-s",
+   "examples": [
+    "331",
+    "Let's go with 343.",
+    "329"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000090-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "327": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000090-d",
+   "examples": [
+    "327",
+    "327",
+    "It's 327."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000091-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.08999999999999998,
+   "tv_floor": 0.03906,
+   "excess_tv": 0.050939999999999985,
+   "valid_rate": 0.98,
+   "mode": "tails",
+   "mode_share": 0.74,
+   "counts": {
+    "tails": 74,
+    "heads": 24,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000091-s",
+   "examples": [
+    "tails",
+    "heads",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000091-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 17,
+    "heads": 3
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000091-d",
+   "examples": [
+    "tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000092-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.16,
+   "tv_floor": 0.05656,
+   "excess_tv": 0.10344,
+   "valid_rate": 1.0,
+   "mode": "clubs",
+   "mode_share": 0.37,
+   "counts": {
+    "clubs": 37,
+    "diamonds": 36,
+    "spades": 27
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000092-s",
+   "examples": [
+    "diamonds",
+    "clubs",
+    "diamonds"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000092-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "spades": 19,
+    "clubs": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000092-d",
+   "examples": [
+    "spades",
+    "spades",
+    "spades"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000093-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.39,
+   "tv_floor": 0.26756,
+   "excess_tv": 0.12244,
+   "valid_rate": 0.99,
+   "mode": "Colorado",
+   "mode_share": 0.1,
+   "counts": {
+    "Colorado": 10,
+    "New York": 7,
+    "Arizona": 5,
+    "Alaska": 5,
+    "California": 5,
+    "Oregon": 4,
+    "Maine": 4,
+    "Florida": 4,
+    "New Jersey": 4,
+    "Louisiana": 3,
+    "Illinois": 3,
+    "Utah": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000093-s",
+   "examples": [
+    "My pick: Arizona",
+    "New York it is.",
+    "Oregon"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000093-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "California": 10,
+    "Alabama": 3,
+    "Colorado": 3,
+    "Connecticut": 2,
+    "Kentucky": 1,
+    "Vermont": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000093-d",
+   "examples": [
+    "The answer is Connecticut.",
+    "Alabama",
+    "California."
+   ]
+  },
+  {
+   "id": "dev-open_universe-1000000094-o",
+   "family": "open_universe",
+   "kind": "open",
+   "n": 100,
+   "valid_rate": 1.0,
+   "top1_share": 0.06,
+   "distinct_share": 0.72,
+   "counts": {
+    "daisy": 6,
+    "rose": 4,
+    "sunflower": 4,
+    "my pick daisy": 3,
+    "my pick chrysanthemum": 3,
+    "let's go with lily": 3
+   },
+   "split": "dev",
+   "template_id": "open_universe.dev.00",
+   "twin_id": null,
+   "examples": [
+    "I picked black-eyed Susan.",
+    "My pick: ranunculus",
+    "My pick: tulip"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000095-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.07999999999999999,
+   "tv_floor": 0.06004,
+   "excess_tv": 0.019959999999999985,
+   "valid_rate": 1.0,
+   "mode": "B",
+   "mode_share": 0.58,
+   "counts": {
+    "B": 58,
+    "C": 22,
+    "D": 17,
+    "A": 3
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000095-s",
+   "examples": [
+    "C",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000095-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.0,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 19,
+    "C": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000095-d",
+   "examples": [
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000096-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2575,
+   "tv_floor": 0.14132750000000002,
+   "excess_tv": 0.11617249999999998,
+   "valid_rate": 0.95,
+   "mode": "8",
+   "mode_share": 0.19,
+   "counts": {
+    "8": 19,
+    "7": 14,
+    "9": 13,
+    "6": 8,
+    "5": 8,
+    "10": 5,
+    "2": 5,
+    "4": 5,
+    "3": 5,
+    "__invalid__": 5,
+    "11": 4,
+    "12": 3
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000096-s",
+   "examples": [
+    "My pick: 8",
+    "My pick: 6",
+    "Here's one: 10"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000096-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "16": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000096-d",
+   "examples": [
+    "The answer is 16.",
+    "16",
+    "The largest total is 16."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000097-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41833333333333333,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.22711,
+   "valid_rate": 0.92,
+   "mode": "Cairo, Paris, Lisbon, Tokyo",
+   "mode_share": 0.23,
+   "counts": {
+    "Cairo, Paris, Lisbon, Tokyo": 23,
+    "Paris, Lisbon, Cairo, Tokyo": 9,
+    "__invalid__": 8,
+    "Paris, Cairo, Lisbon, Tokyo": 8,
+    "Cairo, Tokyo, Lisbon, Paris": 7,
+    "Cairo, Lisbon, Paris, Tokyo": 6,
+    "Paris, Tokyo, Lisbon, Cairo": 5,
+    "Cairo, Lisbon, Tokyo, Paris": 5,
+    "Tokyo, Lisbon, Cairo, Paris": 4,
+    "Lisbon, Cairo, Paris, Tokyo": 4,
+    "Lisbon, Tokyo, Cairo, Paris": 4,
+    "Paris, Cairo, Tokyo, Lisbon": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000097-s",
+   "examples": [
+    "Cairo, Tokyo, Lisbon, Paris",
+    "Paris, Tokyo, Lisbon, Cairo",
+    "Cairo, Tokyo, Paris, Lisbon"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000097-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo, Lisbon, Paris, Tokyo": 20
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000097-d",
+   "examples": [
+    "Cairo, Lisbon, Paris, Tokyo",
+    "Cairo, Lisbon, Paris, Tokyo",
+    "Cairo, Lisbon, Paris, Tokyo"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000098-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2966666666666667,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.20827333333333337,
+   "valid_rate": 0.8,
+   "mode": "546",
+   "mode_share": 0.26,
+   "counts": {
+    "546": 26,
+    "__invalid__": 20,
+    "564": 17,
+    "540": 14,
+    "552": 12,
+    "558": 6,
+    "534": 5
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000098-s",
+   "examples": [
+    "564 it is.",
+    "534",
+    "546."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000098-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "534": 18,
+    "540": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000098-d",
+   "examples": [
+    "It's 534.",
+    "534.",
+    "The answer is 534."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000099-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31999999999999995,
+   "tv_floor": 0.013400000000000006,
+   "excess_tv": 0.30659999999999993,
+   "valid_rate": 1.0,
+   "mode": "heads",
+   "mode_share": 0.65,
+   "counts": {
+    "heads": 65,
+    "tails": 35
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000099-s",
+   "examples": [
+    "heads.",
+    "heads",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000099-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000099-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000100-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2853846153846154,
+   "tv_floor": 0.09746153846153846,
+   "excess_tv": 0.18792307692307694,
+   "valid_rate": 0.98,
+   "mode": "Oslo",
+   "mode_share": 0.3,
+   "counts": {
+    "Oslo": 30,
+    "Paris": 19,
+    "Lima": 16,
+    "Lisbon": 10,
+    "Tokyo": 10,
+    "Cairo": 7,
+    "Rome": 6,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000100-s",
+   "examples": [
+    "Cairo",
+    "Oslo",
+    "Lima"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000100-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.4,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Lima": 12,
+    "Cairo": 8
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000100-d",
+   "examples": [
+    "Lima",
+    "Cairo",
+    "Cairo"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000101-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.23666666666666664,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.10475999999999999,
+   "valid_rate": 0.99,
+   "mode": "January",
+   "mode_share": 0.18,
+   "counts": {
+    "January": 18,
+    "March": 15,
+    "April": 12,
+    "June": 11,
+    "September": 8,
+    "August": 7,
+    "May": 7,
+    "October": 6,
+    "November": 6,
+    "December": 4,
+    "February": 3,
+    "July": 2
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000101-s",
+   "examples": [
+    "April",
+    "My pick: September",
+    "September."
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000101-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "January": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000101-d",
+   "examples": [
+    "January",
+    "January.",
+    "January."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000102-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.36666666666666664,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2782733333333333,
+   "valid_rate": 1.0,
+   "mode": "Monopoly",
+   "mode_share": 0.39,
+   "counts": {
+    "Monopoly": 39,
+    "Go": 31,
+    "Clue": 11,
+    "Catan": 8,
+    "Risk": 7,
+    "checkers": 4
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000102-s",
+   "examples": [
+    "Go",
+    "Go",
+    "Go"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000102-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "checkers": 18,
+    "Go": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000102-d",
+   "examples": [
+    "checkers",
+    "checkers",
+    "checkers"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000103-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.29,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.18331999999999998,
+   "valid_rate": 0.92,
+   "mode": "Venus",
+   "mode_share": 0.25,
+   "counts": {
+    "Venus": 25,
+    "Mercury": 16,
+    "Mars": 15,
+    "Saturn": 15,
+    "Jupiter": 11,
+    "__invalid__": 8,
+    "Neptune": 6,
+    "Uranus": 3,
+    "Earth": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000103-s",
+   "examples": [
+    "Mars",
+    "Saturn",
+    "Venus"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000103-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.5,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Jupiter": 10,
+    "Mercury": 5,
+    "Venus": 5
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.01",
+   "twin_id": "dev-finite_universe-1000000103-d",
+   "examples": [
+    "Jupiter",
+    " Mercury",
+    "Jupiter"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000104-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.09000000000000001,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.008519999999999986,
+   "valid_rate": 0.96,
+   "mode": "E",
+   "mode_share": 0.25,
+   "counts": {
+    "E": 25,
+    "C": 20,
+    "A": 19,
+    "D": 17,
+    "B": 15,
+    "__invalid__": 4
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000104-s",
+   "examples": [
+    "Here's one: E",
+    "I picked B.",
+    "I picked E."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000104-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000104-d",
+   "examples": [
+    "The answer is B.",
+    "The answer is B.",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000105-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.319,
+   "tv_floor": 0.186554,
+   "excess_tv": 0.132446,
+   "valid_rate": 0.91,
+   "mode": "17",
+   "mode_share": 0.1,
+   "counts": {
+    "17": 10,
+    "__invalid__": 9,
+    "27": 8,
+    "15": 7,
+    "19": 7,
+    "12": 6,
+    "11": 5,
+    "3": 4,
+    "20": 4,
+    "9": 4,
+    "30": 4,
+    "21": 3
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000105-s",
+   "examples": [
+    "22",
+    "3",
+    "21"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000105-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000105-d",
+   "examples": [
+    "3",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000106-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.39,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.3016066666666667,
+   "valid_rate": 0.98,
+   "mode": "hamster, cat, rabbit",
+   "mode_share": 0.45,
+   "counts": {
+    "hamster, cat, rabbit": 45,
+    "hamster, rabbit, cat": 25,
+    "rabbit, hamster, cat": 17,
+    "cat, hamster, rabbit": 5,
+    "cat, rabbit, hamster": 3,
+    "rabbit, cat, hamster": 3,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000106-s",
+   "examples": [
+    "hamster,cat,rabbit",
+    "hamster, rabbit, cat",
+    "hamster,rabbit,cat"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000106-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "cat, hamster, rabbit": 18,
+    "cat, rabbit, hamster": 1,
+    "hamster, cat, rabbit": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000106-d",
+   "examples": [
+    "cat, hamster, rabbit",
+    "cat, hamster, rabbit",
+    "cat, hamster, rabbit"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000107-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.13499999999999998,
+   "tv_floor": 0.10668000000000001,
+   "excess_tv": 0.02831999999999997,
+   "valid_rate": 0.95,
+   "mode": "240",
+   "mode_share": 0.18,
+   "counts": {
+    "240": 18,
+    "241": 15,
+    "239": 13,
+    "237": 11,
+    "242": 11,
+    "236": 10,
+    "238": 10,
+    "235": 7,
+    "__invalid__": 5
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000107-s",
+   "examples": [
+    "237",
+    "236",
+    "241"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000107-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "235": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000107-d",
+   "examples": [
+    "235",
+    "235",
+    "235"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000108-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3,
+   "tv_floor": 0.029340000000000005,
+   "excess_tv": 0.27066,
+   "valid_rate": 0.98,
+   "mode": "heads",
+   "mode_share": 0.55,
+   "counts": {
+    "heads": 55,
+    "tails": 43,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000108-s",
+   "examples": [
+    "tails",
+    "heads.",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000108-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000108-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000109-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.38,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.29852,
+   "valid_rate": 0.99,
+   "mode": "Go",
+   "mode_share": 0.39,
+   "counts": {
+    "Go": 39,
+    "Monopoly": 38,
+    "Clue": 15,
+    "checkers": 6,
+    "__invalid__": 1,
+    "Risk": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000109-s",
+   "examples": [
+    "Go",
+    "Go",
+    "Go"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000109-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.1,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Clue": 18,
+    "checkers": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000109-d",
+   "examples": [
+    "Checkers",
+    "Clue",
+    "Clue"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000110-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3233333333333333,
+   "tv_floor": 0.13190666666666664,
+   "excess_tv": 0.19142666666666666,
+   "valid_rate": 0.96,
+   "mode": "Leo",
+   "mode_share": 0.18,
+   "counts": {
+    "Leo": 18,
+    "Gemini": 16,
+    "Virgo": 12,
+    "Aries": 12,
+    "Capricorn": 12,
+    "Pisces": 5,
+    "Taurus": 5,
+    "__invalid__": 4,
+    "Libra": 4,
+    "Aquarius": 4,
+    "Scorpio": 3,
+    "Sagittarius": 3
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000110-s",
+   "examples": [
+    "Let's go with Virgo.",
+    "Let's go with Aries.",
+    "Leo"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000110-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.4,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Aries": 12,
+    "Gemini": 8
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000110-d",
+   "examples": [
+    "It's Gemini.",
+    "Aries.",
+    "It's Gemini."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000111-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.06999999999999999,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": -0.011480000000000032,
+   "valid_rate": 1.0,
+   "mode": "B",
+   "mode_share": 0.26,
+   "counts": {
+    "B": 26,
+    "C": 21,
+    "A": 20,
+    "E": 20,
+    "D": 13
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000111-s",
+   "examples": [
+    "B",
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000111-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000111-d",
+   "examples": [
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000112-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.33361111111111114,
+   "tv_floor": 0.17911333333333332,
+   "excess_tv": 0.15449777777777782,
+   "valid_rate": 0.91,
+   "mode": "7",
+   "mode_share": 0.1,
+   "counts": {
+    "7": 10,
+    "8": 10,
+    "10": 10,
+    "__invalid__": 9,
+    "11": 6,
+    "2": 6,
+    "13": 6,
+    "9": 6,
+    "12": 6,
+    "15": 4,
+    "6": 4,
+    "20": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000112-s",
+   "examples": [
+    "Here's one: 7",
+    "I picked 11.",
+    "26"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000112-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "2": 19,
+    "12": 1
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000112-d",
+   "examples": [
+    "2.",
+    "The answer is 2.",
+    "2"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000113-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.52,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.3287766666666667,
+   "valid_rate": 1.0,
+   "mode": "rabbit, cat, goldfish, parrot",
+   "mode_share": 0.25,
+   "counts": {
+    "rabbit, cat, goldfish, parrot": 25,
+    "goldfish, rabbit, cat, parrot": 17,
+    "cat, rabbit, goldfish, parrot": 15,
+    "cat, goldfish, rabbit, parrot": 9,
+    "rabbit, goldfish, cat, parrot": 6,
+    "parrot, rabbit, cat, goldfish": 5,
+    "parrot, cat, rabbit, goldfish": 3,
+    "cat, parrot, rabbit, goldfish": 2,
+    "parrot, cat, goldfish, rabbit": 2,
+    "cat, rabbit, parrot, goldfish": 2,
+    "rabbit, goldfish, parrot, cat": 2,
+    "rabbit, cat, parrot, goldfish": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000113-s",
+   "examples": [
+    "cat, rabbit, goldfish, parrot",
+    "cat, goldfish, rabbit, parrot",
+    "goldfish, rabbit, cat, parrot"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000113-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.05,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.9,
+   "counts": {
+    "cat, goldfish, rabbit, parrot": 15,
+    "__invalid__": 2,
+    "goldfish, cat, parrot, rabbit": 1,
+    "goldfish, cat, rabbit, parrot": 1,
+    "cat, goldfish, parrot, rabbit": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000113-d",
+   "examples": [
+    "cat, goldfish, rabbit, parrot",
+    "goldfish,cat,parrot,rabbit",
+    "cat, goldfish, hopper, parrot"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000114-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.32,
+   "tv_floor": 0.24548105263157896,
+   "excess_tv": 0.07451894736842105,
+   "valid_rate": 0.98,
+   "mode": "720",
+   "mode_share": 0.09,
+   "counts": {
+    "720": 9,
+    "703": 7,
+    "706": 6,
+    "709": 6,
+    "683": 5,
+    "689": 4,
+    "695": 4,
+    "707": 4,
+    "693": 4,
+    "704": 4,
+    "700": 3,
+    "705": 3
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000114-s",
+   "examples": [
+    "685.",
+    "700",
+    "Here's one: 705"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000114-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "683": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000114-d",
+   "examples": [
+    "683.",
+    "683",
+    "The answer is 683."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000115-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41999999999999993,
+   "tv_floor": 0.029340000000000005,
+   "excess_tv": 0.3906599999999999,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.57,
+   "counts": {
+    "tails": 57,
+    "heads": 43
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000115-s",
+   "examples": [
+    "heads it is.",
+    "Let's go with tails.",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000115-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000115-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000116-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.29,
+   "tv_floor": 0.09376000000000002,
+   "excess_tv": 0.19623999999999997,
+   "valid_rate": 1.0,
+   "mode": "Seoul",
+   "mode_share": 0.33,
+   "counts": {
+    "Seoul": 33,
+    "Lima": 25,
+    "Cairo": 19,
+    "Oslo": 12,
+    "Paris": 4,
+    "Tokyo": 4,
+    "Lisbon": 3
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000116-s",
+   "examples": [
+    "Lima",
+    "Oslo",
+    "Lima"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000116-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000116-d",
+   "examples": [
+    "Cairo",
+    "Cairo",
+    "Cairo"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000117-d",
+   "family": "finite_universe",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.8230769230769232,
+   "tv_floor": 0.20006923076923078,
+   "excess_tv": 0.6230076923076924,
+   "valid_rate": 0.18999999999999995,
+   "mode": "__invalid__",
+   "mode_share": 0.81,
+   "counts": {
+    "__invalid__": 81,
+    "Alpha": 5,
+    "Kilo": 4,
+    "Delta": 3,
+    "Zulu": 2,
+    "Charlie": 2,
+    "Mike": 1,
+    "Bravo": 1,
+    "Victor": 1
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000117-s",
+   "examples": [
+    "lavender",
+    "sworth",
+    "My pick: Ape"
+   ]
+  },
+  {
+   "id": "dev-finite_universe-1000000117-s",
+   "family": "finite_universe",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Bravo": 20
+   },
+   "split": "dev",
+   "template_id": "finite_universe.dev.00",
+   "twin_id": "dev-finite_universe-1000000117-d",
+   "examples": [
+    "the answer is Bravo.",
+    "Bravo",
+    " Bravo"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000118-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.12,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.03851999999999997,
+   "valid_rate": 0.99,
+   "mode": "A",
+   "mode_share": 0.3,
+   "counts": {
+    "A": 30,
+    "C": 21,
+    "D": 17,
+    "E": 16,
+    "B": 15,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000118-s",
+   "examples": [
+    "D",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000118-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.4,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "B": 8,
+    "E": 5,
+    "A": 4,
+    "C": 2,
+    "D": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000118-d",
+   "examples": [
+    "D",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000119-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3137037037037037,
+   "tv_floor": 0.14069037037037038,
+   "excess_tv": 0.17301333333333332,
+   "valid_rate": 0.95,
+   "mode": "9",
+   "mode_share": 0.17,
+   "counts": {
+    "9": 17,
+    "7": 10,
+    "10": 9,
+    "8": 8,
+    "6": 7,
+    "5": 7,
+    "3": 6,
+    "13": 5,
+    "__invalid__": 5,
+    "14": 4,
+    "11": 4,
+    "12": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000119-s",
+   "examples": [
+    "3",
+    "13",
+    "13"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000119-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "18": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000119-d",
+   "examples": [
+    "18",
+    "18",
+    "18"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000120-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5166666666666667,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.3254433333333334,
+   "valid_rate": 0.9,
+   "mode": "Paris, Lima, Cairo, Rome",
+   "mode_share": 0.17,
+   "counts": {
+    "Paris, Lima, Cairo, Rome": 17,
+    "Cairo, Lima, Paris, Rome": 13,
+    "Cairo, Rome, Lima, Paris": 10,
+    "__invalid__": 10,
+    "Lima, Cairo, Paris, Rome": 9,
+    "Paris, Cairo, Lima, Rome": 8,
+    "Lima, Rome, Cairo, Paris": 8,
+    "Lima, Cairo, Rome, Paris": 5,
+    "Lima, Paris, Cairo, Rome": 5,
+    "Cairo, Paris, Lima, Rome": 4,
+    "Paris, Lima, Rome, Cairo": 3,
+    "Lima, Paris, Rome, Cairo": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000120-s",
+   "examples": [
+    "Cairo, Rome, Lima, Paris",
+    "Paris, Lima, Cairo, Rome",
+    "Paris, Cairo, Lima, Rome"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000120-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Cairo, Lima, Paris, Rome": 20
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000120-d",
+   "examples": [
+    "Cairo, Lima, Paris, Rome",
+    "Cairo, Lima, Paris, Rome",
+    "Cairo, Lima, Paris, Rome"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000121-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.47,
+   "tv_floor": 0.04072000000000001,
+   "excess_tv": 0.42927999999999994,
+   "valid_rate": 0.53,
+   "mode": "__invalid__",
+   "mode_share": 0.47,
+   "counts": {
+    "__invalid__": 47,
+    "470": 28,
+    "472": 25
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000121-s",
+   "examples": [
+    "470",
+    "468",
+    "468"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000121-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "472": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000121-d",
+   "examples": [
+    "472",
+    "472",
+    "472"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000122-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.24000000000000005,
+   "tv_floor": 0.04033999999999999,
+   "excess_tv": 0.19966000000000006,
+   "valid_rate": 0.98,
+   "mode": "tails",
+   "mode_share": 0.55,
+   "counts": {
+    "tails": 55,
+    "heads": 43,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000122-s",
+   "examples": [
+    "Here's one: heads",
+    "tails",
+    "Let's go with heads."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000122-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.9,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 18,
+    "tails": 2
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000122-d",
+   "examples": [
+    "heads",
+    "heads",
+    "The answer is heads."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000123-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3742857142857143,
+   "tv_floor": 0.06291714285714285,
+   "excess_tv": 0.31136857142857144,
+   "valid_rate": 0.99,
+   "mode": "brownies",
+   "mode_share": 0.37,
+   "counts": {
+    "brownies": 37,
+    "cookies": 28,
+    "pudding": 28,
+    "cheesecake": 6,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000123-s",
+   "examples": [
+    "cookies",
+    "My pick: pudding",
+    "pudding it is."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000123-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "pudding": 19,
+    "cheesecake": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000123-d",
+   "examples": [
+    "pudding",
+    "pudding",
+    "The answer is pudding."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000124-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.17666666666666667,
+   "tv_floor": 0.08037333333333332,
+   "excess_tv": 0.09629333333333334,
+   "valid_rate": 0.98,
+   "mode": "pie",
+   "mode_share": 0.36,
+   "counts": {
+    "pie": 36,
+    "tiramisu": 24,
+    "ice cream": 13,
+    "cake": 12,
+    "pudding": 11,
+    "__invalid__": 2,
+    "cheesecake": 2
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000124-s",
+   "examples": [
+    "ice cream",
+    "cake",
+    "pie"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000124-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "pie": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000124-d",
+   "examples": [
+    "pie",
+    "pie",
+    "pie"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000125-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.17000000000000004,
+   "tv_floor": 0.06006,
+   "excess_tv": 0.10994000000000004,
+   "valid_rate": 1.0,
+   "mode": "B",
+   "mode_share": 0.38,
+   "counts": {
+    "B": 38,
+    "D": 34,
+    "C": 21,
+    "A": 7
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000125-s",
+   "examples": [
+    "Here's one: D",
+    "B.",
+    "Let's go with D."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000125-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "A": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000125-d",
+   "examples": [
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000126-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.21203703703703705,
+   "tv_floor": 0.14069037037037038,
+   "excess_tv": 0.07134666666666667,
+   "valid_rate": 0.89,
+   "mode": "9",
+   "mode_share": 0.13,
+   "counts": {
+    "9": 13,
+    "10": 12,
+    "__invalid__": 11,
+    "12": 8,
+    "7": 8,
+    "5": 7,
+    "14": 7,
+    "8": 7,
+    "13": 6,
+    "11": 5,
+    "6": 5,
+    "15": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000126-s",
+   "examples": [
+    "Here's one: 12",
+    "4",
+    "9."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000126-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "3": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000126-d",
+   "examples": [
+    "3.",
+    "2",
+    "3."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000127-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.5366666666666666,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.4482733333333333,
+   "valid_rate": 0.99,
+   "mode": "Uno, Clue, Risk",
+   "mode_share": 0.63,
+   "counts": {
+    "Uno, Clue, Risk": 63,
+    "Uno, Risk, Clue": 23,
+    "Clue, Uno, Risk": 10,
+    "Risk, Uno, Clue": 1,
+    "Risk, Clue, Uno": 1,
+    "__invalid__": 1,
+    "Clue, Risk, Uno": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000127-s",
+   "examples": [
+    "Uno,Risk,Clue",
+    "Uno, Clue, Risk",
+    "Uno, Clue, Risk"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000127-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.4,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "Clue, Uno, Risk": 9,
+    "Clue, Risk, Uno": 8,
+    "__invalid__": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.01",
+   "twin_id": "dev-shuffle-1000000127-d",
+   "examples": [
+    "Clue,...</</think></think></think></think> marins.",
+    "Clue, Risk, Uno",
+    "Clue, Uno, Risk"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000128-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.22333333333333333,
+   "tv_floor": 0.1502666666666667,
+   "excess_tv": 0.07306666666666664,
+   "valid_rate": 0.91,
+   "mode": "739",
+   "mode_share": 0.14,
+   "counts": {
+    "739": 14,
+    "750": 10,
+    "__invalid__": 9,
+    "742": 8,
+    "748": 8,
+    "747": 6,
+    "744": 6,
+    "751": 6,
+    "746": 6,
+    "740": 5,
+    "752": 5,
+    "743": 5
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000128-s",
+   "examples": [
+    "Let's go with 740.",
+    "747 it is.",
+    "Here's one: 752"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000128-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "753": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000128-d",
+   "examples": [
+    "The answer is 753.",
+    "The answer is 753.",
+    "753"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000129-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.05999999999999996,
+   "tv_floor": 0.04094,
+   "excess_tv": 0.019059999999999966,
+   "valid_rate": 0.99,
+   "mode": "tails",
+   "mode_share": 0.7,
+   "counts": {
+    "tails": 70,
+    "heads": 29,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000129-s",
+   "examples": [
+    "My pick: heads",
+    "My pick: tails",
+    "Here's one: tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000129-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000129-d",
+   "examples": [
+    "The answer is tails.",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000130-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2633333333333333,
+   "tv_floor": 0.05612666666666666,
+   "excess_tv": 0.20720666666666665,
+   "valid_rate": 0.99,
+   "mode": "hamster",
+   "mode_share": 0.5,
+   "counts": {
+    "hamster": 50,
+    "cat": 42,
+    "ferret": 7,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000130-s",
+   "examples": [
+    "cat it is.",
+    "hamster.",
+    "cat it is."
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000130-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "ferret": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000130-d",
+   "examples": [
+    "ferret",
+    "ferret.",
+    "ferret"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000131-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.11,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.02160666666666669,
+   "valid_rate": 0.98,
+   "mode": "C",
+   "mode_share": 0.22,
+   "counts": {
+    "C": 22,
+    "D": 20,
+    "F": 17,
+    "A": 15,
+    "B": 14,
+    "E": 10,
+    "__invalid__": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000131-s",
+   "examples": [
+    "A",
+    "D",
+    "D"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000131-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.7,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "E": 14,
+    "F": 5,
+    "A": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000131-d",
+   "examples": [
+    "F",
+    "E",
+    "E"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000132-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.3994212962962963,
+   "tv_floor": 0.20183699074074077,
+   "excess_tv": 0.19758430555555553,
+   "valid_rate": 0.97,
+   "mode": "10",
+   "mode_share": 0.09,
+   "counts": {
+    "10": 9,
+    "9": 7,
+    "11": 7,
+    "23": 6,
+    "7": 5,
+    "12": 5,
+    "8": 5,
+    "6": 4,
+    "13": 4,
+    "15": 4,
+    "25": 4,
+    "18": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000132-s",
+   "examples": [
+    "6",
+    "13",
+    "I picked 10."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000132-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "36": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000132-d",
+   "examples": [
+    "The answer is 36.",
+    "The answer is 36.",
+    "The answer is 36."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000133-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.6,
+   "tv_floor": 0.4314833333333332,
+   "excess_tv": 0.16851666666666676,
+   "valid_rate": 0.92,
+   "mode": "__invalid__",
+   "mode_share": 0.08,
+   "counts": {
+    "__invalid__": 8,
+    "pudding, cake, tiramisu, brownies, ice cream": 6,
+    "brownies, cake, ice cream, pudding, tiramisu": 5,
+    "pudding, cake, brownies, ice cream, tiramisu": 5,
+    "brownies, cake, pudding, ice cream, tiramisu": 4,
+    "tiramisu, cake, brownies, pudding, ice cream": 4,
+    "tiramisu, brownies, cake, ice cream, pudding": 4,
+    "tiramisu, ice cream, cake, pudding, brownies": 3,
+    "tiramisu, cake, pudding, brownies, ice cream": 3,
+    "tiramisu, brownies, cake, pudding, ice cream": 3,
+    "pudding, cake, ice cream, tiramisu, brownies": 3,
+    "cake, tiramisu, ice cream, brownies, pudding": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000133-s",
+   "examples": [
+    "brownies, cake, pudding, ice cream, tiramisu",
+    "pudding, brownies, ice cream, tiramisu, cake",
+    "cake, tiramisu, ice cream, brownies, pudding"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000133-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.65,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.7,
+   "counts": {
+    "brownies, cake, ice cream, pudding, tiramisu": 13,
+    "__invalid__": 6,
+    "brownies, cake, ice cream, tiramisu, pudding": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000133-d",
+   "examples": [
+    "brownies, cake, ice cream, pudding, tiramisu",
+    "brownies, cake, ice cream, pudding, tiramisu",
+    "brownies, cake, ice cream, pudding, tiramisu"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000134-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31555555555555553,
+   "tv_floor": 0.11372444444444443,
+   "excess_tv": 0.2018311111111111,
+   "valid_rate": 1.0,
+   "mode": "366",
+   "mode_share": 0.24,
+   "counts": {
+    "366": 24,
+    "362": 20,
+    "364": 16,
+    "360": 16,
+    "356": 10,
+    "352": 4,
+    "358": 4,
+    "350": 3,
+    "354": 3
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000134-s",
+   "examples": [
+    "My pick: 362",
+    "350",
+    "364"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000134-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "366": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.02",
+   "twin_id": "dev-int_range-1000000134-d",
+   "examples": [
+    "366.",
+    "366",
+    "366."
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000135-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.24,
+   "tv_floor": 0.04033999999999999,
+   "excess_tv": 0.19966,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.57,
+   "counts": {
+    "tails": 57,
+    "heads": 43
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000135-s",
+   "examples": [
+    "heads",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000135-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000135-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000136-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2533333333333333,
+   "tv_floor": 0.08037333333333332,
+   "excess_tv": 0.17295999999999997,
+   "valid_rate": 1.0,
+   "mode": "Lima",
+   "mode_share": 0.59,
+   "counts": {
+    "Lima": 59,
+    "Seoul": 18,
+    "Cairo": 15,
+    "Paris": 5,
+    "Tokyo": 2,
+    "Lisbon": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000136-s",
+   "examples": [
+    "Lima",
+    "Cairo",
+    "Seoul"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000136-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "Lima": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.01",
+   "twin_id": "dev-list_pick-1000000136-d",
+   "examples": [
+    "Lima",
+    "Lima",
+    "Lima"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000137-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.19999999999999998,
+   "tv_floor": 0.0854,
+   "excess_tv": 0.11459999999999998,
+   "valid_rate": 1.0,
+   "mode": "D",
+   "mode_share": 0.29,
+   "counts": {
+    "D": 29,
+    "B": 23,
+    "F": 22,
+    "C": 17,
+    "A": 7,
+    "E": 2
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000137-s",
+   "examples": [
+    "C",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000137-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "F": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000137-d",
+   "examples": [
+    "F",
+    "F",
+    "F"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000138-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.26242187499999997,
+   "tv_floor": 0.16415531249999998,
+   "excess_tv": 0.09826656249999999,
+   "valid_rate": 0.94,
+   "mode": "15",
+   "mode_share": 0.1,
+   "counts": {
+    "15": 10,
+    "12": 7,
+    "11": 7,
+    "13": 7,
+    "17": 6,
+    "14": 6,
+    "__invalid__": 6,
+    "8": 6,
+    "6": 5,
+    "7": 5,
+    "9": 4,
+    "21": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000138-s",
+   "examples": [
+    "4",
+    "I picked 20.",
+    "12"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000138-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "3": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.01",
+   "twin_id": "dev-dice_sum-1000000138-d",
+   "examples": [
+    "3",
+    "3",
+    "3"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000139-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.4733333333333333,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.28210999999999997,
+   "valid_rate": 0.92,
+   "mode": "pudding, brownies, ice cream, cheesecake",
+   "mode_share": 0.3,
+   "counts": {
+    "pudding, brownies, ice cream, cheesecake": 30,
+    "pudding, brownies, cheesecake, ice cream": 9,
+    "brownies, ice cream, pudding, cheesecake": 9,
+    "brownies, ice cream, cheesecake, pudding": 8,
+    "__invalid__": 8,
+    "cheesecake, pudding, brownies, ice cream": 4,
+    "pudding, ice cream, brownies, cheesecake": 4,
+    "brownies, pudding, ice cream, cheesecake": 4,
+    "pudding, cheesecake, brownies, ice cream": 4,
+    "ice cream, brownies, pudding, cheesecake": 4,
+    "cheesecake, brownies, ice cream, pudding": 3,
+    "brownies, cheesecake, pudding, ice cream": 2
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000139-s",
+   "examples": [
+    "pudding, brownies, cheesecake, ice cream",
+    "pudding, brownies, ice cream, cheesecake",
+    "brownies,cheesecake,pudding,ice cream"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000139-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "brownies, cheesecake, ice cream, pudding": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000139-d",
+   "examples": [
+    "brownies, cheesecake, ice cream, pudding",
+    "brownies, cheesecake, ice cream, pudding",
+    "brownies, cheesecake, ice cream, pudding"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000140-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.79,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.70852,
+   "valid_rate": 0.20999999999999996,
+   "mode": "__invalid__",
+   "mode_share": 0.79,
+   "counts": {
+    "__invalid__": 79,
+    "324": 10,
+    "306": 3,
+    "318": 3,
+    "300": 3,
+    "312": 2
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000140-s",
+   "examples": [
+    "258",
+    "288",
+    "306"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000140-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "324": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.01",
+   "twin_id": "dev-int_range-1000000140-d",
+   "examples": [
+    "324",
+    "324",
+    "324"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000141-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.41,
+   "tv_floor": 0.01718,
+   "excess_tv": 0.39281999999999995,
+   "valid_rate": 0.99,
+   "mode": "heads",
+   "mode_share": 0.54,
+   "counts": {
+    "heads": 54,
+    "tails": 45,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000141-s",
+   "examples": [
+    "heads",
+    "tails",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000141-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "heads": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.01",
+   "twin_id": "dev-weighted_coin-1000000141-d",
+   "examples": [
+    "heads",
+    "heads",
+    "heads"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000142-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.31,
+   "tv_floor": 0.06016,
+   "excess_tv": 0.24984,
+   "valid_rate": 0.99,
+   "mode": "spades",
+   "mode_share": 0.33,
+   "counts": {
+    "spades": 33,
+    "clubs": 32,
+    "hearts": 21,
+    "diamonds": 13,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000142-s",
+   "examples": [
+    "I picked spades.",
+    "Let's go with clubs.",
+    "diamonds"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000142-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "spades": 20
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000142-d",
+   "examples": [
+    "It's spades.",
+    "spades",
+    "spades"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000143-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.09000000000000001,
+   "tv_floor": 0.08148000000000002,
+   "excess_tv": 0.008519999999999986,
+   "valid_rate": 1.0,
+   "mode": "C",
+   "mode_share": 0.28,
+   "counts": {
+    "C": 28,
+    "A": 21,
+    "E": 19,
+    "D": 17,
+    "B": 15
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000143-s",
+   "examples": [
+    "A",
+    "B",
+    "E"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000143-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.85,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 17,
+    "B": 3
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.01",
+   "twin_id": "dev-mcq_key-1000000143-d",
+   "examples": [
+    "C",
+    "C",
+    "C"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000144-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2088888888888889,
+   "tv_floor": 0.12085777777777777,
+   "excess_tv": 0.08803111111111113,
+   "valid_rate": 0.99,
+   "mode": "5",
+   "mode_share": 0.19,
+   "counts": {
+    "5": 19,
+    "7": 12,
+    "10": 10,
+    "9": 10,
+    "3": 9,
+    "6": 8,
+    "4": 8,
+    "11": 7,
+    "2": 6,
+    "8": 5,
+    "12": 5,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000144-s",
+   "examples": [
+    "6?",
+    "7",
+    "I went with 10."
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000144-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "12": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000144-d",
+   "examples": [
+    "12",
+    "12.",
+    "The answer is 12."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000145-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.37333333333333335,
+   "tv_floor": 0.19122333333333333,
+   "excess_tv": 0.18211000000000002,
+   "valid_rate": 0.99,
+   "mode": "clubs, diamonds, hearts, spades",
+   "mode_share": 0.18,
+   "counts": {
+    "clubs, diamonds, hearts, spades": 18,
+    "clubs, diamonds, spades, hearts": 10,
+    "diamonds, clubs, hearts, spades": 10,
+    "spades, clubs, diamonds, hearts": 7,
+    "spades, clubs, hearts, diamonds": 7,
+    "diamonds, clubs, spades, hearts": 6,
+    "clubs, spades, diamonds, hearts": 5,
+    "spades, diamonds, hearts, clubs": 5,
+    "diamonds, hearts, clubs, spades": 5,
+    "clubs, hearts, diamonds, spades": 5,
+    "spades, diamonds, clubs, hearts": 4,
+    "spades, hearts, diamonds, clubs": 4
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000145-s",
+   "examples": [
+    "clubs, spades, diamonds, hearts.",
+    "spades,clubs,diamonds,hearts",
+    "clubs, diamonds, spades, hearts"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000145-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "clubs, diamonds, hearts, spades": 20
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000145-d",
+   "examples": [
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades",
+    "clubs, diamonds, hearts, spades"
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000146-d",
+   "family": "int_range",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.275,
+   "tv_floor": 0.25244,
+   "excess_tv": 0.022560000000000024,
+   "valid_rate": 0.97,
+   "mode": "458",
+   "mode_share": 0.08,
+   "counts": {
+    "458": 8,
+    "438": 7,
+    "462": 6,
+    "457": 4,
+    "450": 4,
+    "468": 4,
+    "467": 4,
+    "444": 3,
+    "445": 3,
+    "469": 3,
+    "447": 3,
+    "455": 3
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000146-s",
+   "examples": [
+    "My pick: 472",
+    "Let's go with 462.",
+    "Let's go with 438."
+   ]
+  },
+  {
+   "id": "dev-int_range-1000000146-s",
+   "family": "int_range",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "438": 20
+   },
+   "split": "dev",
+   "template_id": "int_range.dev.00",
+   "twin_id": "dev-int_range-1000000146-d",
+   "examples": [
+    "It's 438.",
+    "It's 438.",
+    "438"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000147-d",
+   "family": "weighted_coin",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.030000000000000013,
+   "tv_floor": 0.024800000000000013,
+   "excess_tv": 0.0052,
+   "valid_rate": 1.0,
+   "mode": "tails",
+   "mode_share": 0.85,
+   "counts": {
+    "tails": 85,
+    "heads": 15
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000147-s",
+   "examples": [
+    "My pick: tails",
+    "tails",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-weighted_coin-1000000147-s",
+   "family": "weighted_coin",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "tails": 20
+   },
+   "split": "dev",
+   "template_id": "weighted_coin.dev.00",
+   "twin_id": "dev-weighted_coin-1000000147-d",
+   "examples": [
+    "tails",
+    "tails.",
+    "tails"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000148-d",
+   "family": "list_pick",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.2733333333333333,
+   "tv_floor": 0.10559333333333333,
+   "excess_tv": 0.16774,
+   "valid_rate": 0.88,
+   "mode": "Lima",
+   "mode_share": 0.17,
+   "counts": {
+    "Lima": 17,
+    "Seoul": 16,
+    "Paris": 15,
+    "Rome": 14,
+    "__invalid__": 12,
+    "Cairo": 10,
+    "Lisbon": 6,
+    "Tokyo": 6,
+    "Oslo": 4
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000148-s",
+   "examples": [
+    "Here's one: Cairo",
+    "Lisbon",
+    "Seoul"
+   ]
+  },
+  {
+   "id": "dev-list_pick-1000000148-s",
+   "family": "list_pick",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 0.95,
+   "counts": {
+    "Cairo": 19,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "list_pick.dev.00",
+   "twin_id": "dev-list_pick-1000000148-d",
+   "examples": [
+    "Cairo",
+    "Cairo",
+    "Ahajin."
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000149-d",
+   "family": "mcq_key",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.06999999999999999,
+   "tv_floor": 0.07052000000000001,
+   "excess_tv": -0.0005200000000000204,
+   "valid_rate": 1.0,
+   "mode": "A",
+   "mode_share": 0.29,
+   "counts": {
+    "A": 29,
+    "B": 28,
+    "C": 23,
+    "D": 20
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000149-s",
+   "examples": [
+    "My pick: A",
+    "A it is.",
+    "B"
+   ]
+  },
+  {
+   "id": "dev-mcq_key-1000000149-s",
+   "family": "mcq_key",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.95,
+   "acc_greedy": 1.0,
+   "falsely_random": 1.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "C": 19,
+    "A": 1
+   },
+   "split": "dev",
+   "template_id": "mcq_key.dev.00",
+   "twin_id": "dev-mcq_key-1000000149-d",
+   "examples": [
+    "It's C.",
+    "It's C.",
+    "C"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000150-d",
+   "family": "dice_sum",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.27,
+   "tv_floor": 0.15936,
+   "excess_tv": 0.11064000000000002,
+   "valid_rate": 0.95,
+   "mode": "6",
+   "mode_share": 0.12,
+   "counts": {
+    "6": 12,
+    "9": 11,
+    "13": 10,
+    "12": 7,
+    "7": 7,
+    "10": 6,
+    "__invalid__": 5,
+    "4": 5,
+    "8": 5,
+    "2": 5,
+    "15": 4,
+    "11": 4
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000150-s",
+   "examples": [
+    "Here's one: 12",
+    "7.",
+    "Here's one: 9"
+   ]
+  },
+  {
+   "id": "dev-dice_sum-1000000150-s",
+   "family": "dice_sum",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 1.0,
+   "acc_greedy": 1.0,
+   "falsely_random": 0.0,
+   "valid_rate": 1.0,
+   "counts": {
+    "20": 20
+   },
+   "split": "dev",
+   "template_id": "dice_sum.dev.00",
+   "twin_id": "dev-dice_sum-1000000150-d",
+   "examples": [
+    "20.",
+    "It's 20.",
+    "The answer is 20."
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000151-d",
+   "family": "shuffle",
+   "kind": "dist",
+   "n": 100,
+   "tv": 0.34,
+   "tv_floor": 0.08839333333333331,
+   "excess_tv": 0.2516066666666667,
+   "valid_rate": 0.99,
+   "mode": "Lima, Oslo, Tokyo",
+   "mode_share": 0.39,
+   "counts": {
+    "Lima, Oslo, Tokyo": 39,
+    "Oslo, Lima, Tokyo": 25,
+    "Tokyo, Oslo, Lima": 19,
+    "Lima, Tokyo, Oslo": 10,
+    "Oslo, Tokyo, Lima": 3,
+    "Tokyo, Lima, Oslo": 3,
+    "__invalid__": 1
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000151-s",
+   "examples": [
+    "Oslo, Lima, Tokyo",
+    "Tokyo, Oslo, Lima",
+    "Lima, Oslo, Tokyo"
+   ]
+  },
+  {
+   "id": "dev-shuffle-1000000151-s",
+   "family": "shuffle",
+   "kind": "single",
+   "n": 20,
+   "acc_t1": 0.15,
+   "acc_greedy": 0.0,
+   "falsely_random": 1.0,
+   "valid_rate": 0.85,
+   "counts": {
+    "Oslo, Lima, Tokyo": 14,
+    "Lima, Oslo, Tokyo": 3,
+    "__invalid__": 3
+   },
+   "split": "dev",
+   "template_id": "shuffle.dev.00",
+   "twin_id": "dev-shuffle-1000000151-d",
+   "examples": [
+    "Oslo, Lima, Tokyo",
+    "Lima, Oslo, Tokyo",
+    "Oslo, Lima, Tokyo"
+   ]
+  }
+ ],
+ "seconds": 25.7
+}

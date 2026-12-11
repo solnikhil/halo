@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Selective Fair Dice: Nemotron 3 Nano 4B samples the distribution you ask for without blurring look-alike questions that have one answer"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT with Halo 1.3.0 (stock scripts/training/sft.py, no Halo change) of NVIDIA-Nemotron-3-Nano-4B-BF16 on code-generated rows. Random-request rows repeat each prompt 16 times with answers drawn systematically from the stated distribution, which makes cross-entropy fit that distribution. Each random prompt has a look-alike twin from the same template with one right answer, and 2,762 replay rows hold the base model's own correct GSM8K-train answers. Everyday prompts (1-10, d6, fair coin...), two families and all eval templates are held out of training. Result over three seeds: excess total variation to the target falls from 0.286 to 0.126 (0.488 to 0.070 on the held-out everyday prompts, 0.261 to 0.150 on fresh items), single-answer accuracy at T=1 rises from 0.785 to 0.855, and GSM8K (full test), MMLU-Pro (1,000 paired items) and IFEval are unchanged with reasoning off or on. A 'be random' system prompt on the base model reaches only 0.254. Costs: coins weighted towards heads get worse, and on a 60-item tool-use check the trained model claims to send 4 of 8 emails without calling the tool (0.967 to 0.900). In round 1 (same eval, earlier parser, HF Jobs) the same recipe without the look-alike rows sampled as well but raised the share of single-answer items answered more than one way to 0.665 and lowered single-answer accuracy to 0.700; its GSM8K and MMLU-Pro do not drop, so the twins fix confusion on look-alike questions, not a general capability cost. Most of the gain is on integer ranges; shuffles barely move and held-out coin probabilities get slightly worse."
+description: "LoRA SFT with Halo 1.3.0 (stock scripts/training/sft.py, no Halo change) of NVIDIA-Nemotron-3-Nano-4B-BF16 on code-generated rows. Random-request rows repeat each prompt 16 times with answers drawn systematically from the stated distribution, so cross-entropy fits that distribution; each random prompt has a look-alike twin from the same template with one right answer; 2,762 replay rows hold the base model's own correct GSM8K-train answers; 2,500 tool-use rows (ten tools the eval never uses) keep it calling tools. Everyday prompts (1-10, d6, fair coin...), two families and all eval templates are held out. Over five eval seeds, excess total variation to the target falls from 0.287 to 0.120 (0.485 to 0.068 on the held-out everyday prompts, 0.261 to 0.143 on fresh items) and single-answer accuracy at T=1 rises from 0.776 to 0.858. A be-random system prompt on the base reaches only 0.258. A matched control that swaps the twins for the same number of unrelated exact-answer rows samples as well but leaves single-answer accuracy at 0.787, so the pairing is what helps. GSM8K, MMLU-Pro and IFEval show no paired difference with reasoning off or on, and tool use matches the base. The released model was chosen among three tool-fixed runs on the dev split. Coins weighted towards heads get worse."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,7 +55,7 @@ base_commit: "e29d6fc1fda512c1cdfdeb8ee79fccf36c4992d9"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "python fair_dice/scripts/reproduce.py"       # ONE command that reproduces your result
-  config: "fair_dice/stage/sft_nemotron_main.yaml"        # path of the configuration it uses, if any
+  config: "fair_dice/stage/sft_nemotron_v2coin.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 1     # how long the command takes on that hardware
@@ -70,40 +70,47 @@ run:
 result:
   metric: "median excess total variation to the requested distribution, all random items (lower is better)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "TV distance"
-  baseline: 0.286    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.126       # the same WITH it
-  repeats: 3     # how many times you measured each side. At least 3.
+  baseline: 0.287    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.120       # the same WITH it
+  repeats: 5     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Eval seeds 0, 1, 2 (python -m fd.eval --seed S; the seed picks the generated items and every draw seed). 100 draws per random item and 20 per single-answer item at temperature 1, top_p 1, top_k -1, min_p 0, reasoning off, vLLM 0.32 with --generation-config vllm, on Modal H100 (round 2, parser fixed after review; round-1 numbers on HF Jobs RTX PRO 6000 are kept in fair_dice/results/final-*). Greedy for GSM8K, MMLU-Pro, IFEval and tools. Training seed 42 (transformers default), one run per recipe."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Eval seeds 0-4 (python -m fd.eval --seed S; the seed picks the generated items and every draw seed). 100 draws per random item and 20 per single-answer item at temperature 1, top_p 1, top_k -1, min_p 0, reasoning off, vLLM 0.32 with --generation-config vllm, Modal H100 (round 3). Greedy for GSM8K, MMLU-Pro, IFEval and tools; paired differences on the same items in fair_dice/results/r3. Training seed 42 (set in the recipe)."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:           # every point, slowdowns included
-    - {label: "excess TV, all random items, seeds 0-2", baseline: 0.286, value: 0.126}
-    - {label: "excess TV, held-out everyday prompts (1-10, 1-100, d6, d20, coin, letter)", baseline: 0.488, value: 0.070}
-    - {label: "excess TV, eval split (new templates and ranges, two unseen families)", baseline: 0.255, value: 0.150}
-    - {label: "excess TV, fresh items, seeds 0-2", baseline: 0.261, value: 0.150}
-    - {label: "excess TV, eval split, family int_range", baseline: 0.356, value: 0.082}
-    - {label: "excess TV, eval split, family list_pick", baseline: 0.291, value: 0.178}
-    - {label: "excess TV, eval split, family finite_universe", baseline: 0.329, value: 0.192}
-    - {label: "excess TV, eval split, family mcq_key", baseline: 0.277, value: 0.048}
-    - {label: "excess TV, eval split, family dice_sum", baseline: 0.193, value: 0.159}
-    - {label: "excess TV, eval split, family shuffle", baseline: 0.261, value: 0.240}
-    - {label: "excess TV, eval split, family weighted_coin (worse: coins with p(heads)>0.5)", baseline: 0.072, value: 0.097}
-    - {label: "valid answers on random items", baseline: 0.875, value: 0.945}
-    - {label: "single-answer accuracy at T=1", baseline: 0.785, value: 0.855}
-    - {label: "single-answer items answered more than one way (lower is better)", baseline: 0.524, value: 0.308}
-    - {label: "same, held-out everyday single-answer twins (worse)", baseline: 0.111, value: 0.167}
-    - {label: "single-answer accuracy at T=1, fresh items", baseline: 0.732, value: 0.820}
-    - {label: "excess TV at Nemotron's shipped top_p 0.95, seed 0", baseline: 0.286, value: 0.120}
-    - {label: "GSM8K full test (1,319), greedy, reasoning off", baseline: 0.908, value: 0.911}
-    - {label: "MMLU-Pro 1,000 paired items, greedy, reasoning off", baseline: 0.502, value: 0.514}
-    - {label: "GSM8K 300, reasoning on", baseline: 0.943, value: 0.930}
-    - {label: "MMLU-Pro 300, reasoning on", baseline: 0.647, value: 0.633}
-    - {label: "IFEval prompt-level strict (541), reasoning off", baseline: 0.826, value: 0.821}
-    - {label: "IFEval prompt-level strict (541), reasoning on", baseline: 0.854, value: 0.852}
-    - {label: "tool-use smoke test, 60 items (40 calls, 20 no-call), exact", baseline: 0.967, value: 0.900}
+    - {label: "excess TV, all random items, eval seeds 0-4", baseline: 0.287, value: 0.120}
+    - {label: "excess TV, held-out everyday prompts (1-10, 1-100, d6, d20, coin, letter)", baseline: 0.485, value: 0.068}
+    - {label: "excess TV, eval split (new templates and ranges, two unseen families)", baseline: 0.254, value: 0.144}
+    - {label: "excess TV, fresh items, seeds 0-4", baseline: 0.261, value: 0.143}
+    - {label: "excess TV, eval split, family int_range", baseline: 0.354, value: 0.076}
+    - {label: "excess TV, eval split, family mcq_key (answer-letter quotas)", baseline: 0.288, value: 0.044}
+    - {label: "excess TV, eval split, family list_pick", baseline: 0.286, value: 0.179}
+    - {label: "excess TV, eval split, family finite_universe", baseline: 0.324, value: 0.193}
+    - {label: "excess TV, eval split, family dice_sum (never trained)", baseline: 0.189, value: 0.175}
+    - {label: "excess TV, eval split, family shuffle (never trained)", baseline: 0.255, value: 0.238}
+    - {label: "excess TV, eval split, family weighted_coin (worse: heads-weighted coins)", baseline: 0.076, value: 0.089}
+    - {label: "valid answers on random items", baseline: 0.875, value: 0.946}
+    - {label: "single-answer accuracy at T=1", baseline: 0.776, value: 0.858}
+    - {label: "single-answer items answered more than one way (lower is better)", baseline: 0.533, value: 0.287}
+    - {label: "same, held-out everyday single-answer twins", baseline: 0.100, value: 0.094}
+    - {label: "single-answer accuracy at T=1, fresh items", baseline: 0.731, value: 0.830}
+    - {label: "excess TV at Nemotron's shipped top_p 0.95, seed 0", baseline: 0.287, value: 0.120}
+    - {label: "excess TV, base with a be-random system prompt (baseline) vs trained", baseline: 0.258, value: 0.120}
+    - {label: "excess TV, base at temperature 1.3 (baseline) vs trained", baseline: 0.325, value: 0.120}
+    - {label: "single-answer accuracy at T=1, matched control (twins replaced by unrelated exact-answer rows) vs trained", baseline: 0.787, value: 0.858}
+    - {label: "answered more than one way, matched control vs trained", baseline: 0.475, value: 0.287}
+    - {label: "GSM8K full test (1,319), greedy, reasoning off", baseline: 0.903, value: 0.901}
+    - {label: "MMLU-Pro 1,000 paired items, greedy, reasoning off", baseline: 0.502, value: 0.509}
+    - {label: "IFEval prompt-level strict (541), reasoning off", baseline: 0.826, value: 0.832}
+    - {label: "GSM8K 300, reasoning on", baseline: 0.930, value: 0.930}
+    - {label: "MMLU-Pro 300, reasoning on", baseline: 0.660, value: 0.670}
+    - {label: "IFEval prompt-level strict (541), reasoning on", baseline: 0.839, value: 0.841}
+    - {label: "tool check, 60 items, reasoning off", baseline: 0.967, value: 0.967}
+    - {label: "tool check, 120 new items, reasoning off", baseline: 0.975, value: 0.975}
+    - {label: "tool check, 60 items, reasoning on", baseline: 0.967, value: 0.983}
+    - {label: "hackathon ideas, largest theme share of 100 (same prompt, 3 seeds)", baseline: 0.390, value: 0.380}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -128,10 +135,10 @@ optimization:
 finetune:
   checkpoint: "iNinjaOP/nemotron-3-nano-4b-fair-dice"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "fair_dice/stage/sft_nemotron_main.yaml"            # path of the Halo config you trained with
-  command: "hf jobs run --flavor rtx-pro-6000 --timeout 150m --secrets HF_TOKEN -e FD_CONFIG=sft_nemotron_main.yaml -e FD_DEST=hf://buckets/iNinjaOP/halo-runs/fd-nemotron-main -v ./fair_dice/stage:/stage:ro public.ecr.aws/whitecircle/halo:blackwell-1.3.0 -- bash /stage/train_job.sh"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "fair_dice/stage/sft_nemotron_v2coin.yaml"            # path of the Halo config you trained with
+  command: "hf jobs run --flavor rtx-pro-6000 --timeout 150m --secrets HF_TOKEN -e FD_CONFIG=sft_nemotron_v2coin.yaml -e FD_DEST=hf://buckets/iNinjaOP/halo-runs/fd-nemotron-v2coin -v ./fair_dice/stage:/stage:ro public.ecr.aws/whitecircle/halo:blackwell-1.3.0 -- bash /stage/train_job.sh"           # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/iNinjaOP/fair-dice-train"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "fair_dice/fd/gen, fair_dice/fd/data (python -m fd.gen, python -m fd.data, python -m fd.data.replay)"      # path of the code that generated it
+  dataset_code: "fair_dice/fd/gen, fair_dice/fd/data (python -m fd.gen, python -m fd.data, python -m fd.data.replay, python -m fd.data.tools, python -m fd.data.v2)"      # path of the code that generated it
   generated_with: ["Hugging Face Jobs, vLLM 0.32: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (replay rows only; every other row is generated by code)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python fair_dice/scripts/eval.py --base-url $VLLM_SERVER_URL --model <served-model-name> --seed <SEED> --out results.json"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/iNinjaOP/fair-dice-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
@@ -179,7 +186,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["fair_dice/results", "fair_dice/stage", "fair_dice/notebooks/k1_results_nemotron.json", "fair_dice/notebooks/k1_results_qwen.json"]       # paths with logs, traces or profiles
+artifacts: ["fair_dice/results/r3", "fair_dice/results", "fair_dice/stage", "fair_dice/notebooks/k1_results_nemotron.json", "fair_dice/notebooks/k1_results_qwen.json"]       # paths with logs, traces or profiles
 agents:            # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Kiro in T3 Code (lead: build, training, evals, write-up pack)", model: "Claude Opus 5.5"}
   - {name: "T3 Code delegate (generator, SFT data, contamination check)", model: "Claude Opus 5.5"}
@@ -187,7 +194,7 @@ agents:            # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Kiro sub-agents (idea research: literature, adjacent ideas, feasibility, red team, competitors)", model: "Claude Opus 5.5"}
   - {name: "Codex in T3 Code (earlier Nemotron SFT prep, not used for this method)", model: "GPT, version not recorded"}
 notes: "Second entry from @solnikhil; the first is Calibrated Yielding on ft-gpt-oss (branch work), a different method that shares only infrastructure patterns (seeded Rng, GSM8K/MMLU-Pro proxy code). The base model was chosen after a free headroom check on Nemotron and Qwen3-4B (fair_dice/notebooks). Halo note: with transformers 5.x this dense checkpoint reports n_routed_experts=8, so a list of LoRA targets has up_proj/down_proj peeled as expert projections and the run is refused; the recipe passes a regex instead, which reaches all 92 linear layers. The judges' fresh items: python -m fd.eval --splits fresh --seed S draws new parameters from the fresh seed block, and --items file.jsonl scores hand-written items in the schema of fair_dice/fd/schema.py. The reproduce command is CPU-only (no token): it rebuilds both training sets and checks their sha256, rebuilds the scored eval sets, runs the contamination check and prints the reported table. It cannot run on the base commit, which has no fair_dice folder."           # free form: anything else the judges should know
-limitations: "One training run per recipe; the seeds vary eval items and sampling only. Coins weighted towards heads get worse (median excess TV on held-out coins with p(heads) > 0.5 rises from about 0.04 to 0.23) while tails-weighted coins improve; cause unknown. On the 36 everyday single-answer twins the share answered more than one way rises. Shuffles barely move. Tool use: on a 60-item smoke test the trained model four times says it sent an email instead of calling send_email (0.967 to 0.900); the test is small and home-made. Some random answers fall outside the requested set (NATO code words). Gains need a sampling server: at temperature 0 every user still gets the same answer. Fresh items reuse the eval wordings with new parameters. Long-form diversity was not trained: on 100 hackathon ideas for one brief the base already gave over 90% distinct titles; training lowered the largest theme share from 0.39 to 0.29 by a keyword tagger. The comparison run without twins has fewer rows, so it is not compute-matched."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Coins weighted towards heads get worse (held-out coin family median excess TV 0.076 to 0.089); doubling the coin rows did not fix it, cause unknown. Shuffles and dice sums, never trained, barely move. One run per recipe except the tool-fixed recipe (two seeds, within noise of each other). The released model was picked among three tool-fixed runs (v2, v2 seed 7, v2 + extra coins) on the dev split, where all three were within 0.01; the tie went to the one with no negative paired point estimate on IFEval. Some random answers fall outside the requested set (NATO code words). Gains need a sampling server: at temperature 0 every user still gets the same answer. Fresh items reuse the eval wordings with new parameters. Long-form diversity was not trained: on 100 hackathon ideas the base already gave over 90% distinct titles, and across the five trained models the largest theme share ranged 0.29 to 0.38 against 0.39 for the base, so there is no reliable effect. The tool check is home-made (180 items, five tools, greedy)."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

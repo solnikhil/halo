@@ -1,5 +1,48 @@
 # Writeup pack: Selective Fair Dice (ft-nemotron)
 
+## Round 3: the current numbers (use these)
+
+Five eval seeds, Modal H100, fixed parser; regression checks paired on the same items (every 95% interval includes 0).
+The released model is `v2coin`: round-1 rows + 2,500 tool-use rows on ten tools the eval never uses + 4,160 extra coin
+rows. It was picked among three tool-fixed runs (v2, v2 seed 7, v2coin) on the **dev** split, where all three were
+within 0.01; the tie went to the one with no negative paired IFEval estimate. A "be random" system prompt on the base
+reaches 0.258.
+
+| Measure | Base | v1 (no tool rows) | **Released (v2coin)** | Matched control |
+| --- | --- | --- | --- | --- |
+| Excess TV, all random items (0 = perfect) | 0.287 | 0.128 | **0.120** | 0.119 |
+| Excess TV, everyday prompts (never trained) | 0.485 | 0.071 | **0.068** | 0.066 |
+| Excess TV, eval split | 0.254 | 0.149 | **0.144** | 0.140 |
+| Excess TV, fresh items | 0.261 | 0.149 | **0.143** | 0.138 |
+| Single-answer accuracy at T=1 | 0.776 | 0.849 | **0.858** | 0.787 |
+| Answered more than one way | 0.533 | 0.315 | **0.287** | 0.475 |
+| Everyday twins answered more than one way | 0.100 | 0.144 | **0.094** | 0.106 |
+| Weighted coins (worse) | 0.076 | 0.105 | **0.089** | 0.098 |
+| GSM8K full, reasoning off | 0.903 | 0.913 | **0.901** | 0.909 |
+| MMLU-Pro 1,000, reasoning off | 0.502 | 0.520 | **0.509** | 0.514 |
+| IFEval, reasoning off | 0.826 | 0.826 | **0.832** | 0.806 |
+| GSM8K 300, reasoning on | 0.930 | 0.933 | **0.930** | 0.940 |
+| MMLU-Pro 300, reasoning on | 0.660 | 0.660 | **0.670** | 0.667 |
+| IFEval, reasoning on | 0.839 | 0.854 | **0.841** | 0.834 |
+| Tool check, 120 items | 0.975 | 0.867 | **0.975** | 0.975 |
+| Tool check, 60 items | 0.967 | 0.900 | **0.967** | 0.967 |
+| Hackathon ideas, largest theme share | 0.390 | 0.290 | **0.380** | 0.333 |
+
+Story points for the writeup:
+1. **v1 had a tool-use problem** (claimed "I've sent the email" without calling the tool on 9-10% of call items).
+   Tool rows on *different* tools fixed it completely (0 claimed actions; 97.5% on 120 items, same as base).
+2. **The matched control is the key causal result.** Replacing the twins with the same number of unrelated exact-answer
+   rows samples just as fairly but leaves look-alike accuracy at base level (0.787 vs 0.858). Pairing, not more exact
+   rows, is what fixes look-alike confusion.
+3. **Training is stable.** v2 at seed 42 and seed 7 agree within 0.01 on every sampling metric.
+4. **Still worse:** heads-weighted coins (doubling coin rows didn't fix it); shuffles barely move.
+5. **Hackathon ideas:** no reliable effect (trained models 0.29-0.38 largest theme share vs base 0.39). Report as a null result.
+
+---
+
+# Earlier rounds (kept for the record)
+
+
 Facts, numbers and an outline for Nikhil's writeup. The writeup itself must be in his own words (text generated in one
 go costs points). Every number here comes from files under `fair_dice/results`.
 

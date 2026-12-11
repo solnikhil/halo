@@ -17,7 +17,8 @@ TRAIN, EVAL = "iNinjaOP/fair-dice-train", "iNinjaOP/fair-dice-eval"
 def stage_train(d: Path):
     s = FD / "stage"
     for f in ("train_main.jsonl", "train_ablate.jsonl", "train_items.jsonl", "train_main.manifest.json",
-              "train_ablate.manifest.json"):
+              "train_ablate.manifest.json", "train_v2.jsonl", "train_v2coin.jsonl", "train_matched.jsonl",
+              "train_v2.manifest.json", "tool_rows.jsonl"):
         shutil.copy(s / f, d / f)
     shutil.copy(FD / "results/base-s0/base_replay_3000.json", d / "replay_gsm8k_base.jsonl")
     shutil.copy(FD / "cards/train_dataset.md", d / "README.md")
@@ -31,7 +32,7 @@ def stage_eval(d: Path):
                      ("fresh_s0.jsonl", "fresh_seed0.jsonl"), ("dev.jsonl", "dev.jsonl")):
         shutil.copy(s / src, d / "items" / dst)
     (d / "results").mkdir()
-    for sub in ("final-base", "final-main", "final-ablate", "extra"):
+    for sub in ("final-base", "final-main", "final-ablate", "extra", "round2", "r3"):
         if (FD / "results" / sub).exists():
             shutil.copytree(FD / "results" / sub, d / "results" / (sub.replace("final-", "")))
     for f in ("summary.json", "contamination.json"):

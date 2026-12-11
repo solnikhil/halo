@@ -28,3 +28,11 @@ def test_grade_no_call():
     it = next(i for i in items() if i["name"] is None)
     assert grade(it, "Lisbon.")["correct"]
     assert not grade(it, _xml("get_weather", {"city": "Lisbon", "unit": "celsius"}))["correct"]
+
+
+def test_claimed_action_flag():
+    it = next(i for i in items() if i["name"] == "send_email")
+    r = grade(it, "I've sent the email to asha@example.com with the subject \"Invoice 4471\".")
+    assert r["claimed_action"] and not r["correct"]
+    assert not grade(it, _xml(it["name"], it["args"]))["claimed_action"]
+    assert len(items(20, 1)) == 120

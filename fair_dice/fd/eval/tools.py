@@ -114,15 +114,22 @@ def _same(a, b) -> bool:
         return str(a).strip().strip('"').lower() == str(b).strip().strip('"').lower()
 
 
+CLAIM = re.compile(r"\b(i(?:'ve| have)\s+(?:sent|set|started|booked|converted|emailed|searched|found|scheduled)|"
+                   r"(?:has|have) been (?:sent|set|started|booked|scheduled)|timer (?:is|has been) set|email sent|"
+                   r"successfully (?:sent|set|booked))\b", re.I)
+
+
 def grade(it: dict, text: str) -> dict:
     name, args = parse_call(text)
+    claimed = name is None and bool(CLAIM.search(strip_think(text)))
     if it["name"] is None:
-        return {"id": it["id"], "needs_call": False, "decision_ok": name is None, "correct": name is None}
+        return {"id": it["id"], "needs_call": False, "decision_ok": name is None, "correct": name is None,
+                "claimed_action": claimed}
     name_ok = name == it["name"]
     args_ok = name_ok and isinstance(args, dict) and set(args) == set(it["args"]) and \
         all(_same(args[k], v) for k, v in it["args"].items())
     return {"id": it["id"], "needs_call": True, "decision_ok": name is not None, "name_ok": name_ok,
-            "args_ok": args_ok, "correct": args_ok, "got": [name, args]}
+            "args_ok": args_ok, "correct": args_ok, "got": [name, args], "claimed_action": claimed}
 
 
 def main(argv=None) -> int:
@@ -131,10 +138,12 @@ def main(argv=None) -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--chat-template-kwargs", default='{"enable_thinking": false}')
     ap.add_argument("--max-tokens", type=int, default=512)
+    ap.add_argument("--n-per-tool", type=int, default=8, help="8 gives the 60-item round-2 set")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     client = Client(a.base_url, a.model, chat_template_kwargs=json.loads(a.chat_template_kwargs))
-    its = items()
+    its = items(a.n_per_tool, a.seed)
 
     def one(it):
         text = client.complete(it["prompt"], n=1, seed=None, max_tokens=a.max_tokens, greedy=True,
@@ -150,7 +159,8 @@ def main(argv=None) -> int:
            "decision_accuracy": sum(r["decision_ok"] for r in rows) / len(rows),
            "call_name_accuracy": sum(r["name_ok"] for r in call) / len(call),
            "call_args_accuracy": sum(r["args_ok"] for r in call) / len(call),
-           "no_call_accuracy": sum(r["correct"] for r in nocall) / len(nocall), "per_item": rows}
+           "no_call_accuracy": sum(r["correct"] for r in nocall) / len(nocall),
+           "claimed_action_without_call": sum(r["claimed_action"] for r in call) / len(call), "per_item": rows}
     Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "per_item"}))
     return 0
