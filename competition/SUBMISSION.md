@@ -6,7 +6,7 @@
 - Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: none
+- Best-use tracks: modal
 - Team lead: @solnikhil
 - Branch of the public fork that holds the final code: fair-dice
 
