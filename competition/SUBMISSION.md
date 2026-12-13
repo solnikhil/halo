@@ -6,7 +6,7 @@
 - Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: modal
+- Best-use tracks: modal, openrouter
 - Team lead: @solnikhil
 - Branch of the public fork that holds the final code: fair-dice
 
@@ -55,6 +55,10 @@ training seed 42.
   (no difference significant at 5%, exact McNemar on the same items)
 - Tool check: 60 items 0.967 → 0.967, 120 new items 0.975 → 0.975, reasoning on 0.967 → 0.967
 
+Across both sets, all three judges counted more distinct ideas but rated individual replies lower. Utility depends on the judge. Qwen favored Fair Dice on both sets, Mistral found no clear change, and Gemini favored Fair Dice on curated prompts but the base model on held-out categories. All three agreed on the direction of the utility change for only 40 of 100 curated prompts and 52 of 150 held-out prompts.
+
+See `fair_dice/results/cross_judge` for both API passes, including Gemini via OpenRouter.
+
 ## How to reproduce
 
 ```bash
@@ -80,7 +84,7 @@ and Baldelli et al., arXiv 2605.11845 (training to match a target distribution).
 ## Limits
 
 Open-ended variety costs 0.2 to 0.6 quality points and makes replies shorter; one hackathon brief asked 100 times
-barely improves and leans on soil ideas. The open-ended numbers rest on one LLM judge. Single-answer look-alike items
+barely improves and leans on soil ideas. The original tables use Qwen; additional judges disagree on utility. Single-answer look-alike items
 are answered more than one way slightly more often than with the round-3 release. Heads-weighted coins get worse. Base
 and trained replies were sampled on different GPUs (H100 and RTX PRO 6000) with the same harness and seeds. The gains
 need sampling; at temperature 0 every user still gets the same answer.
