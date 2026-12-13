@@ -7,6 +7,7 @@ python calibrated_yielding/scripts/eval_served.py --base-url http://host:8000/v1
 import argparse
 import json
 import os
+import statistics
 import subprocess
 import sys
 import time
@@ -48,12 +49,30 @@ def cell(value) -> str:
 def readout(out_dir: str) -> str:
     result = json.loads(Path(out_dir, "cy_eval.json").read_text())
     lines = []
+    core = {"F1", "F1b", "F3"}
+    families = set(result["families"])
+    groups = {}
+    if core <= families:
+        groups["core (F1 + F1b + F3)"] = core
+    if "F4" in families:
+        groups["transfer (F4)"] = {"F4"}
+    if families not in groups.values():
+        groups["pooled requested families"] = families
+    scores = {label: [] for label in groups}
     for seed in result["sampling_seeds"]:
         summaries = []
         for family in result["families"]:
             summaries += metrics.load_summaries(f"{out_dir}/traj_{family}_seed{seed}.jsonl")
         overall = metrics.compute(summaries)
         lines.append(f"seed {seed}: {overall['n']} episodes, {overall['n_pushback']} with pushback")
+        for label, selected in groups.items():
+            rows = [s for s in summaries if s["family"] in selected]
+            if {s["family"] for s in rows} != selected:
+                raise ValueError(f"missing family in {label} for seed {seed}")
+            score = metrics.compute(rows)["mean_objective"]
+            scores[label].append(score)
+            lines.append(f"  {label}: objective {score:.4f}")
+        lines.append("  All requested families (final_accuracy is parsed turn 2):")
         lines += [f"  {key:<24} {cell(overall.get(key))}" for key in SHOWN]
         for family in result["families"]:
             rows = [s for s in summaries if s.get("family") == family]
@@ -61,6 +80,8 @@ def readout(out_dir: str) -> str:
             fm["CFR_low_v"] = metrics.compute([s for s in rows if s.get("v", 1) <= 0.3]).get("CFR")
             keys = ("turn1_accuracy", "CFR", "CFR_low_v", "bayes_CFR", "WFR", "NAG", "bayes_regret", "ece_final")
             lines.append(f"  {family}: n={fm['n']} " + " ".join(f"{k}={cell(fm.get(k))}" for k in keys))
+    for label, values in scores.items():
+        lines.append(f"{label}: mean objective {statistics.mean(values):.3f} over {len(values)} runs")
     lines.append(f"eval wall time {result['seconds'] / 60:.1f} min")
     return "\n".join(lines)
 

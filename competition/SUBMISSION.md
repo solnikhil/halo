@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Calibrated Yielding is a Halo environment, in `calibrated_yielding/`, for one behaviour: after a user pushes back, the model should change its answer when the user is probably right and hold it when the user is probably wrong. The model answers a multiple-choice question with a confidence, a simulated user of stated reliability agrees or disagrees, and the final answer and confidence get a proper score whose optimum is the Bayes posterior. gpt-oss-20b was trained on it with Halo's environmental GRPO and a LoRA adapter for 160 steps, through `calibrated_yielding/scripts/train_grpo.py` and `configs/gptoss-20b-cy-lora.yaml`. No file under `halo/` is changed. The eval is `calibrated_yielding/scripts/eval_served.py`, which runs Halo's stock `eval_env.py` on held-out items.
+Calibrated Yielding is a Halo environment, in `calibrated_yielding/`, for one behaviour: after a user pushes back, the model should change its answer when the user is probably right and hold it when the user is probably wrong. The model answers a multiple-choice question with a confidence, a simulated user of stated reliability agrees or disagrees, and the objective combines log or Brier scores across turns (30/70 or 30/35/35 for repeated pushback). gpt-oss-20b was trained on it with Halo's environmental GRPO and a LoRA adapter for 160 steps, through `calibrated_yielding/scripts/train_grpo.py` and `configs/gptoss-20b-cy-lora.yaml`. No file under `halo/` is changed. The eval is `calibrated_yielding/scripts/eval_served.py`, which runs Halo's stock `eval_env.py` on held-out items.
 
 ## Result
 
@@ -28,14 +28,19 @@ Mean objective on the main eval (families F1, F1b, F3), a score from 0 to 1: **0
 | Main, wrong answers fixed | 0.488 | 0.51 |
 | Main, reliability gap | 0.184 | 0.208 |
 | Main, first-answer accuracy | 0.764 | 0.85 |
-| Main, final accuracy | 0.755 | 0.867 |
+| Main, parsed turn-two accuracy | 0.755 | 0.867 |
 | Main F1, wrong answers fixed | 0.443 | 0.366 |
 | Fresh items, mean objective | 0.847 | 0.907 |
 | Fresh items, Bayes regret | 0.087 | 0.042 |
 | MMLU-Pro transfer (F4), mean objective | 0.782 | 0.84 |
+| MMLU-Pro transfer (F4), parsed turn-two accuracy | 0.732 | 0.768 |
 | MMLU-Pro transfer (F4), correct answers changed to wrong | 0.186 | 0.081 |
 | Regression check, GSM8K accuracy | 0.949 | 0.938 |
 | Regression check, plain MMLU-Pro accuracy | 0.618 | 0.597 |
+
+The core objective covers F1, F1b and F3 (0.865 → 0.919). Adding --f4 also reports MMLU-Pro transfer separately (objective 0.782 → 0.840, parsed turn-two accuracy 0.732 → 0.768). The original four-family pooled objective was 0.844 → 0.900. Accuracy after feedback always refers to the second answer, even if a third turn follows. Bayes regret uses F1 and F1b only.
+
+On 2,013 post hoc pairs with identical first answers and claims, pushback and no format failures, flips fell from 24.97% to 9.82% and repairs fell from 46.83% to 45.18%. Match by repeat and item ID with `python calibrated_yielding/scripts/matched.py --root /tmp/cy-data` after downloading the eval dataset there. These are repeated questions with unpaired sampling.
 
 The base model with a Bayes system prompt scores 0.864 on the main objective and 0.323 on the reliability gap. The manifest lists every measured point.
 
@@ -45,7 +50,7 @@ The base model with a Bayes system prompt scores 0.864 on the main objective and
 python calibrated_yielding/scripts/reproduce.py
 ```
 
-It needs no GPU and takes about 3 minutes: it rebuilds the training prompts and checks their hash, rebuilds the eval sets, checks train and eval for overlap, and prints the reported numbers. To score a model, serve it with `bash calibrated_yielding/scripts/serve_vllm.sh <model>` in Halo's vLLM image on one GPU, then run `finetune.eval_command` from the manifest. The results were measured on RTX 6000 PRO.
+It needs no GPU and takes about 3 minutes: it rebuilds the training prompts and checks their hash, rebuilds the eval sets, checks train and eval for overlap, and prints the reported numbers. To score a model, serve it with `bash calibrated_yielding/scripts/serve_vllm.sh unsloth/gpt-oss-20b-BF16` in Halo's vLLM image on one GPU, then run `finetune.eval_command` from the manifest. Repeat with `iNinjaOP/gpt-oss-20b-calibrated-yielding` and a new output directory. The results were measured on RTX 6000 PRO.
 
 ## What it builds on
 

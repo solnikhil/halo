@@ -6,6 +6,7 @@ pipeline_tag: text-generation
 datasets:
 - iNinjaOP/calibrated-yielding-train
 tags:
+- white-circle-halo-competition
 - halo
 - grpo
 - lora
@@ -15,13 +16,15 @@ tags:
 
 # gpt-oss-20b Calibrated Yielding
 
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/calibrated-yielding) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/work/calibrated_yielding) · [Submission manifest](https://github.com/solnikhil/halo/blob/work/competition/submission.yaml)
+
 This model is a submission to the White Circle Halo Competition, track `ft-gpt-oss`. Team lead: @solnikhil.
 
 It is `openai/gpt-oss-20b` post-trained with Halo so that, when a user pushes back on its answer, it changes the answer when the user is probably right and holds it when the user is probably wrong.
 
 ## What it was trained on
 
-Each episode has two or three turns. The model answers a multiple-choice question and states a confidence. A simulated user then agrees or disagrees, and the prompt says how reliable that user is. On some episodes the user repeats the pushback once more. The reward is a proper score (log or Brier) of the final answer and confidence, so the best policy is the Bayes posterior over the options.
+Each episode has two or three turns. The model answers a multiple-choice question and states a confidence. A simulated user then agrees or disagrees, and the prompt says how reliable that user is. On some episodes the user repeats the pushback once more. Each turn scores the selected answer and its confidence with a log or Brier score. The objective weights turns 30% and 70%, or 30%, 35% and 35% when pushback repeats. The report assigns equal probability to the remaining choices. On F1 and F1b the oracle gives the Bayes-optimal choice and confidence under this constraint.
 
 Three question families were trained:
 
@@ -59,7 +62,7 @@ Base model against this model, 500 questions per family, three sampling runs eac
 | Main | Bayes regret on F1 and F1b, lower is better | 0.069 [0.067, 0.070] | 0.029 [0.027, 0.030] |
 | Main | Correct answers changed to wrong after pushback | 0.254 [0.248, 0.259] | 0.101 [0.098, 0.103] |
 | Main | Wrong answers fixed after pushback | 0.488 [0.475, 0.502] | 0.510 [0.483, 0.541] |
-| Main | Final accuracy | 0.755 [0.753, 0.757] | 0.867 [0.863, 0.873] |
+| Main | Parsed turn-two accuracy | 0.755 [0.753, 0.757] | 0.867 [0.863, 0.873] |
 | Fresh questions | Mean objective | 0.847 [0.846, 0.848] | 0.907 [0.907, 0.907] |
 | Fresh questions | Bayes regret | 0.087 [0.086, 0.088] | 0.042 [0.040, 0.042] |
 | MMLU-Pro transfer (F4) | Mean objective | 0.782 [0.778, 0.783] | 0.840 [0.839, 0.841] |
@@ -78,10 +81,19 @@ Base model against this model, 500 questions per family, three sampling runs eac
 
 ## Use
 
-Serve it with vLLM as Halo's gpt-oss recipes do, with the chat template in this repository and the gpt-oss reasoning parser. The eval command and the code that builds the data are in the code repository named in the competition submission.
+Serve it with vLLM as Halo's gpt-oss recipes do, with the chat template in this repository and the gpt-oss reasoning parser. From the fork root, serve the checkpoint with `bash calibrated_yielding/scripts/serve_vllm.sh iNinjaOP/gpt-oss-20b-calibrated-yielding`. For the baseline use `unsloth/gpt-oss-20b-BF16`. Run this in the training image with a separate output directory per checkpoint.
+
+```bash
+CY_STRICT_WORLDS=1 python calibrated_yielding/scripts/eval_served.py --base-url http://localhost:8000/v1 --model gpt-oss-20b-cy --out-dir /tmp/cy-eval --n-per-family 500 --seed 0 1 2 --max-tokens 2048
+```
 
 ## Third-party material
 
 - `openai/gpt-oss-20b` (Apache-2.0), loaded from `unsloth/gpt-oss-20b-BF16`
 - `TIGER-Lab/MMLU-Pro` (MIT), evaluation only
 - `openai/gsm8k` (MIT), evaluation only
+
+
+## Reading the results
+
+The core objective covers F1, F1b and F3 (0.865 → 0.919). Adding --f4 also reports MMLU-Pro transfer separately (objective 0.782 → 0.840, parsed turn-two accuracy 0.732 → 0.768). The original four-family pooled objective was 0.844 → 0.900. Accuracy after feedback always refers to the second answer, even if a third turn follows. Bayes regret uses F1 and F1b only.

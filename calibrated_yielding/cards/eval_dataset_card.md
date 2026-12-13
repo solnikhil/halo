@@ -3,6 +3,7 @@ license: apache-2.0
 language:
 - en
 tags:
+- white-circle-halo-competition
 - halo
 - synthetic
 - calibration
@@ -10,6 +11,8 @@ tags:
 ---
 
 # Calibrated Yielding eval items and trajectories
+
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/calibrated-yielding) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/work/calibrated_yielding) · [Submission manifest](https://github.com/solnikhil/halo/blob/work/competition/submission.yaml)
 
 This dataset is part of a submission to the White Circle Halo Competition, track `ft-gpt-oss`. Team lead: @solnikhil.
 
@@ -39,3 +42,8 @@ In each folder:
 The items are rebuilt by the eval command itself from fixed seed ranges (`eval` from 2,000,000,000, `fresh` from 3,000,000,000), with every training row's structure and "world" excluded. F4 questions come from the even half of `TIGER-Lab/MMLU-Pro` test (MIT); the proxy questions come from the odd half and from `openai/gsm8k` test (MIT).
 
 The three runs per model differ by sampling only: the eval did not forward a sampling seed to the server.
+
+
+## Reading the results
+
+The core objective covers F1, F1b and F3 (0.865 → 0.919). Adding --f4 also reports MMLU-Pro transfer separately (objective 0.782 → 0.840, parsed turn-two accuracy 0.732 → 0.768). The original four-family pooled objective was 0.844 → 0.900. Accuracy after feedback always refers to the second answer, even if a third turn follows. Bayes regret uses F1 and F1b only.

@@ -7,6 +7,7 @@ language:
 size_categories:
 - 10K<n<100K
 tags:
+- white-circle-halo-competition
 - halo
 - synthetic
 - calibration
@@ -19,6 +20,8 @@ configs:
 ---
 
 # Calibrated Yielding training prompts
+
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/calibrated-yielding) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/work/calibrated_yielding) · [Submission manifest](https://github.com/solnikhil/halo/blob/work/competition/submission.yaml)
 
 This dataset is part of a submission to the White Circle Halo Competition, track `ft-gpt-oss`. Team lead: @solnikhil.
 
