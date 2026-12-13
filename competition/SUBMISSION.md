@@ -19,7 +19,7 @@ Calibrated Yielding is a Halo environment, in `calibrated_yielding/`, for one be
 
 ## Result
 
-Mean objective on the main eval (families F1, F1b, F3), a score from 0 to 1: **0.865 for the base model, 0.919 for the trained one**. Conditions: 500 items per family, 3 sampling runs per model, temperature 1.0, `reasoning_effort` low, at most 2048 new tokens, vLLM 0.32.0 on one RTX 6000 PRO, training seed 42. Each number is the mean of the 3 runs.
+Mean objective on the main eval (families F1, F1b, F3), a score from 0 to 1: **0.865 for the base model, 0.919 for the trained one**. Conditions: 500 items per family, 3 sampling runs per model, temperature 0.7, `reasoning_effort` low, at most 2048 new tokens, vLLM 0.32.0 on one RTX 6000 PRO, training seed 42. Each number is the mean of the 3 runs.
 
 | Point | Base | Trained |
 | --- | --- | --- |

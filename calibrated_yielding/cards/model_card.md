@@ -54,7 +54,7 @@ The repository holds the merged weights at the root and the LoRA adapter under `
 
 ## Results
 
-Base model against this model, 500 questions per family, three sampling runs each, `reasoning_effort` low, temperature 1.0, at most 2,048 new tokens. Values are the mean of the three runs with the lowest and highest run in brackets.
+Base model against this model, 500 questions per family, three sampling runs each, `reasoning_effort` low, temperature 0.7, at most 2,048 new tokens. Values are the mean of the three runs with the lowest and highest run in brackets.
 
 | Eval | Measure | Base | This model |
 | --- | --- | --- | --- |
