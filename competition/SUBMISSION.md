@@ -81,6 +81,23 @@ Nothing from another participant. NoveltyBench (Zhang et al., arXiv 2504.05228, 
 prompts, judge prompts and utility metric. Method background, cited in the writeup: Zhang et al., arXiv 2404.10859,
 and Baldelli et al., arXiv 2605.11845 (training to match a target distribution).
 
+Third-party versions. Unpinned hashes identify the Hub main revisions at run time by commit history, not verified local snapshots. Hosted judges are identified by returned API model IDs, not weight hashes.
+
+- `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` (NVIDIA Nemotron Open Model License): `dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f`. Base and training answer generator.
+- `yimingzhang/novelty-bench` (MIT (code); ODC-BY (AI2 WildChat)): `8d78adfc3896716724c6d8a8ad202bc77b8e3dff`. Zhang et al., arXiv:2504.05228; curated prompts and 250 AI2 WildChat prompts sampled from the wildchat split, seed 0; rubric and utility.
+- `Qwen/Qwen3-14B` (Apache-2.0): `40c069824f4251a91eefaf281ebe4c544efd3e18`. Training answer filter.
+- `Qwen/Qwen3-32B` (Apache-2.0): `9216db5781bf21249d130ec9da846c4624c16137`. Primary judge.
+- `Qwen/Qwen3-32B-FP8` (Apache-2.0): `aa55da1ecc13d006e8b8e4f54579b1ea8c3db2df`. Preliminary judge only.
+- `yimingzhang/deberta-v3-large-generation-similarity` (No weight licence specified on the Hub card): `4e11444c12adf9837e58ae1e598472c45b1d3bd9`. NoveltyBench v1.0 classifier, Zhang et al., arXiv:2504.05228.
+- `microsoft/deberta-v3-large` (MIT): `64a8c8eab3e352a784c658aef62be1662607476f`. Classifier tokenizer; unpinned.
+- `BAAI/bge-small-en-v1.5` (MIT): `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. Vendi embeddings.
+- `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0): `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Near-duplicate filter.
+- `TIGER-Lab/MMLU-Pro` (MIT): `b189ec765aa7ed75c8acfea42df31fdae71f97be`. Regression evaluation.
+- `openai/gsm8k` (MIT): `740312add88f781978c0658806c59bc2815b9866`. Train split for replay, test split for regression.
+- `google/IFEval` (Apache-2.0): `966cd89545d6b6acfd7638bc708b98261ca58e84`. Regression evaluation with lm-evaluation-harness (Apache-2.0; Modal 0.4.11, HF install unpinned).
+- `google/gemini-3.1-flash-lite` (Provider terms): `OpenRouter API`. Post hoc judge only.
+- `mistral-small-2603` (Provider terms): `Mistral API`. Post hoc judge only.
+
 ## Limits
 
 Open-ended variety costs 0.2 to 0.6 quality points and makes replies shorter; one hackathon brief asked 100 times
