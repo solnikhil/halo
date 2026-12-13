@@ -54,7 +54,14 @@ It needs no GPU and takes about 3 minutes: it rebuilds the training prompts and 
 
 ## What it builds on
 
-Nothing from another participant. Third-party material: `openai/gpt-oss-20b` through `unsloth/gpt-oss-20b-BF16`, and for evaluation only `TIGER-Lab/MMLU-Pro` and `openai/gsm8k`.
+Nothing from another participant.
+
+Third-party versions. Unpinned hashes identify the Hub main revisions at run time by commit history, not verified local snapshots.
+
+- `openai/gpt-oss-20b` (Apache-2.0): `6cee5e81ee83917806bbde320786a8fb61efebee`. Upstream model and early baseline; unpinned.
+- `unsloth/gpt-oss-20b-BF16` (Apache-2.0): `5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e`. BF16 training base; unpinned.
+- `TIGER-Lab/MMLU-Pro` (MIT): `b189ec765aa7ed75c8acfea42df31fdae71f97be`. Transfer and regression evaluation.
+- `openai/gsm8k` (MIT): `740312add88f781978c0658806c59bc2815b9866`. Regression evaluation.
 
 ## Limits
 
