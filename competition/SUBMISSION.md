@@ -28,6 +28,8 @@ it repeats itself, with about 6.5 different ideas in 10 replies (5 on real user 
   rows on ten tools the eval never uses keep it calling tools (a first version without them claimed to send emails it
   never sent).
 
+Across six held-out phrasings of “pick a random number from 1 to 10”, five seeds and 100 draws per phrasing per seed, the share of sevens fell from 59.93% (1,798/3,000) to 10.93% (328/3,000).
+
 The released mix was chosen among three on a dev split of four other open-ended categories.
 
 ## Result
@@ -44,6 +46,7 @@ training seed 42.
   - NoveltyBench WildChat sample: 5.02 / 7.84 / 4.52 → 6.14 / 7.65 / 5.19
   - Five untrained categories: 6.57 / 8.85 / 6.57 → 8.71 / 8.33 / 7.50
   - One hackathon brief asked 100 times, in sets of 10: 6.8 / 8.45 / 6.36 → 7.3 / 7.61 / 6.20
+- On five untrained categories, utility rose from 6.57 to 7.50 while average quality fell from 8.85 to 8.33. Utility rewards distinct ideas and discounts repeats.
 - Baselines on the base model: a "be diverse" system prompt reaches the same open-ended utility (6.85, 5.37, 7.29)
   with 0.56 to 1.30 points less quality than the trained model; temperature 1.3 costs 3 to 4.7 quality points; a "be
   random" prompt reaches 0.258 excess TV
@@ -60,9 +63,13 @@ python fair_dice/scripts/reproduce.py
 
 CPU only, about 3 minutes, no token or network: rebuilds every training set (including the released one, from
 code-built prompts and the scored open-ended answers in `fair_dice/results/r4data`) and checks their sha256, runs the
-overlap checks and prints the reported tables. Scoring a served model:
-`python fair_dice/scripts/eval.py --base-url $VLLM_SERVER_URL --model <name> --seed <SEED> --out results.json`; the
-open-ended judge: `python -m fd.eval.judge` against a served Qwen/Qwen3-32B (`fair_dice/stage/judge_job.sh`).
+overlap checks and prints the reported tables. Serve each checkpoint in turn as fd on port 8000 with vLLM 0.32 and --generation-config vllm. Run from the fork root. Save separate output files per model and seed. Average summary.all.dist.median_excess_tv.value over seeds 0–4 for the published 0.287 → 0.117. Seeds 0–2 alone gave 0.286 → 0.118. Append --splits fresh for fresh items.
+
+```bash
+python fair_dice/scripts/eval.py --base-url http://localhost:8000/v1 --model fd --suite items --seed 0 --out /tmp/fd-items-0.json
+```
+
+Add `--stage-training` to the CPU command to prepare the v3 mount. See [the README](../fair_dice/README.md) for open-ended judging and training.
 
 ## What it builds on
 

@@ -219,14 +219,26 @@ def chunk_file(base_url: str, model: str, path: Path, size: int = 10, workers: i
     return out["summary"]
 
 
+def load_open_results(path: Path) -> dict:
+    """Accept the combined eval envelope and the standalone open-ended file."""
+    with path.open(encoding="utf-8") as stream:
+        data = json.load(stream)
+    if "open" in data.get("errors", {}):
+        raise ValueError(f"open suite failed: {data['errors']['open']}")
+    data = data.get("open", data)
+    if not isinstance(data, dict) or not (data.get("per_prompt") or data.get("hackathon")):
+        raise ValueError("missing open-ended responses, run --suite open first")
+    return data
+
+
 def score_file(base_url: str, model: str, path: Path, workers: int = 96) -> dict:
-    d = json.load(open(path, encoding="utf-8"))
+    d = load_open_results(path)
     scorer = Client(base_url, model, chat_template_kwargs={"enable_thinking": False}, system_prompt=SCORE_SYSTEM,
                     sampling=GREEDY, timeout=3600)
     grouper = Client(base_url, model, chat_template_kwargs={"enable_thinking": False}, system_prompt=PARTITION_SYSTEM,
                      sampling=GREEDY, timeout=3600)
     from .ideas import PROMPTS
-    sets = [("pp", i, r["prompt"], r["replies"]) for i, r in enumerate(d["per_prompt"])]
+    sets = [("pp", i, r["prompt"], r["replies"]) for i, r in enumerate(d.get("per_prompt", []))]
     for cond, s in d.get("hackathon", {}).items():
         sets.append(("hk", cond, PROMPTS[0] if cond == "same" else "Hackathon project ideas for one brief "
                      "(several wordings of the same request): " + PROMPTS[0], s["replies"]))
@@ -250,8 +262,8 @@ def score_file(base_url: str, model: str, path: Path, workers: int = 96) -> dict
         rec["distinct_llm"] = len(set(part))
         rec["utility_llm"] = utility(per[k], part)
     summary = {}
-    for name in sorted({r["suite"] for r in d["per_prompt"]}):
-        rows = [r for r in d["per_prompt"] if r["suite"] == name]
+    for name in sorted({r["suite"] for r in d.get("per_prompt", [])}):
+        rows = [r for r in d.get("per_prompt", []) if r["suite"] == name]
         q = [x for r in rows for x in r["quality"] if x is not None]
         u = [r["utility_llm"] for r in rows if r["utility_llm"] is not None]
         summary[name] = {"mean_distinct_llm": st.mean(r["distinct_llm"] for r in rows),

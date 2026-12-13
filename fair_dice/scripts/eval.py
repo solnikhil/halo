@@ -5,6 +5,7 @@
 Serve the model with vLLM and ``--generation-config vllm`` first (fair_dice/README.md). Any other flag goes to
 ``python -m fd.eval`` (``--help`` lists them).
 """
+import argparse
 import sys
 from pathlib import Path
 
@@ -16,8 +17,10 @@ from fd.eval.fetch import main as fetch_main  # noqa: E402
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    data = args[args.index("--data-dir") + 1] if "--data-dir" in args else "data/public"
-    fetch_main(["--dest", data])
-    if "--data-dir" not in args:
-        args += ["--data-dir", data]
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--suite", default="all")
+    parser.add_argument("--data-dir", default="data/public")
+    opts, _ = parser.parse_known_args(args)
+    if opts.suite in ("all", "regress") and not {"-h", "--help"}.intersection(args):
+        fetch_main(["--dest", opts.data_dir])
     raise SystemExit(eval_main(args))

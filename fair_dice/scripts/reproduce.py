@@ -17,6 +17,7 @@ import argparse
 import gzip
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -55,7 +56,9 @@ def check(path: Path, want: str) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--work-dir", default="/tmp/fd-reproduce")
-    w = Path(ap.parse_args().work_dir)
+    ap.add_argument("--stage-training", action="store_true", help="assemble a self-contained v3 mount under WORK_DIR/stage")
+    args = ap.parse_args()
+    w = Path(args.work_dir).resolve()
     w.mkdir(parents=True, exist_ok=True)
     run(["-m", "fd.gen", "--split", "train", "--seed", "0", "--n", "3000", "--out", w / "train_items.jsonl"], FD)
     for name, k_single in (("train_main.jsonl", "8"), ("train_ablate.jsonl", "0")):
@@ -107,6 +110,13 @@ def main() -> int:
     print("round 1 (HF Jobs, earlier parser; includes the first no-twin comparison run):")
     print(run(["-m", "fd.eval.compare", f"base={r / 'final-base'}", f"main={r / 'final-main'}",
                f"ablate={r / 'final-ablate'}"], FD))
+    if args.stage_training:
+        stage = w / "stage"
+        stage.mkdir(exist_ok=True)
+        for name in ("train_job.sh", "smoke_check.py", "sft_nemotron_v3.yaml"):
+            shutil.copyfile(FD / "stage" / name, stage / name)
+        shutil.copyfile(w / "train_v3.jsonl", stage / "train_v3.jsonl")
+        print(f"Mount {stage} read-only at /stage for v3 training.")
     return 0
 
 

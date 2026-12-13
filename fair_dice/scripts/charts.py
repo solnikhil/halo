@@ -9,7 +9,6 @@ hackathon_themes.png  One hackathon brief asked 100 times: keyword theme of each
 import glob
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -19,8 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 FD = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FD))
 from fd.eval.ideas import concepts  # noqa: E402
-from fd.eval.report import row  # noqa: E402
-from fd.gen.core import generate  # noqa: E402
+from fd.eval.report import one_to_ten_counts, row  # noqa: E402
 
 OUT = FD / "docs" / "writeup"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -81,14 +79,9 @@ fig.tight_layout(rect=(0, 0.08, 1, 1))
 fig.savefig(OUT / "headline.png", dpi=160)
 
 # 2. "Pick 1 to 10": the six held-out wordings, five seeds, 100 draws each.
-ids = [i["id"] for i in generate("canonical", 0, 150) if i["kind"] == "dist" and len(i["support"]) == 10]
 fig, ax = plt.subplots(figsize=(7, 3.6))
 for k, m in enumerate(("base", "v3")):
-    c = Counter()
-    for f in glob.glob(str(SRC[m] / f"{m}_eval_*.json")):
-        for r in L(f)["per_item"]:
-            if r["id"] in ids:
-                c.update(r["counts"])
+    c = one_to_ten_counts(L(SRC[m] / f"{m}_eval_{seed}.json") for seed in range(5))
     n = sum(c.values())
     xs = [str(i) for i in range(1, 11)]
     ax.bar([i + (k - 0.5) * 0.4 for i in range(10)], [c.get(x, 0) / n for x in xs], 0.4, color=COL[m],

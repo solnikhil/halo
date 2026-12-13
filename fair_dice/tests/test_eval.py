@@ -174,10 +174,10 @@ def test_suite_all_keeps_item_scores_when_later_suites_fail(server, tmp_path, mo
     p = tmp_path / "items.jsonl"
     p.write_text("\n".join(json.dumps(i) for i in items), encoding="utf-8")
     out = tmp_path / "all.json"
-    # regress reads parquet files that this data dir does not have, open raises: both are recorded, items survive
+    # regress reads parquet files that this data dir does not have, open raises: both are recorded, items survive and the process signals failure
     assert eval_main(["--base-url", url, "--model", "m", "--suite", "all", "--items", str(p), "--draws", "50",
                       "--single-draws", "5", "--workers", "4", "--data-dir", str(tmp_path / "nodata"),
-                      "--out", str(out)]) == 0
+                      "--out", str(out)]) == 1
     res = json.loads(out.read_text())
     assert "summary" in res and set(res["errors"]) == {"regress", "open"} and "regress" not in res
     with pytest.raises(ImportError):  # asked for on its own, the failure is not hidden

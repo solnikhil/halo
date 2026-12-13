@@ -4,11 +4,13 @@ license_name: nvidia-nemotron-open-model-license
 license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
 base_model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
 library_name: transformers
-tags: [halo-competition, white-circle, nemotron, lora, sft, randomness, calibration, diversity, noveltybench]
+tags: [white-circle-halo-competition, halo-competition, white-circle, nemotron, lora, sft, randomness, calibration, diversity, noveltybench]
 datasets: [iNinjaOP/fair-dice-train, iNinjaOP/fair-dice-eval]
 ---
 
 # Nemotron 3 Nano 4B, Fair Dice
+
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/fair-dice) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/fair-dice/fair_dice) · [Submission manifest](https://github.com/solnikhil/halo/blob/fair-dice/competition/submission.yaml)
 
 **Fair Dice** is a post-training entry in the White Circle Halo Competition, track `ft-nemotron`. It is a LoRA SFT
 of [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16)
@@ -21,7 +23,9 @@ of [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-
 - **answers look-alike questions that have one right answer more reliably than the base model** (it still misses
   15% of draws at temperature 1): "the largest odd number from 693 to 701", "which letter marks the correct answer".
 
-Asked "pick a random number from 1 to 10" 200 times at temperature 1, the base model said 7 in 131 of them.
+Across six held-out phrasings of “pick a random number from 1 to 10”, five seeds and 100 draws per phrasing per seed, the share of sevens fell from 59.93% (1,798/3,000) to 10.93% (328/3,000).
+
+On five untrained categories, utility rose from 6.57 to 7.50 while average quality fell from 8.85 to 8.33. Utility rewards distinct ideas and discounts repeats.
 
 ## Results: open-ended requests
 

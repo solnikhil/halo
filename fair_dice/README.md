@@ -3,7 +3,7 @@
 Post-train a small model so that it samples from the distribution a user asks for ("pick 1 to 10", "a coin that
 lands heads 85% of the time", "shuffle these", "give every answer letter the same chance"), gives different users
 different good answers to open-ended requests (an idea, a name, a joke) instead of the same few, and stays exact on
-look-alike questions that have one right answer, with no loss on maths, knowledge, instruction following or tool use.
+look-alike questions that have one right answer, with no statistically significant drop detected on the reported general checks.
 
 Model: `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` @ `dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f`, track `ft-nemotron`,
 LoRA SFT with Halo 1.3.0 (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0`), served with
@@ -32,18 +32,58 @@ Numbers: `cards/model.md` and `results/r4_tables.txt`; how they were chosen and 
 | `results/` | Eval outputs: `r3` (round 3), `r4judge` (round 4 open-ended, judged), `r4checks` (round 4 items and checks), `r4data` (the scored open-ended answers the v3 set is built from) |
 
 ## Commands
+
+### Rebuild and check the training data
+
+The CPU check rebuilds the training sets, verifies their SHA-256 hashes, checks overlap and prints tables from saved runs. The staging option also prepares /tmp/fd-reproduce/stage with the verified train_v3.jsonl, recipe and launch scripts.
+
 ```bash
-# CPU: rebuild every training set, check its sha256, run the overlap checks, print the reported tables
-python fair_dice/scripts/reproduce.py
+python fair_dice/scripts/reproduce.py --stage-training
+```
 
-# score a served model (vLLM started with --generation-config vllm): Fair Dice items, GSM8K/MMLU-Pro, open-ended
-python fair_dice/scripts/eval.py --base-url http://localhost:8000/v1 --model fd --seed 0 --out results.json
-python -m fd.eval --base-url ... --model fd --suite items --seed 0 --out items.json   # items only, a few minutes
+### Measure the distribution result
 
-# open-ended: 10 replies per prompt, then the judge (Qwen/Qwen3-32B served at JUDGE_URL)
-python -m fd.eval.openended --base-url ... --model fd --seed 0 --data-dir data/public --out open_0.json
-python -m fd.eval.judge --base-url JUDGE_URL --model judge --inputs open_0.json      # writes open_0_judged.json
-python -m fd.eval.judge --base-url JUDGE_URL --model judge --chunks --inputs open_0_judged.json  # hackathon in sets of 10
+Serve each checkpoint in turn as fd on port 8000 with vLLM 0.32 and --generation-config vllm. Run from the fork root. Save separate output files per model and seed. Average summary.all.dist.median_excess_tv.value over seeds 0–4 for the published 0.287 → 0.117. Seeds 0–2 alone gave 0.286 → 0.118. Append --splits fresh for fresh items.
+
+Start this server in the Halo vLLM image. For the trained run, replace the base ID and its revision flag and value with iNinjaOP/nemotron-3-nano-4b-fair-dice.
+
+```bash
+vllm serve nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 --revision dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f --served-model-name fd --port 8000 --dtype bfloat16 --max-model-len 4096 --generation-config vllm --mamba-ssm-cache-dtype float32 --gpu-memory-utilization 0.85
+```
+
+In another terminal, run the item evaluation. Change the seed and output filename for each repeat.
+
+```bash
+python fair_dice/scripts/eval.py --base-url http://localhost:8000/v1 --model fd --suite items --seed 0 --out /tmp/fd-items-0.json
+```
+
+### Score open-ended replies
+
+Run the following against the same model. The classifier needs sentencepiece, protobuf and GPU memory alongside vLLM. The combined suite also works as judge input. Check the exit code, since incomplete suites retain partial results on disk.
+
+```bash
+python fair_dice/scripts/eval.py --base-url http://localhost:8000/v1 --model fd --suite open --data-dir /tmp/fd-data --seed 0 --out /tmp/fd-open-0.json
+```
+
+After generation, stop the model server and serve the BF16 judge on port 8001.
+
+```bash
+vllm serve Qwen/Qwen3-32B --revision 9216db5781bf21249d130ec9da846c4624c16137 --served-model-name judge --port 8001 --dtype bfloat16 --max-model-len 16384 --gpu-memory-utilization 0.92 --max-num-seqs 256
+```
+
+Score the replies, then group the hackathon answers in sets of ten.
+
+```bash
+PYTHONPATH=fair_dice python -m fd.eval.judge --base-url http://localhost:8001/v1 --model judge --inputs /tmp/fd-open-0.json
+PYTHONPATH=fair_dice python -m fd.eval.judge --base-url http://localhost:8001/v1 --model judge --chunks --inputs /tmp/fd-open-0_judged.json
+```
+
+### Retrain v3
+
+For a new Hugging Face Jobs run, authenticate locally and set FD_DEST to a writable hf://buckets/ destination you control. Run the CPU staging step first. The manifest records the original training command.
+
+```bash
+test -n "$FD_DEST" && hf jobs run --flavor rtx-pro-6000 --timeout 150m --secrets HF_TOKEN -e FD_CONFIG=sft_nemotron_v3.yaml -e FD_DEST="$FD_DEST" -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -v /tmp/fd-reproduce/stage:/stage:ro public.ecr.aws/whitecircle/halo:blackwell-1.3.0 -- bash /stage/train_job.sh
 ```
 
 ## Findings

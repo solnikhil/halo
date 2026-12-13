@@ -145,7 +145,7 @@ def main(argv=None) -> int:
     if "open" in out:
         brief["open"] = out["open"]["suites"]
     print(json.dumps(brief, indent=1)[:6000])
-    return 0
+    return 1 if out.get("errors") else 0
 
 
 if __name__ == "__main__":

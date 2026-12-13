@@ -2,12 +2,14 @@
 license: other
 license_name: mixed-see-card
 language: [en]
-tags: [halo-competition, white-circle, sft, randomness, calibration, diversity, synthetic]
+tags: [white-circle-halo-competition, halo-competition, white-circle, sft, randomness, calibration, diversity, synthetic]
 pretty_name: Fair Dice training data
 size_categories: [100K<n<1M]
 ---
 
 # Fair Dice training data
+
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/fair-dice) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/fair-dice/fair_dice) · [Submission manifest](https://github.com/solnikhil/halo/blob/fair-dice/competition/submission.yaml)
 
 Training data for **Fair Dice**, a post-training entry in the White Circle Halo Competition (track `ft-nemotron`). It
 was used to LoRA-fine-tune

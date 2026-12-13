@@ -2,11 +2,13 @@
 license: other
 license_name: mixed-see-card
 language: [en]
-tags: [halo-competition, white-circle, eval, randomness, calibration, diversity, noveltybench]
+tags: [white-circle-halo-competition, halo-competition, white-circle, eval, randomness, calibration, diversity, noveltybench]
 pretty_name: Fair Dice eval data
 ---
 
 # Fair Dice eval data
+
+[Competition writeup](https://huggingface.co/spaces/iNinjaOP/fair-dice) · [Code and reproduction instructions](https://github.com/solnikhil/halo/tree/fair-dice/fair_dice) · [Submission manifest](https://github.com/solnikhil/halo/blob/fair-dice/competition/submission.yaml)
 
 The eval items and per-item results behind **Fair Dice**, a post-training entry in the White Circle Halo
 Competition (track `ft-nemotron`). Training data:
@@ -33,7 +35,7 @@ Competition (track `ft-nemotron`). Training data:
 
 Items follow `fair_dice/fd/schema.py`: `kind` is `dist` (a stated distribution: `support`, `weights`), `single` (one
 right answer, `answer`) or `open`. `twin_id` links a random item to its single-answer twin. The eval does not need
-these files: `python -m fd.eval --seed S` regenerates them in-process, and `--items file.jsonl` scores any file in the
+these files: `python fair_dice/scripts/eval.py --base-url http://localhost:8000/v1 --model fd --suite items --seed 0 --out /tmp/fd-items-0.json` regenerates them in-process, and `--items file.jsonl` scores any file in the
 same schema, so judges can write their own items.
 
 ## Metrics
@@ -65,3 +67,10 @@ result files repeat the prompts they answer: NoveltyBench (Zhang et al., 2025, a
 (ODC-BY); GSM8K (MIT), MMLU-Pro (MIT) and IFEval (Apache-2.0) items appear in the check files.
 
 Made for the White Circle Halo Competition. Team lead: @solnikhil.
+
+
+## Reading the results
+
+Across six held-out phrasings of “pick a random number from 1 to 10”, five seeds and 100 draws per phrasing per seed, the share of sevens fell from 59.93% (1,798/3,000) to 10.93% (328/3,000).
+
+On five untrained categories, utility rose from 6.57 to 7.50 while average quality fell from 8.85 to 8.33. Utility rewards distinct ideas and discounts repeats.

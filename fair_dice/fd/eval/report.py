@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
+
+from ..gen.core import generate
 
 
 def _v(d, *path):
@@ -38,6 +41,31 @@ def main(argv=None) -> int:
             print(f"{f[-34:]:34s} {task:10s} accuracy {g['accuracy']:.3f} wilson95 {[round(x, 3) for x in g['wilson95']]} "
                   f"n={g['n_scored']} format_miss={g['format_miss']} errors={g['n_errors']}")
     return 0
+
+
+def one_to_ten_counts(results):
+    """Pool the six canonical 1–10 phrasings using each run's own ID namespace."""
+    counts = Counter()
+    seen = set()
+    for result in results:
+        seed = result["seed"]
+        if seed in seen:
+            raise ValueError(f"duplicate seed {seed}")
+        seen.add(seed)
+        ids = {
+            item["id"] for item in generate("canonical", seed, 150)
+            if item["kind"] == "dist" and item["support"] == [str(i) for i in range(1, 11)]
+        }
+        rows = [row for row in result["per_item"] if row["id"] in ids]
+        if len(ids) != 6 or len(rows) != 6 or {r["id"] for r in rows} != ids:
+            raise ValueError(f"expected six distinct canonical 1–10 prompts at seed {seed}")
+        for row in rows:
+            if sum(row["counts"].values()) != 100:
+                raise ValueError(f"incomplete draws for {row['id']}")
+            counts.update(row["counts"])
+    if seen != set(range(5)):
+        raise ValueError("expected eval seeds 0 through 4")
+    return counts
 
 
 if __name__ == "__main__":
